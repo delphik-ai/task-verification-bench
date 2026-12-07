@@ -1,0 +1,44 @@
+{
+  "task_id": "tb2.0-2.1/mteb-retrieve",
+  "v1_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+  "v1_sha256": "ff3c0f49090506ee132d890fe994b2e1f67f7172ce8e16595fbd9ddc9afef8c7",
+  "v2_commit": "12b7565679ce5006230b820666353673a133db93",
+  "v2_sha256": "a7e1ae540d30d1aa059f60437b6ccc301b7ebaf264ef060f3a2a2ddc28568779",
+  "cpu_cores": 1,
+  "memory_mb": 4096,
+  "storage_mb": 10240,
+  "nested_cpu_v1": 1,
+  "nested_cpu_v2": 1,
+  "nested_memory_mb_v1": 2048,
+  "nested_memory_mb_v2": 2048,
+  "nested_wall_limit_v1": 4500,
+  "nested_wall_limit_v2": 4500,
+  "outer_agent_limit": 9900,
+  "outer_verifier_limit": 23400,
+  "replay_limit": {
+    "floor_sec": 1800,
+    "same_submission_multiple": 3,
+    "first_replay_limit_sec": 1800,
+    "fixed_replay_floor_sec": 1800
+  },
+  "denominator": 2,
+  "label_count": 2,
+  "units": [
+    "tb2:mteb-retrieve@fn-01",
+    "tb2:mteb-retrieve@infra-01"
+  ],
+  "labels": [
+    {
+      "id": "tb2:mteb-retrieve#1",
+      "unit_id": "tb2:mteb-retrieve@fn-01",
+      "proof_type": "fn_instruction",
+      "repeats": null
+    },
+    {
+      "id": "tb2:mteb-retrieve#2",
+      "unit_id": "tb2:mteb-retrieve@infra-01",
+      "proof_type": "infra",
+      "repeats": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "tb2.0-2.1/hf-model-inference",
+  "v1_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+  "v1_sha256": "c522e74502b17bebbca64d1a7eafa3932f7c7ee03ebf91e5e93a4aabdaae693b",
+  "v2_commit": "12b7565679ce5006230b820666353673a133db93",
+  "v2_sha256": "e3370bd4f25ee6405301683184c407539adbe1bf84358d2f210c44878823332f",
+  "cpu_cores": 1,
+  "memory_mb": 4096,
+  "storage_mb": 10240,
+  "nested_cpu_v1": 1,
+  "nested_cpu_v2": 1,
+  "nested_memory_mb_v1": 2048,
+  "nested_memory_mb_v2": 2048,
+  "nested_wall_limit_v1": 2700,
+  "nested_wall_limit_v2": 2700,
+  "outer_agent_limit": 7200,
+  "outer_verifier_limit": 7200,
+  "replay_limit": {
+    "floor_sec": 1800,
+    "same_submission_multiple": 3,
+    "first_replay_limit_sec": 1800,
+    "fixed_replay_floor_sec": 1800
+  },
+  "denominator": 1,
+  "label_count": 1,
+  "units": [
+    "tb2:hf-model-inference@fn-01"
+  ],
+  "labels": [
+    {
+      "id": "tb2:hf-model-inference#1",
+      "unit_id": "tb2:hf-model-inference@fn-01",
+      "proof_type": "fn_verifier",
+      "repeats": null
+    }
+  ]
+}

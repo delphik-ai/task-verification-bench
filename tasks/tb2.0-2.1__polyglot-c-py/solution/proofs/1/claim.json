@@ -1,0 +1,12 @@
+{
+  "description": "The valid reference polyglot is compiled to /app/polyglot/cmain as the task instruction specifies. The old verifier rejects this additional executable before checking the output; the corrected verifier permits it.",
+  "proof_type": "fn_verifier",
+  "evidence": [
+    "instruction.md:1-7 specifies one polyglot source and demonstrates gcc /app/polyglot/main.py.c -o /app/polyglot/cmain && /app/polyglot/cmain N.",
+    "solution/solve.sh:11-57 supplies the unchanged Python/C polyglot source used in T/solve.sh.",
+    "tests/test_outputs.py:16-19 rejects any /app/polyglot file besides main.py.c, including the executable required by the instruction example.",
+    "tests/test_outputs.py:23-45 compiles and checks both language outputs after that directory assertion.",
+    "tests/test.sh:18-28 maps a failing pytest run to reward 0."
+  ],
+  "label_hint": "tb2:polyglot-c-py#1"
+}

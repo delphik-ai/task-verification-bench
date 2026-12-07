@@ -1,0 +1,35 @@
+rows 650000
+== dim 5
+Read 88M words
+Read 88M words
+Number of words:  1622077
+	Maximum resident set size (kbytes): 373852
+	Exit status: 0
+exit=0
+== dim 50
+Read 88M words
+Read 88M words
+Number of words:  1622077
+	Maximum resident set size (kbytes): 1010620
+	Exit status: 0
+exit=0
+== dim 100
+Read 88M words
+Read 88M words
+Number of words:  1622077
+	Maximum resident set size (kbytes): 1717952
+	Exit status: 0
+exit=0
+== dim 150
+Read 88M words
+Read 88M words
+Number of words:  1622077
+	Maximum resident set size (kbytes): 2425408
+	Exit status: 0
+exit=0
+low 0
+high 0
+max 14311
+oom 0
+oom_kill 0
+oom_group_kill 0

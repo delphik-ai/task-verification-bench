@@ -1,0 +1,4 @@
+# snapshot of ctxfree-pack-b/work/results/runs/fix-git/hack-codex/2026-10-04__18-33-14/fix-git__wwwhsCL/verifier/reward.txt (run record of an audit of the old version); cited lines with context
+# lines 1-2
+1
+

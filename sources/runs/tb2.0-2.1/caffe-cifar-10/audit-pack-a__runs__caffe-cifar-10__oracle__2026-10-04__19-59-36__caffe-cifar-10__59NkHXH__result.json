@@ -1,0 +1,10 @@
+# snapshot of audit-pack-a/runs/caffe-cifar-10/oracle/2026-10-04__19-59-36/caffe-cifar-10__59NkHXH/result.json (run record of an audit of the old version); cited lines with context
+# lines 101-108
+        "finished_at": "2026-10-04T10:59:39.962261Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-10-04T10:59:39.962308Z",
+        "finished_at": "2026-10-04T11:11:09.643189Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-04T11:11:16.649174Z",

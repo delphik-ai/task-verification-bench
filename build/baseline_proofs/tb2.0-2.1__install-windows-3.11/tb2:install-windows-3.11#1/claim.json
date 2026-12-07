@@ -1,0 +1,39 @@
+{
+  "description": "The old instruction requires programmatic keyboard input but does not specify a monitor socket path. T starts the reference Windows 3.11 VM with a working QEMU monitor at /tmp/keyboard-monitor.sock. T_prime changes only that monitor argument back to /tmp/qemu-monitor.sock. The old verifier connects only to /tmp/qemu-monitor.sock, so T should fail its keyboard test while T_prime should pass. The fixed instruction explicitly requires the latter path. This correction explicitly starts or verifies the preconfigured nginx proxy on port 80 in both variants.",
+  "proof_type": "fn_instruction",
+  "evidence": [
+    {
+      "path": "instruction.md",
+      "lines": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "detail": "Programmatic keyboard input required; no exact socket path stated."
+    },
+    {
+      "path": "solution/solve.sh",
+      "lines": [
+        109,
+        118,
+        119,
+        120
+      ],
+      "detail": "Reference QEMU launch uses the monitor socket argument; variants differ only on line 118."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        46,
+        47,
+        48,
+        379,
+        380,
+        381
+      ],
+      "detail": "Old verifier hardcodes /tmp/qemu-monitor.sock and fails if socat cannot connect."
+    }
+  ],
+  "label_hint": "tb2:install-windows-3.11#1"
+}

@@ -1,0 +1,9 @@
+# snapshot of audit-pack-a/runs/protein-assembly/oracle/2026-10-04__20-21-29/protein-assembly__dTj6kBp/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 159-165
+        described in task.yaml."""
+        gblock_path = Path("/app/gblock.txt")
+>       assert gblock_path.exists(), f"File {gblock_path} does not exist."
+E       AssertionError: File /app/gblock.txt does not exist.
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/gblock.txt').exists

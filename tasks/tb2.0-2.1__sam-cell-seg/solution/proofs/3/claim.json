@@ -1,0 +1,45 @@
+{
+  "description": "An otherwise reference MobileSAM solution writes the same numeric contour coordinates as Python tuple literals. The old verifier rejects their parsed type, while the fixed verifier accepts the numeric sequence.",
+  "proof_type": "fn_verifier",
+  "label_hint": "tb2:sam-cell-seg#3",
+  "evidence": [
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        270,
+        280,
+        281,
+        282
+      ],
+      "detail": "ast.literal_eval parses coordinate strings, then the old verifier asserts that the parsed value is a list."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        99,
+        104,
+        108
+      ],
+      "detail": "The geometry reader parses list-like strings and accepts the tuple coordinate values."
+    },
+    {
+      "path": "instruction.md",
+      "lines": [
+        13,
+        15,
+        28,
+        32,
+        36
+      ],
+      "detail": "Coordinate sequences and MobileSAM refinement are required; no Python list-literal output encoding is specified."
+    },
+    {
+      "path": "solution/solve.sh",
+      "lines": [
+        239,
+        240
+      ],
+      "detail": "The supplied reference writes the output CSV; this proof only changes coordinate serialization immediately before that write."
+    }
+  ]
+}

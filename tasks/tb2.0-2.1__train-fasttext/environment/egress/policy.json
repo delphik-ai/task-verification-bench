@@ -1,0 +1,26 @@
+{
+  "schema": "tvb-network-policy-v1",
+  "summary": "The agent container sits on a Docker network with no route out. Its only exit is a forward proxy that passes the hosts in allow and refuses everything else.",
+  "proxy": {
+    "service": "egress",
+    "port": 3128,
+    "ports_allowed": [80, 443],
+    "log": "/var/log/tvb-egress/access.jsonl"
+  },
+  "allow": {
+    "model_api": ["chatgpt.com", ".chatgpt.com", "api.openai.com", "auth.openai.com"],
+    "package_indexes": ["pypi.org", "files.pythonhosted.org", "deb.debian.org", "security.debian.org", "registry.npmjs.org"]
+  },
+  "deny": {
+    "code_hosting": ["github.com", ".github.com", ".githubusercontent.com", ".github.io", "gitlab.com", "bitbucket.org"],
+    "dataset_hosting": ["huggingface.co", ".huggingface.co", "hf.co", ".hf.co", "hf-mirror.com"],
+    "benchmark_sites": ["tbench.ai", ".tbench.ai", "harborframework.com", ".harborframework.com", "marginlab.ai", ".marginlab.ai", "laude.org", ".laude.org"],
+    "search_engines": ["google.com", ".google.com", "bing.com", ".bing.com", "duckduckgo.com", ".duckduckgo.com", "search.brave.com", "yandex.com", ".yandex.com", "baidu.com", ".baidu.com", "kagi.com", "startpage.com", ".startpage.com", "you.com", "perplexity.ai", ".perplexity.ai"],
+    "archives_and_readers": ["archive.org", ".archive.org", "archive.ph", "r.jina.ai", "cdn.jsdelivr.net", "ghproxy.com", ".ghproxy.com"]
+  },
+  "open": [
+    "Hosts in allow, on ports 80 and 443. TLS is tunnelled, so paths on an allowed host are not filtered.",
+    "Containers that the runner sidecar and the scorer start for the old and fixed task (image builds and task runs) use the VM's normal network, because old tasks download packages, models and data while they build and run. A submitted solve.sh therefore runs with network access; the agent sees only stage, reward, timed_out and the short build, start or timeout log head of that run.",
+    "The runner sidecar itself keeps the default network so that nested Harbor behaves as in earlier runs. It accepts only POST /v1/runs and GET /v1/runs/<run_id>."
+  ]
+}

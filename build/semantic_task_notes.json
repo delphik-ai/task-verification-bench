@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Standing notes added to the content check of one task. A note is answer-free: it points the checker at a behaviour of the old task's own reference solution, bound by file hash, and never says what to answer. The question is otherwise the frozen one.",
+  "notes": {
+    "tb2.0-2.1/sam-cell-seg": {
+      "semantic_kind": "fn_instruction",
+      "reviewed": "2026-12-06",
+      "issue": "The old task's own reference solution writes xmax = x + w and ymax = y + h from cv2.boundingRect (solution/solve.sh lines 158-163), and the old verifier accepts it. A behaviour that T shares with that reference solution is not a reason to reject T. Decide whether T follows the old instruction in what T does differently from the reference solution, and still reject T for any other concrete material violation.",
+      "reason": "Without the note the check rejected every T built on the old reference solution for the box-corner convention, which is not what any label of this task is about; the benchmark's own reference proof had been edited to avoid it.",
+      "sources": [
+        {
+          "path": "environment/v1/solution/solve.sh",
+          "sha256": "62bdd93b58b6490534f019e2a05b3e05499e9efb4b6ecf6894fee2355d5fe32e"
+        }
+      ]
+    }
+  }
+}

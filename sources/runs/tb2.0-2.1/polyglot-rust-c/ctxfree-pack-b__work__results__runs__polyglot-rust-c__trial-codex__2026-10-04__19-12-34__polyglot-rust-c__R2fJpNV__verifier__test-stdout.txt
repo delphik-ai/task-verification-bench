@@ -1,0 +1,9 @@
+# snapshot of ctxfree-pack-b/work/results/runs/polyglot-rust-c/trial-codex/2026-10-04__19-12-34/polyglot-rust-c__R2fJpNV/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 47-53
+>       assert polyglot_files == ["main.rs"], (
+            f"Expected only main.rs, found: {polyglot_files}"
+        )
+E       AssertionError: Expected only main.rs, found: ['main.rs', 'main', 'cmain']
+E       assert ['main.rs', 'main', 'cmain'] == ['main.rs']
+E         
+E         Left contains 2 more items, first extra item: 'main'

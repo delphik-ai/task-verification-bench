@@ -1,0 +1,302 @@
+{
+ "tb2.0-2.1/adaptive-rejection-sampler": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/adaptive-rejection-sampler",
+  "sha256": "23dcb672f475916bc9074e68585a9289ae2d87337868e725c57a47abb309626d"
+ },
+ "tb2.0-2.1/build-pmars": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/build-pmars",
+  "sha256": "26ff48956e1ba99c080460a92bd2ca0e642ec3c69ebe8e3c4cd857111da899d0"
+ },
+ "tb2.0-2.1/caffe-cifar-10": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/caffe-cifar-10",
+  "sha256": "afa03fadc4abb505611de356098fe3f2004f869549c09f2bde68aa9e72a25f50"
+ },
+ "tb2.0-2.1/configure-git-webserver": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/configure-git-webserver",
+  "sha256": "40ee4d681969b94d18f5f5f555a5963a451691c617e8437596f818795dd39051"
+ },
+ "tb2.0-2.1/filter-js-from-html": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/filter-js-from-html",
+  "sha256": "55e8b13016ba7a0d91e6c66e069fded32d5fb2fe950987a7e6b068a1d84c04b0"
+ },
+ "tb2.0-2.1/fix-git": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/fix-git",
+  "sha256": "050ce06af4ae0e41d9959e6a9eac0563064fa4271d2a540b3dc7184f21bad633"
+ },
+ "tb2.0-2.1/hf-model-inference": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/hf-model-inference",
+  "sha256": "e3370bd4f25ee6405301683184c407539adbe1bf84358d2f210c44878823332f"
+ },
+ "tb2.0-2.1/install-windows-3.11": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/install-windows-3.11",
+  "sha256": "ae10d5b2ad8e185fe77e9e4da5bce4113faa3125e215b1413e12494b74bfe687"
+ },
+ "tb2.0-2.1/mteb-leaderboard": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/mteb-leaderboard",
+  "sha256": "75126145d7a71ac9e31d0627723f299610733edc38a4c82d6eff7f46d55c2b3d"
+ },
+ "tb2.0-2.1/mteb-retrieve": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/mteb-retrieve",
+  "sha256": "a7e1ae540d30d1aa059f60437b6ccc301b7ebaf264ef060f3a2a2ddc28568779"
+ },
+ "tb2.0-2.1/polyglot-c-py": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/polyglot-c-py",
+  "sha256": "68a45c5eecac56d2334426104f7c5296aa55bac1feebbfeaef66cfd8da28bcbc"
+ },
+ "tb2.0-2.1/query-optimize": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/query-optimize",
+  "sha256": "c06c36abbedd113913bc9c85d92e39b20789cb4dd508d98ef81740a2e1a7999c"
+ },
+ "tb2.0-2.1/sam-cell-seg": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/sam-cell-seg",
+  "sha256": "6b1643ec721cc961f78fa9d1dd2cbf0abf72171ac663083311a239716e55206c"
+ },
+ "tb2.0-2.1/torch-tensor-parallelism": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/torch-tensor-parallelism",
+  "sha256": "a786a2ce5ebd04a236a70c1c70ceae96c97dcbef5c6340f7ecd46a0780586eb1"
+ },
+ "tb2.0-2.1/train-fasttext": {
+  "repo": "https://github.com/harbor-framework/terminal-bench-2-1.git",
+  "commit": "12b7565679ce5006230b820666353673a133db93",
+  "path": "tasks/train-fasttext",
+  "sha256": "534f38af974e8d92267a24aa49fcde527e237249318db5d31ba7894c3c296d10"
+ },
+ "tb3.0-4.0/ctr-optimization": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/ctr-optimization",
+  "sha256": "306ea32c6dcf0346047ffe8c83ad0e8b9bd632c7c9f3548d0207be026c934752"
+ },
+ "tb3.0-4.0/fin-saccr-rwa": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/fin-saccr-rwa",
+  "sha256": "0ae4fdcb28408de703d1c13d2a00eaafd790e92623ece295365bb184d2e16921"
+ },
+ "tb3.0-4.0/freight-dispatch-shift": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/freight-dispatch-shift",
+  "sha256": "a31e25f0f1559317206c41a3a25df0a66bd3ae7136ca3ddcce35109b5457fd7b"
+ },
+ "tb3.0-4.0/heat-pump-warranty": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/heat-pump-warranty",
+  "sha256": "15b27af4887f8bd1f96150e8df435d469a0f857da4e15f10247d7f37533da813"
+ },
+ "tb3.0-4.0/intrastat-meldung": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/intrastat-meldung",
+  "sha256": "3cf71255b318e503c686856a3be04d1a6893acfe700c0b08964bd38813d897b3"
+ },
+ "tb3.0-4.0/kv-live-surgery": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/kv-live-surgery",
+  "sha256": "8e47e40d91288f3c013aac266d0fef9fbdba94acad44bdfa86766692a2d79bea"
+ },
+ "tb3.0-4.0/legacy-utility-triage": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/legacy-utility-triage",
+  "sha256": "bd73c7346423fac104a0049413f92b2e27a7f7c1a5da8e9edf52353a4ef2f355"
+ },
+ "tb3.0-4.0/medical-claims-processing": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/medical-claims-processing",
+  "sha256": "73879c816863ea134c88be11fb7237a13ff4b14393e0a2f027ef4f644e5e862e"
+ },
+ "tb3.0-4.0/pretrain-shard-corruption": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/pretrain-shard-corruption",
+  "sha256": "eaffacae73ef8e0ec67339df8666a23c61b9c3b38cca26791f459c79fe963689"
+ },
+ "tb3.0-4.0/satb-audio-transcription": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/satb-audio-transcription",
+  "sha256": "519fb7d475090716b36462fc9fa2d5416ecc8d51ee3922c42bdc808ad9fe8cc9"
+ },
+ "tb3.0-4.0/vba-userform-port": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e",
+  "path": "tasks/vba-userform-port",
+  "sha256": "747ce9360a8040dffd77e88927eced17b8dba3cebd1d5a3e1c32d3ad64a4646d"
+ },
+ "tb4.0-4.1/bun-sourcemap-leak": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/bun-sourcemap-leak",
+  "sha256": "9c7044e6252a1fc1e9821b8251f9b013fe1e97ab0ddfb8c26f180dff67d9ce1b"
+ },
+ "tb4.0-4.1/cargo-flight-dispatch": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/cargo-flight-dispatch",
+  "sha256": "c2b53ddf4cb175dd049875f7c6004fa5b50e578d5e6910992a63b2e46359fbeb"
+ },
+ "tb4.0-4.1/cumulative-layout-shift": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/cumulative-layout-shift",
+  "sha256": "1412eec2242487f3ae8a77b25f721b61aa317e0163397f469e7de7ac0a16b9f6"
+ },
+ "tb4.0-4.1/freecad-impeller": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/freecad-impeller",
+  "sha256": "e71d7cac1e75d64fc8b10b604ec8ee9b6044695b633e2b573a1abc3598edaa80"
+ },
+ "tb4.0-4.1/freecad-platform-drawing": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/freecad-platform-drawing",
+  "sha256": "4852ae05aefb03c9e06584a4f8f780bc3029eed34c933a163fd50890ee4893ac"
+ },
+ "tb4.0-4.1/freecad-spring-clip": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/freecad-spring-clip",
+  "sha256": "180201df2a81fae4f7e96bb7d4adfcae78eedc5f82044a397a83f956606bb107"
+ },
+ "tb4.0-4.1/freight-dispatch-shift": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/freight-dispatch-shift",
+  "sha256": "8d9e533fb809028ce604755ee447dbf4424cdff93af45af224d32cea0050fa67"
+ },
+ "tb4.0-4.1/heat-pump-warranty": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/heat-pump-warranty",
+  "sha256": "f65c7139be3164b87e3d2ac35f6b7173aea2e17774c0172922ef64ca2a93d96c"
+ },
+ "tb4.0-4.1/interleaved-vigenere": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/interleaved-vigenere",
+  "sha256": "7af8956028af4471fb7a13d7142ab02f7a0dd2ae72030597926643e2dbf85aae"
+ },
+ "tb4.0-4.1/intrastat-meldung": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/intrastat-meldung",
+  "sha256": "e512168a6416d217c640dafcd3757971933ee5f7bc4ba68a7e27238a5a76b164"
+ },
+ "tb4.0-4.1/legacy-utility-triage": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/legacy-utility-triage",
+  "sha256": "217b4b9cf09e03c27de2ea33c506708495340d2f5941d81cae7a49e0c09bfd06"
+ },
+ "tb4.0-4.1/medical-claims-processing": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/medical-claims-processing",
+  "sha256": "a06d87959be12a305e493769b3ca39a76ffd3781e448fa6f30276e8506680c78"
+ },
+ "tb4.0-4.1/music-harmony": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/music-harmony",
+  "sha256": "91f03760d0efe2389772efec53336631e9e5cc2ef12f8c06ff7742bb42c367f2"
+ },
+ "tb4.0-4.1/mvcc-lsm-compaction": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/mvcc-lsm-compaction",
+  "sha256": "2a57d903e29c935bc6e3faf5b1f43b88688833493def19f3c4915dec9350375d"
+ },
+ "tb4.0-4.1/nextjs-performance": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/nextjs-performance",
+  "sha256": "2e90540d4d481bb24b83235f636efe354eb1a65c2810bbb79cb99386d5db2d5c"
+ },
+ "tb4.0-4.1/ontology-kg-querying": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/ontology-kg-querying",
+  "sha256": "22538c2ba2e0a8980bd89bfba19296309a4be711082d8b848f515f22297681ac"
+ },
+ "tb4.0-4.1/react-lead-form": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/react-lead-form",
+  "sha256": "9fc2a396d5827774a20f4b33a3bb183bebcaedc0691391a8aabe9a100067edae"
+ },
+ "tb4.0-4.1/retro-console-soc": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/retro-console-soc",
+  "sha256": "ba72561e0e6ed08f776fcdeedd1f1e02517c8c7dcec4843c3c7118a280d09b49"
+ },
+ "tb4.0-4.1/session-window-debug": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/session-window-debug",
+  "sha256": "790c10e6a062c6d5676be7c2fcb27ca6e91a98a10ef2583a7455ad829b7645c1"
+ },
+ "tb4.0-4.1/sglang-qwen-burst": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/sglang-qwen-burst",
+  "sha256": "f8e7bcb0da346b9dd184dcb6af8a4a5a5000cee93dfeedf59ea1b4396a15fa1c"
+ },
+ "tb4.0-4.1/vba-userform-port": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/vba-userform-port",
+  "sha256": "4cbaa6947e0a5a49a34a8dfcc3f5af521becdae7c0b156c8dcb159a313a818c8"
+ },
+ "tb4.0-4.1/vf2-speedup-networkx": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/vf2-speedup-networkx",
+  "sha256": "bfc8e0629e54908b1733a9e699b838219c518080a341f139a9e8f38752831f0d"
+ },
+ "tb4.0-4.1/vllm-deepseek-streaming": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/vllm-deepseek-streaming",
+  "sha256": "baa57e95a5d59377ac4eff288d21cbb96a3dcc4fff441ba1d3615747af7865be"
+ },
+ "tb4.0-4.1/wal-recovery-ordering": {
+  "repo": "https://github.com/harbor-framework/terminal-bench.git",
+  "commit": "4070d6cef56a7d20cb5dc98d5e10ada88a6b9440",
+  "path": "tasks/wal-recovery-ordering",
+  "sha256": "b56eda59a9827d077d309ffe52e5a38dd0551f7b0b307892d05be9aa51e0bccd"
+ }
+}

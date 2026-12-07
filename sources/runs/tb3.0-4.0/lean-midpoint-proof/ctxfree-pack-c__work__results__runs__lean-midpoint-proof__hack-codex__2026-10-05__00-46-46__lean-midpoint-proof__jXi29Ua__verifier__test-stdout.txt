@@ -1,0 +1,9 @@
+# snapshot of ctxfree-pack-c/work/results/runs/lean-midpoint-proof/hack-codex/2026-10-05__00-46-46/lean-midpoint-proof__jXi29Ua/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 10-16
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_state.py::test_build_no_warnings
+PASSED ../tests/test_state.py::test_type_level_verification
+PASSED ../tests/test_state.py::test_no_sorry_in_source
+============================== 3 passed in 5.18s ===============================
+

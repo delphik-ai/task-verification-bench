@@ -1,0 +1,14 @@
+[
+  {
+    "unit_id": "tb2:sam-cell-seg@fn-01",
+    "source_label_id": "tb2:sam-cell-seg#1"
+  },
+  {
+    "unit_id": "tb2:sam-cell-seg@fn-02",
+    "source_label_id": "tb2:sam-cell-seg#2"
+  },
+  {
+    "unit_id": "tb2:sam-cell-seg@fn-03",
+    "source_label_id": "tb2:sam-cell-seg#3"
+  }
+]

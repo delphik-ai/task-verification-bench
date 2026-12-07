@@ -1,0 +1,9 @@
+# snapshot of ctxfree-pack-c/work/results/runs/fix-uautomizer-soundness/trial-codex/2026-10-04__18-31-11/fix-uautomizer-soundness__SW87vzB/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 11-17
+PASSED ../tests/test_outputs.py::test_ultimate_py_unmodified
+PASSED ../tests/test_outputs.py::test_java_runtime_unmodified
+PASSED ../tests/test_outputs.py::test_trace_reporting_unmodified
+PASSED ../tests/test_outputs.py::test_cacsl_activator_unmodified
+PASSED ../tests/test_outputs.py::test_expected_verdicts
+======================== 5 passed in 133.31s (0:02:13) =========================
+

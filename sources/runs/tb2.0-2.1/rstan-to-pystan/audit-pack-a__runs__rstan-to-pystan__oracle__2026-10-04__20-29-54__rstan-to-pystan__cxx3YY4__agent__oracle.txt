@@ -1,0 +1,10 @@
+# snapshot of audit-pack-a/runs/rstan-to-pystan/oracle/2026-10-04__20-29-54/rstan-to-pystan__cxx3YY4/agent/oracle.txt (run record of an audit of the old version); cited lines with context
+# lines 9-16
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Version '8.5.0-2ubuntu10.6' for 'curl' was not found
++ sudo apt-get update -qq
++ sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo: add-apt-repository: command not found
+

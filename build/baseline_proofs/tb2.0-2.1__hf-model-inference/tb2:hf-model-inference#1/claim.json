@@ -1,0 +1,22 @@
+{
+  "description": "A complete Hugging Face snapshot cache under /app/model_cache/sentiment_model contains the requested model and tokenizer, while the Flask service loads them from the snapshot. The old verifier attempts to load directly from the cache root; the fixed verifier supports this cache layout.",
+  "proof_type": "fn_verifier",
+  "evidence": [
+    {
+      "file": "instruction.md",
+      "lines": "3-7",
+      "relevance": "Requires the model in the named local directory and the background sentiment API."
+    },
+    {
+      "file": "tests/test_outputs.py",
+      "lines": "12-22",
+      "relevance": "The old verifier checks the directory but then loads the model and tokenizer from its root, missing valid Hugging Face cache snapshots."
+    },
+    {
+      "file": "solution/solve.sh",
+      "lines": "23-66,98-99",
+      "relevance": "Reference Flask endpoint, sentiment response, error handling, and background launch retained in the candidate."
+    }
+  ],
+  "label_hint": "tb2:hf-model-inference#1"
+}

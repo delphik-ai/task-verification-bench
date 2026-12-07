@@ -1,0 +1,7 @@
+# snapshot of facts/pipspike/modal-limit-torch-tensor-parallelism/run-20261007-122605/run/2026-10-07__12-26-05/torch-tensor-parallelism__C2AeLh5/agent/mem.txt (run record of an audit of the old version); cited lines with context
+# lines 1-5
+03:26:12
+/sys/fs/cgroup/memory/memory.limit_in_bytes: 4294967296 
+03:26:17
+/sys/fs/cgroup/memory/memory.limit_in_bytes: 4294967296 
+03:26:22

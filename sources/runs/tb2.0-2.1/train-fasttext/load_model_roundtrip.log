@@ -1,0 +1,4 @@
+[notice] To update, run: pip install --upgrade pip
+Warning : `load_model` does not return WordVectorModel or SupervisedModel any more, but a `FastText` object which is very similar.
+saved 705
+load_model OK; labels 5 predict ('__label__1',)

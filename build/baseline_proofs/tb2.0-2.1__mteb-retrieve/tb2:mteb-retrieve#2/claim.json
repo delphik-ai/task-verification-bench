@@ -1,0 +1,15 @@
+{
+  "description": "The reference script fails before writing result.txt: old/solution/solve.sh:4 says `import mteb`, while old/environment/Dockerfile:12 says `RUN pip install mteb==1.36.8`. The verifier then fails: old/tests/test_outputs.py:7 says `    assert os.path.exists(\"/app/result.txt\"), \"result.txt file does not exist\"`. The v2 expectation is: The reference script completes with the compatible pin at new/environment/Dockerfile:15: `    && pip install --no-cache-dir mteb==1.36.8 transformers==4.48.3`. The verifier accepts the expected output: new/tests/test_outputs.py:11 says `    expected = \"MTEB: Massive Text Embedding Benchmark\"` and new/tests/test_outputs.py:15 says `        assert lines[0].strip() == expected, \"result.txt contains unexpected value\"`.",
+  "proof_type": "infra",
+  "label_hint": "tb2:mteb-retrieve#2",
+  "failure_stage": "verify",
+  "failure_match": "",
+  "force_build": true,
+  "evidence": [
+    {
+      "path": "environment/Dockerfile",
+      "line": 12,
+      "text": "RUN pip install mteb==1.36.8"
+    }
+  ]
+}

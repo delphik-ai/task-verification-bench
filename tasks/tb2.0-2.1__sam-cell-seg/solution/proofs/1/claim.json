@@ -1,0 +1,11 @@
+{
+  "description": "The old instruction lists weights_path, output_path, rgb_path, and csv_path as bare argparse arguments. T implements those four as required positional arguments while retaining the reference MobileSAM conversion. The old verifier supplies --name options, so T fails its script invocation. T_prime is the same reference implementation with required --name options and should pass both versions. Both sides also use inclusive contour maxima; T writes a CSV inside the old-instruction output folder.",
+  "proof_type": "fn_instruction",
+  "label_hint": "tb2:sam-cell-seg#1",
+  "evidence": [
+    "v1/instruction.md:18-27 lists four bare argument names following \"using argparse\".",
+    "v1/solution/solve.sh:222-225 defines the four required --name options in the reference implementation.",
+    "v1/tests/test_outputs.py:157-175 calls convert_masks.py with --csv_path, --rgb_path, --output_path, and --weights_path and uses check=True.",
+    "v1/tests/test.sh:45-48 awards full reward only when pytest succeeds."
+  ]
+}

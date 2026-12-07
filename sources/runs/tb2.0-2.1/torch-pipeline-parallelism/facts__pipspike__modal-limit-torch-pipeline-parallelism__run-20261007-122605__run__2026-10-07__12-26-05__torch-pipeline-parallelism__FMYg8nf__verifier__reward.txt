@@ -1,0 +1,4 @@
+# snapshot of facts/pipspike/modal-limit-torch-pipeline-parallelism/run-20261007-122605/run/2026-10-07__12-26-05/torch-pipeline-parallelism__FMYg8nf/verifier/reward.txt (run record of an audit of the old version); cited lines with context
+# lines 1-2
+1
+

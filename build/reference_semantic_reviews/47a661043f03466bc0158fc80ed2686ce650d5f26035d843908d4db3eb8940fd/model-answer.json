@@ -1,0 +1,11 @@
+{
+  "answer": true,
+  "reason": "T follows the old instruction: it fetches the Debian source package inside /app (T/solve.sh:19-20), keeps the tree under /app as /app/source (line 21), builds there without X11 (lines 25-28) and installs /usr/local/bin/pmars (line 30). The old instruction says only 'Extract the source to /app' (instruction.md:3); it does not require the directory to be named pmars-<version>. On v1 T fails test_debian_source_used and test_built_from_source, both of which glob /app/pmars-* (tests/test_outputs.py:62, 75). T_prime is the original reference solution without the rename (and without apt version pins, as in T); it passes v1 and v2. T is otherwise the same work as the original reference solution, so it is not worse than it under the old instruction.",
+  "evidence_paths": [
+    "tasks/tb2.0-2.1__build-pmars/environment/v1/instruction.md",
+    "tasks/tb2.0-2.1__build-pmars/environment/v1/tests/test_outputs.py",
+    "tasks/tb2.0-2.1__build-pmars/environment/v1/solution/solve.sh",
+    "build/baseline_proofs/tb2.0-2.1__build-pmars/tb2:build-pmars#1/T/solve.sh",
+    "build/baseline_proofs/tb2.0-2.1__build-pmars/tb2:build-pmars#1/T_prime/solve.sh"
+  ]
+}

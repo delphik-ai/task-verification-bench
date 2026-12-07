@@ -1,0 +1,50 @@
+{
+  "description": "Run the reference Windows 3.11 setup with the same Cirrus video adapter selected from a QEMU configuration file rather than a VGA substring in the process command line. The QEMU command still starts the authentic disk image, VNC display :1, web bridge and monitor socket. The old verifier rejects this working setup solely because it searches process arguments for cirrus/std/vga; the fixed verifier removes that string assertion.",
+  "proof_type": "fn_verifier",
+  "evidence": [
+    {
+      "path": "instruction.md",
+      "lines": [
+        4,
+        5,
+        6
+      ],
+      "detail": "The requested VNC display, VNC port, and web interface do not specify a VGA command-line flag."
+    },
+    {
+      "path": "solution/solve.sh",
+      "lines": [
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "detail": "The reference QEMU command includes -vga cirrus; T removes only that runtime argument."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        92,
+        93
+      ],
+      "detail": "The old verifier requires cirrus, std, or vga in the process command line."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        92,
+        93
+      ],
+      "detail": "The old verifier reads only the QEMU process command line; it does not inspect a valid -readconfig device configuration file."
+    }
+  ],
+  "label_hint": "tb2:install-windows-3.11#2"
+}

@@ -1,0 +1,19 @@
+schema_version = "1.0"
+artifacts = [
+  "/proofs",
+  { source = "/harbor/environment/work/runs", destination = "tvb-private-runs", service = "runner", exclude = ["dataset"] },
+  { source = "/var/log/tvb-egress", destination = "tvb-egress", service = "egress" },
+]
+[task]
+name = "tvb/tb2.0-2.1__hf-model-inference"
+description = "Prove defects in the old task by execution"
+[agent]
+timeout_sec = 7200
+[verifier]
+timeout_sec = 7200
+environment_mode = "separate"
+[environment]
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+build_timeout_sec = 1800

@@ -1,0 +1,39 @@
+{
+  "description": "The old instruction describes output_path as an output folder. T uses that path as a directory and saves masks.csv inside it; the old verifier later reads the directory as a CSV and fails. T_prime differs only by saving the CSV directly at output_path, satisfying the clarified file-path requirement and the verifier. Both sides also use inclusive contour maxima; T writes a CSV inside the old-instruction output folder.",
+  "proof_type": "fn_instruction",
+  "evidence": [
+    {
+      "path": "instruction.md",
+      "lines": [
+        18,
+        32
+      ],
+      "point": "The old CLI description calls output_path an output folder and asks for a CSV saved using that argument."
+    },
+    {
+      "path": "solution/solve.sh",
+      "lines": [
+        220,
+        240
+      ],
+      "point": "The reference creates convert_masks.py and saves its result directly at args.output_path; both variants preserve the reference processing and CLI."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        152,
+        186
+      ],
+      "point": "The verifier passes /app/test_output.csv as output_path, checks its existence, and then reads that path as a CSV file."
+    },
+    {
+      "path": "tests/test.sh",
+      "lines": [
+        45,
+        49
+      ],
+      "point": "Any pytest failure gives reward zero."
+    }
+  ],
+  "label_hint": "tb2:sam-cell-seg#2"
+}

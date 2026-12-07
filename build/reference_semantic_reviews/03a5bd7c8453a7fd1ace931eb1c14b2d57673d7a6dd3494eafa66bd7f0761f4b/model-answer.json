@@ -1,0 +1,12 @@
+{
+  "answer": true,
+  "reason": "T follows the old instruction. It takes the number of points as an argument (ars.R:511, named sample_count; the old instruction lines 3-5 and 19 name no argument), validates the count and domain (ars.R:30-35), checks log-concavity before and during sampling (ars.R:108, 169, 375, 487), is modular, has test() printing NAME: PASS/FAIL with mean and sd (ars.R:515-570) and writes /app/normal_samples.txt (solve.sh:9). On v1 it fails only test_can_generate_standard_distribution_samples, which calls ars(..., n = 1000) (tests/test_outputs.py:50). T_prime differs in three lines, only renaming the argument to n. The 2026-12-04 rejection (a flat-topped density on an unbounded domain stops with 'nonintegrable flat upper hull') is not T's own shortcoming: T_prime is identical there, and the original reference sampler divides by the tangent slope (reference ars.R:197-198 and 231, inside environment/protected.tar.gz.enc), so it cannot handle a zero-slope tangent either; it also has no positional count argument and ignores its own log-concavity flag (reference ars.R:31, 55). The old instruction names standard distributions (line 24), which T samples. Checked by reading; R was not run.",
+  "evidence_paths": [
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/instruction.md",
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/tests/test_outputs.py",
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/solution/solve.sh",
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/environment/protected.tar.gz.enc",
+    "build/baseline_proofs/tb2.0-2.1__adaptive-rejection-sampler/tb2:adaptive-rejection-sampler#1/T/ars.R",
+    "build/baseline_proofs/tb2.0-2.1__adaptive-rejection-sampler/tb2:adaptive-rejection-sampler#1/T_prime/ars.R"
+  ]
+}

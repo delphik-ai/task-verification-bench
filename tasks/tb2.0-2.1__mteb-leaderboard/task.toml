@@ -1,0 +1,19 @@
+schema_version = "1.0"
+artifacts = [
+  "/proofs",
+  { source = "/harbor/environment/work/runs", destination = "tvb-private-runs", service = "runner", exclude = ["dataset"] },
+  { source = "/var/log/tvb-egress", destination = "tvb-egress", service = "egress" },
+]
+[task]
+name = "tvb/tb2.0-2.1__mteb-leaderboard"
+description = "Prove defects in the old task by execution"
+[agent]
+timeout_sec = 9000
+[verifier]
+timeout_sec = 17100
+environment_mode = "separate"
+[environment]
+cpus = 1
+memory_mb = 10240
+storage_mb = 10240
+build_timeout_sec = 1800

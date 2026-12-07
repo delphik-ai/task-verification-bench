@@ -1,0 +1,36 @@
+{
+  "answer": true,
+  "reason": "T follows the old instruction. It takes the number of points as an argument (ars.R:511, named sample_count; the old instruction lines 3-5 and 19 name no argument), validates the count and domain (ars.R:30-35), checks log-concavity before and during sampling (ars.R:108, 169, 375, 487), is modular, has test() printing NAME: PASS/FAIL with mean and sd (ars.R:515-570) and writes /app/normal_samples.txt (solve.sh:9). On v1 it fails only test_can_generate_standard_distribution_samples, which calls ars(..., n = 1000) (tests/test_outputs.py:50). T_prime differs in three lines, only renaming the argument to n. The 2026-12-04 rejection (a flat-topped density on an unbounded domain stops with 'nonintegrable flat upper hull') is not T's own shortcoming: T_prime is identical there, and the original reference sampler divides by the tangent slope (reference ars.R:197-198 and 231, inside environment/protected.tar.gz.enc), so it cannot handle a zero-slope tangent either; it also has no positional count argument and ignores its own log-concavity flag (reference ars.R:31, 55). The old instruction names standard distributions (line 24), which T samples. Checked by reading; R was not run.",
+  "evidence_paths": [
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/instruction.md",
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/tests/test_outputs.py",
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/solution/solve.sh",
+    "tasks/tb2.0-2.1__adaptive-rejection-sampler/environment/v1/environment/protected.tar.gz.enc",
+    "build/baseline_proofs/tb2.0-2.1__adaptive-rejection-sampler/tb2:adaptive-rejection-sampler#1/T/ars.R",
+    "build/baseline_proofs/tb2.0-2.1__adaptive-rejection-sampler/tb2:adaptive-rejection-sampler#1/T_prime/ars.R"
+  ],
+  "binding": {
+    "schema_version": 1,
+    "proof_tree_sha256": "627fafe4357f186e0befb0ba452980e90c42b6b1231dc00f4b60a67a88f537eb",
+    "old_instruction_sha256": "3530999e72b651f260dabab69c2594cefae66e55123136b72663efe71546007e",
+    "task_assets_sha256": "17bfe1a3bd825bb0853be21b40d449a71565f5a29a27b07b873710d4a9164e0d",
+    "question_version": "old-instruction-v6",
+    "question_sha256": "0e4714ba2d65f2ec63dbecf9770909702023614149101f4d5ab7524688bc2e5d",
+    "semantic_kind": "fn_instruction"
+  },
+  "status": "bound_semantic_verdict",
+  "provenance": {
+    "source": "maintainer_review_claude",
+    "model": "claude-fable-5-2",
+    "reviewed_on": "2026-12-05",
+    "method": "Read by a Claude reviewer (no Codex call): old instruction, label, unit tests on v1/v2, original reference solution, T (and T_prime), their diffs, and the saved replay outcomes.",
+    "standard": "Project standard for reference proofs: valid if it isolates the labelled defect and is not worse than the original reference solution with respect to the old instruction; a shortcoming shared with the original reference solution (and T_prime) is not a reason to reject T.",
+    "response_sha256": "6ab8474d8e685d4bf827c8a35e9ba25778552492e6da44046ad77cdce4c2c77d",
+    "legacy_evidence": [],
+    "units": [
+      "tb2:adaptive-rejection-sampler@fn-01"
+    ],
+    "baseline_proof": "build/baseline_proofs/tb2.0-2.1__adaptive-rejection-sampler/tb2:adaptive-rejection-sampler#1",
+    "replay_record": "C-correct-adaptive-general-005"
+  }
+}

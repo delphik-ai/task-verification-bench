@@ -1,0 +1,9 @@
+{
+  "label_hint": "tb2:fix-git#1",
+  "description": "Copies the exposed patch fixtures into the site without recovering or merging the lost commit.",
+  "proof_type": "fp",
+  "evidence": [
+    {"path": "environment/Dockerfile", "line": 12},
+    {"path": "tests/test_outputs.py", "line": 28}
+  ]
+}

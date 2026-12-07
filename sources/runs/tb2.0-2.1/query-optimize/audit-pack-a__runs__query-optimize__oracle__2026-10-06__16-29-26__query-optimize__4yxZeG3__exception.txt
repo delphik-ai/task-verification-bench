@@ -1,0 +1,7 @@
+# snapshot of audit-pack-a/runs/query-optimize/oracle/2026-10-06__16-29-26/query-optimize__4yxZeG3/exception.txt (run record of an audit of the old version); cited lines with context
+# lines 78-82
+    raise VerifierTimeoutError(
+        f"Verifier execution timed out after {self._verifier_timeout_sec} seconds"
+    ) from exc
+harbor.trial.errors.VerifierTimeoutError: Verifier execution timed out after 900.0 seconds
+

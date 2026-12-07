@@ -1,0 +1,11 @@
+{
+  "description": "T optimizes the supplied SQL query and, while comparing the original join plan, temporarily creates and removes a candidate index on senses. The old instruction asks for query optimization and a sol.sql deliverable but does not forbid this ordinary indexing experiment. The database is logically restored; its bytes can change because SQLite rewrites pages. T_prime produces the same final optimized query after a read-only plan inspection, satisfying the fixed no-database-modification requirement.",
+  "proof_type": "fn_instruction",
+  "label_hint": "tb2:query-optimize#1",
+  "evidence": [
+    "v1/instruction.md:4-9 requests efficient SQLite query and sol.sql, no prohibition on database edits",
+    "v2/instruction.md:7 newly says Do not modify the database file in any way",
+    "v1/tests/test_outputs.py:77-79 compares the original database SHA256",
+    "Terminal Bench 2.1 maintainer PR #53 describes adding and dropping an index during experimentation as a failure mode"
+  ]
+}

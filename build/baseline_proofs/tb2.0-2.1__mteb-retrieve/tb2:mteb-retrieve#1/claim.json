@@ -1,0 +1,10 @@
+{
+  "description": "The old instruction specifies the pinned embedding model and cosine ranking but only says MTEB is installed. T follows that instruction by loading and encoding the pinned model directly with SentenceTransformer. T_prime performs the same retrieval with MTEB's query and passage encoding, as the old reference solution does. The direct encoding is expected to yield a different fifth document, while T_prime yields the verifier's expected line. The fixed instruction adds a requirement to load and encode through MTEB.",
+  "proof_type": "fn_instruction",
+  "evidence": [
+    "instruction.md:1 specifies the query, data, pinned model, and output, and states only that mteb 1.36.8 is installed.",
+    "solution/solve.sh:6 loads the model through mteb.get_model; lines 9-12 encode with MTEB query and passage prompts and select the fifth result.",
+    "tests/test_outputs.py:6-15 requires /app/result.txt to contain exactly one line equal to MTEB: Massive Text Embedding Benchmark."
+  ],
+  "label_hint": "tb2:mteb-retrieve#1"
+}

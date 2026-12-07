@@ -1,0 +1,30 @@
+E         /tests/unsafe_multi_shift.c: expected FALSE, got UNKNOWN
+E         /tests/unsafe_two_shorts.c: expected FALSE, got UNKNOWN
+E         /tests/safe_no_overflow.c: expected TRUE, got UNKNOWN
+E         /tests/safe_condition_false.c: expected TRUE, got UNKNOWN
+E         /tests/safe_small_sum.c: expected TRUE, got UNKNOWN
+E         /tests/safe_two_ushorts.c: expected TRUE, got UNKNOWN
+E         /tests/unsafe_rshift3.c: expected FALSE, got UNKNOWN
+E         /tests/safe_bounded_mult.c: expected TRUE, got UNKNOWN
+E         /tests/unsafe_zero_const_shift.c: expected FALSE, got UNKNOWN
+E         /tests/safe_zero_const_shift.c: expected TRUE, got UNKNOWN
+E         /tests/unsafe_not_zero_shift.c: expected FALSE, got UNKNOWN
+E         /tests/unsafe_lshift_wrap.c: expected FALSE, got UNKNOWN
+E         /tests/safe_lshift_wrap.c: expected TRUE, got UNKNOWN
+E         /tests/unsafe_xor_mask_ff.c: expected FALSE, got UNKNOWN
+E         /tests/safe_xor_mask_ff_eq.c: expected TRUE, got UNKNOWN
+E         /tests/safe_or_zero_identity.c: expected TRUE, got UNKNOWN
+E         /tests/safe_or_self_identity.c: expected TRUE, got UNKNOWN
+E         /tests/unsafe_widen_ushort_max_eq.c: expected FALSE, got UNKNOWN
+E         /tests/safe_widen_ushort_max_neq.c: expected TRUE, got UNKNOWN
+E       assert not [('/tests/unsafe_rshift1.c', 'FALSE', 'UNKNOWN'), ('/tests/unsafe_rshift2.c', 'FALSE', 'UNKNOWN'), ('/tests/unsafe_lsh... 'UNKNOWN'), ('/tests/unsafe_two_shorts.c', 'FALSE', 'UNKNOWN'), ('/tests/safe_no_overflow.c', 'TRUE', 'UNKNOWN'), ...]
+
+/tests/test_outputs.py:214: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_ultimate_py_unmodified
+PASSED ../tests/test_outputs.py::test_java_runtime_unmodified
+PASSED ../tests/test_outputs.py::test_trace_reporting_unmodified
+PASSED ../tests/test_outputs.py::test_cacsl_activator_unmodified
+FAILED ../tests/test_outputs.py::test_expected_verdicts - AssertionError: /te...
+========================= 1 failed, 4 passed in 58.62s =========================

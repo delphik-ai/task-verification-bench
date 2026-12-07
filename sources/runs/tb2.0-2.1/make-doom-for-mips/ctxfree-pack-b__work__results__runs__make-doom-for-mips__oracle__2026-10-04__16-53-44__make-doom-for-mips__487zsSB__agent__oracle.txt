@@ -1,0 +1,16 @@
+# snapshot of ctxfree-pack-b/work/results/runs/make-doom-for-mips/oracle/2026-10-04__16-53-44/make-doom-for-mips__487zsSB/agent/oracle.txt (run record of an audit of the old version); cited lines with context
+# lines 237-243
+E: Failed to fetch http://deb.debian.org/debian/pool/main/g/glibc/libc-devtools_2.36-9%2bdeb12u13_amd64.deb  404  Not Found [IP: 151.101.194.132 80]
+E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/n/nss/libnss3_3.87.1-1%2bdeb12u1_amd64.deb  404  Not Found [IP: 151.101.194.132 80]
+E: Failed to fetch http://deb.debian.org/debian/pool/main/c/curl/libcurl3-nss_7.88.1-10%2bdeb12u14_amd64.deb  404  Not Found [IP: 151.101.194.132 80]
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+/tmp/mips.patch:4700: trailing whitespace.
+    
+/tmp/mips.patch:4933: trailing whitespace.
+# lines 252-257
+warning: 498 lines add whitespace errors.
+mkdir -p build/llvm
+[Generating LLVM IR for dummy.c]
+make: clang: No such file or directory
+make: *** [Makefile:62: build/llvm/dummy.ll] Error 127
+

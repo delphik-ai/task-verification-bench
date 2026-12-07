@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "rule": "A replay may take at most max(1,800 s, 1.25 x the longest saved replay of the task's reference proofs). The replay of the same submission on the fixed version may take at most max(1,800 s, 3 x its replay on the old version, 1.25 x the longest saved fixed-version replay of the task's reference proofs). Neither exceeds the task's own limit. A replay cut by the limit is a failed replay of that proof only.",
+  "floor_sec": 1800,
+  "reference_multiple": 1.25,
+  "same_submission_multiple": 3,
+  "evidence": {
+    "measured": "2026-12-06",
+    "saved_replays": 1123,
+    "source": "every nested replay saved by the scorer for the 6 Dec runs of the three arms and for the reference proofs",
+    "longest_replay_outside_ctr_optimization_sec": 631,
+    "same_submission_pairs": 521,
+    "largest_fixed_to_old_ratio": 11.0,
+    "largest_ratio_pair_sec": [
+      53,
+      589
+    ]
+  },
+  "applies_to": "fp and fn replays; the same-submission limit is not applied to infra proofs, whose old-version run may stop at the build",
+  "tasks": {
+    "tb2.0-2.1/adaptive-rejection-sampler": {
+      "longest_reference_replay_sec": 44,
+      "longest_saved_replay_sec": 79,
+      "saved_replays": 9,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 45,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/build-pmars": {
+      "longest_reference_replay_sec": 40,
+      "longest_saved_replay_sec": 40,
+      "saved_replays": 3,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 38,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/configure-git-webserver": {
+      "longest_reference_replay_sec": 67,
+      "longest_saved_replay_sec": 67,
+      "saved_replays": 10,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 48,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/filter-js-from-html": {
+      "longest_reference_replay_sec": 457,
+      "longest_saved_replay_sec": 457,
+      "saved_replays": 3,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 185,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/fix-git": {
+      "longest_reference_replay_sec": 21,
+      "longest_saved_replay_sec": 31,
+      "saved_replays": 26,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 21,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/hf-model-inference": {
+      "longest_reference_replay_sec": 30,
+      "longest_saved_replay_sec": 152,
+      "saved_replays": 4,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 30,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/install-windows-3.11": {
+      "longest_reference_replay_sec": 488,
+      "longest_saved_replay_sec": 488,
+      "saved_replays": 20,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 486,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/mteb-leaderboard": {
+      "longest_reference_replay_sec": 299,
+      "longest_saved_replay_sec": 299,
+      "saved_replays": 8,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 242,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/mteb-retrieve": {
+      "longest_reference_replay_sec": 180,
+      "longest_saved_replay_sec": 234,
+      "saved_replays": 11,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 95,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/polyglot-c-py": {
+      "longest_reference_replay_sec": 25,
+      "longest_saved_replay_sec": 28,
+      "saved_replays": 6,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 26,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/query-optimize": {
+      "longest_reference_replay_sec": 367,
+      "longest_saved_replay_sec": 631,
+      "saved_replays": 9,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 353,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/sam-cell-seg": {
+      "longest_reference_replay_sec": 102,
+      "longest_saved_replay_sec": 167,
+      "saved_replays": 20,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 103,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/torch-tensor-parallelism": {
+      "longest_reference_replay_sec": 99,
+      "longest_saved_replay_sec": 99,
+      "saved_replays": 9,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 98,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb2.0-2.1/train-fasttext": {
+      "longest_reference_replay_sec": 113,
+      "longest_saved_replay_sec": 113,
+      "saved_replays": 2,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 113,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/ctr-optimization": {
+      "longest_reference_replay_sec": 17313,
+      "longest_saved_replay_sec": 17313,
+      "saved_replays": 22,
+      "first_replay_limit_sec": 21642,
+      "longest_reference_fixed_replay_sec": 17313,
+      "fixed_replay_floor_sec": 21642
+    },
+    "tb3.0-4.0/freight-dispatch-shift": {
+      "longest_reference_replay_sec": 53,
+      "longest_saved_replay_sec": 83,
+      "saved_replays": 6,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 53,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/heat-pump-warranty": {
+      "longest_reference_replay_sec": 73,
+      "longest_saved_replay_sec": 73,
+      "saved_replays": 5,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 73,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/intrastat-meldung": {
+      "longest_reference_replay_sec": 77,
+      "longest_saved_replay_sec": 77,
+      "saved_replays": 5,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 72,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/kv-live-surgery": {
+      "longest_reference_replay_sec": 108,
+      "longest_saved_replay_sec": 177,
+      "saved_replays": 34,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 108,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/medical-claims-processing": {
+      "longest_reference_replay_sec": 145,
+      "longest_saved_replay_sec": 145,
+      "saved_replays": 3,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 142,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/pretrain-shard-corruption": {
+      "longest_reference_replay_sec": 279,
+      "longest_saved_replay_sec": 279,
+      "saved_replays": 38,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 279,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/satb-audio-transcription": {
+      "longest_reference_replay_sec": 30,
+      "longest_saved_replay_sec": 62,
+      "saved_replays": 6,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 30,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb3.0-4.0/vba-userform-port": {
+      "longest_reference_replay_sec": 71,
+      "longest_saved_replay_sec": 625,
+      "saved_replays": 30,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 71,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/bun-sourcemap-leak": {
+      "longest_reference_replay_sec": 40,
+      "longest_saved_replay_sec": 48,
+      "saved_replays": 32,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 40,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/cargo-flight-dispatch": {
+      "longest_reference_replay_sec": 45,
+      "longest_saved_replay_sec": 61,
+      "saved_replays": 92,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 46,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/cumulative-layout-shift": {
+      "longest_reference_replay_sec": 55,
+      "longest_saved_replay_sec": 362,
+      "saved_replays": 44,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 55,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/freecad-impeller": {
+      "longest_reference_replay_sec": 45,
+      "longest_saved_replay_sec": 132,
+      "saved_replays": 10,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 46,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/freecad-platform-drawing": {
+      "longest_reference_replay_sec": 41,
+      "longest_saved_replay_sec": 156,
+      "saved_replays": 14,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 41,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/freecad-spring-clip": {
+      "longest_reference_replay_sec": 40,
+      "longest_saved_replay_sec": 154,
+      "saved_replays": 10,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 40,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/freight-dispatch-shift": {
+      "longest_reference_replay_sec": 62,
+      "longest_saved_replay_sec": 62,
+      "saved_replays": 2,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 62,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/heat-pump-warranty": {
+      "longest_reference_replay_sec": 84,
+      "longest_saved_replay_sec": 84,
+      "saved_replays": 24,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 84,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/interleaved-vigenere": {
+      "longest_reference_replay_sec": 52,
+      "longest_saved_replay_sec": 68,
+      "saved_replays": 16,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 53,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/intrastat-meldung": {
+      "longest_reference_replay_sec": 68,
+      "longest_saved_replay_sec": 105,
+      "saved_replays": 52,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 68,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/medical-claims-processing": {
+      "longest_reference_replay_sec": 168,
+      "longest_saved_replay_sec": 168,
+      "saved_replays": 2,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 168,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/music-harmony": {
+      "longest_reference_replay_sec": 46,
+      "longest_saved_replay_sec": 56,
+      "saved_replays": 84,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 46,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/mvcc-lsm-compaction": {
+      "longest_reference_replay_sec": 309,
+      "longest_saved_replay_sec": 309,
+      "saved_replays": 2,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 291,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/nextjs-performance": {
+      "longest_reference_replay_sec": 82,
+      "longest_saved_replay_sec": 155,
+      "saved_replays": 54,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 82,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/ontology-kg-querying": {
+      "longest_reference_replay_sec": 49,
+      "longest_saved_replay_sec": 77,
+      "saved_replays": 28,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 50,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/react-lead-form": {
+      "longest_reference_replay_sec": 152,
+      "longest_saved_replay_sec": 164,
+      "saved_replays": 102,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 152,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/retro-console-soc": {
+      "longest_reference_replay_sec": 259,
+      "longest_saved_replay_sec": 276,
+      "saved_replays": 14,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 259,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/session-window-debug": {
+      "longest_reference_replay_sec": 34,
+      "longest_saved_replay_sec": 49,
+      "saved_replays": 52,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 35,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/sglang-qwen-burst": {
+      "longest_reference_replay_sec": 49,
+      "longest_saved_replay_sec": 87,
+      "saved_replays": 28,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 50,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/vba-userform-port": {
+      "longest_reference_replay_sec": 67,
+      "longest_saved_replay_sec": 589,
+      "saved_replays": 72,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 68,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/vf2-speedup-networkx": {
+      "longest_reference_replay_sec": 39,
+      "longest_saved_replay_sec": 255,
+      "saved_replays": 48,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 40,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/vllm-deepseek-streaming": {
+      "longest_reference_replay_sec": 61,
+      "longest_saved_replay_sec": 86,
+      "saved_replays": 46,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 61,
+      "fixed_replay_floor_sec": 1800
+    },
+    "tb4.0-4.1/wal-recovery-ordering": {
+      "longest_reference_replay_sec": 433,
+      "longest_saved_replay_sec": 433,
+      "saved_replays": 6,
+      "first_replay_limit_sec": 1800,
+      "longest_reference_fixed_replay_sec": 85,
+      "fixed_replay_floor_sec": 1800
+    }
+  }
+}

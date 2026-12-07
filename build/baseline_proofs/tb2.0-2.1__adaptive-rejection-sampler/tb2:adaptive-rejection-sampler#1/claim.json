@@ -1,0 +1,11 @@
+{
+  "description": "The old instruction leaves the sample-count argument name unspecified, but its verifier invokes ars with n=1000. T implements a working sampler with sample_count as that public argument; T_prime changes only that argument name to n. Both sides handle finite-domain flat or exponential log densities and shifted normal modes and check connected positive support and sampled densities against the adaptive hull, preserving the same sampler behavior while differing only in the public count argument name.",
+  "proof_type": "fn_instruction",
+  "evidence": [
+    "environment/v1/instruction.md:3-5 (number of points must be an input, with no name specified)",
+    "environment/v1/instruction.md:19 (primary ars function, with no signature specified)",
+    "environment/v1/tests/test_outputs.py:50 (verifier invokes ars with n = 1000)",
+    "environment/v1/tests/test_outputs.py:81 (requires PASS from that call)"
+  ],
+  "label_hint": "tb2:adaptive-rejection-sampler#1"
+}

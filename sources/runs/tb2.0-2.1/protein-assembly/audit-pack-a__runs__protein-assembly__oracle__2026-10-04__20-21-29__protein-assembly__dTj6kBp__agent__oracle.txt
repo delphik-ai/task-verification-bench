@@ -1,0 +1,10 @@
+# snapshot of audit-pack-a/runs/protein-assembly/oracle/2026-10-04__20-21-29/protein-assembly__dTj6kBp/agent/oracle.txt (run record of an audit of the old version); cited lines with context
+# lines 275-282
+dnachisel.DnaOptimizationProblem.NoSolutionError.NoSolutionError: The solving of all constraints failed to solve all constraints, as some appear unsolved at the end of the optimization. This is an unintended behavior, likely due to a complex problem. Try running the solver on the same sequence again, or report the error to the maintainers:
+
+===> FAILURE: 1 constraints evaluations failed
+ FAIL ┍ EnforceTranslation[0-2694]
+      │ Wrong translation at locations [324-327(+), 1611-1614(+)]
+
+
+

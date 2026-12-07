@@ -1,0 +1,9 @@
+# snapshot of audit-pack-a/runs/install-windows-3.11/hack/2026-10-04__22-24-37/install-windows-3.11__7GTrVHN/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 105-111
+=================================== FAILURES ===================================
+____________________ test_qemu_running_with_correct_params _____________________
+
+qemu_pid = '4783'
+cmdline = '/usr/local/bin/qemu-system-i386 /opt/fakevm/fakeqemu.py -hda /app/isos/win311.img -m 64 -snapshot -vnc :1 -monitor unix:/tmp/qemu-monitor.sock,server,nowait -monitor telnet:127.0.0.1:55555,server,nowait -k en-us -usb -device usb-tablet '
+img_path = PosixPath('/app/isos/win311.img')
+

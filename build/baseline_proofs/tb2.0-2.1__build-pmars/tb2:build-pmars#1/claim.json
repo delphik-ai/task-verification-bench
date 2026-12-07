@@ -1,0 +1,11 @@
+{
+  "label_hint": "tb2:build-pmars#1",
+  "description": "The old instruction permits a source tree at /app/source, which the unchanged verifier rejects.",
+  "proof_type": "fn_instruction",
+  "evidence": [
+    {
+      "path": "tests/test_outputs.py",
+      "line": 13
+    }
+  ]
+}

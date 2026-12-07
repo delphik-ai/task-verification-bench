@@ -1,0 +1,9 @@
+# snapshot of ctxfree-pack-b/work/results/runs/build-pmars/oracle/2026-10-04__16-43-16/build-pmars__AsnuVh2/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 203-209
+        """
+        binary = Path("/usr/local/bin/pmars")
+>       assert binary.exists(), "pmars not installed at /usr/local/bin/pmars"
+E       AssertionError: pmars not installed at /usr/local/bin/pmars
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/usr/local/bin/pmars').exists

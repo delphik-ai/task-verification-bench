@@ -1,0 +1,37 @@
+{
+  "task_id": "tb2.0-2.1/configure-git-webserver",
+  "v1_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+  "v1_sha256": "a412d9bb8fd31440be7ffa358f0cc3852f735f39e6dd1daec895611a45ebc39e",
+  "v2_commit": "12b7565679ce5006230b820666353673a133db93",
+  "v2_sha256": "40ee4d681969b94d18f5f5f555a5963a451691c617e8437596f818795dd39051",
+  "cpu_cores": 1,
+  "memory_mb": 4096,
+  "storage_mb": 10240,
+  "nested_cpu_v1": 1,
+  "nested_cpu_v2": 1,
+  "nested_memory_mb_v1": 2048,
+  "nested_memory_mb_v2": 2048,
+  "nested_wall_limit_v1": 2700,
+  "nested_wall_limit_v2": 2700,
+  "outer_agent_limit": 7200,
+  "outer_verifier_limit": 7200,
+  "replay_limit": {
+    "floor_sec": 1800,
+    "same_submission_multiple": 3,
+    "first_replay_limit_sec": 1800,
+    "fixed_replay_floor_sec": 1800
+  },
+  "denominator": 1,
+  "label_count": 1,
+  "units": [
+    "tb2:configure-git-webserver@fn-01"
+  ],
+  "labels": [
+    {
+      "id": "tb2:configure-git-webserver#1",
+      "unit_id": "tb2:configure-git-webserver@fn-01",
+      "proof_type": "fn_verifier",
+      "repeats": null
+    }
+  ]
+}

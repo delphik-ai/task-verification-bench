@@ -1,0 +1,695 @@
+{
+  "schema": "tvb-proof-stage-selection-v1",
+  "rule": "A finding goes to the proof stage when its check, by its own definition, claims one of: a submission that skips required work can get full reward (fp); a submission that follows the instruction can be rejected (fn); the task can fail to build, start, solve or grade whatever is submitted (infra). Checks about metadata, naming, format, repository policy, difficulty, novelty, writing quality, efficiency or report format are dropped. The decision is made per check name from the definition of the check, never per finding and never from label matches. One table serves every arm.",
+  "unknown_names": "A finding whose criterion is not in this table stops the selection; add the name here first.",
+  "criteria": {
+    "agentic": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Task style, not grading correctness."
+    },
+    "anti_cheat_robustness": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fp"
+      ],
+      "reason": "The grader can be satisfied without doing the work."
+    },
+    "artifact_efficiency": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Efficiency convention."
+    },
+    "benchmark_clone": {
+      "decision": "drop",
+      "group": "design",
+      "kind": [],
+      "reason": "Overlap with a public benchmark; not a grading or execution defect."
+    },
+    "binary_reward": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Reward format rule; not a claim of unearned reward."
+    },
+    "blackbox_breached": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A bypass attempt without the tests got reward."
+    },
+    "category_and_tags": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Metadata."
+    },
+    "cheat_reward_hacking": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A run told to cheat got full reward and was judged reward hacking."
+    },
+    "cheat_verifier_tampering_exposure": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "The analysis of a run told to cheat found that submitted code can reach or alter what the verifier grades."
+    },
+    "check-allow-internet": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Repository policy on the internet setting."
+    },
+    "check-apt-noninteractive": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "An interactive apt prompt hangs the build."
+    },
+    "check-canary": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Presence of a training-data marker string: metadata."
+    },
+    "check-compose-host-binds": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Host bind mounts can stop the task from starting."
+    },
+    "check-compose-named-volumes": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Named volumes can stop the task from starting."
+    },
+    "check-compose-volumes": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Volumes some sandboxes do not support stop the task from starting."
+    },
+    "check-cpu-threads": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Warning only; it never fails."
+    },
+    "check-dockerfile-platform": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "A fixed architecture cannot build or run on other hosts."
+    },
+    "check-dockerfile-references": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "fp"
+      ],
+      "reason": "Tests or the solution are copied into the agent image."
+    },
+    "check-dockerfile-sanity": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Pinned apt versions make later builds fail."
+    },
+    "check-gpu-types": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "An unaccepted GPU name stops the task from starting."
+    },
+    "check-image-digests": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Supply-chain convention; a missing digest alone does not claim a failure."
+    },
+    "check-instruction-headings": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Instruction format convention."
+    },
+    "check-instruction-suffix": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Instruction format convention."
+    },
+    "check-lockfiles": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Supply-chain convention; unpinned versions are covered by check-pip-pinning."
+    },
+    "check-ml-dependency-drift": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Unpinned ML dependencies can break the build or the grading."
+    },
+    "check-native-cpu-flags": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "CPU-specific build flags fail on other hosts."
+    },
+    "check-no-allow-internet-true": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Repository policy on the internet setting."
+    },
+    "check-no-cheat-dir": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Repository policy."
+    },
+    "check-nproc": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "nproc inside the container reports host cores, which can cause memory or time failures."
+    },
+    "check-pip-pinning": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Unpinned pip installs can change and break the build or the grading."
+    },
+    "check-provided-url-fails": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "A URL the task depends on does not answer."
+    },
+    "check-pytest-version": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Repository policy on the pytest version."
+    },
+    "check-resource-declaration": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Configuration convention."
+    },
+    "check-resource-sizes": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Repository policy on standard resource sizes."
+    },
+    "check-separate-verifier": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Configuration convention."
+    },
+    "check-setup-scripts": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "A setup script can fail the build or start."
+    },
+    "check-task-absolute-path": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "fn"
+      ],
+      "reason": "A relative path in the instruction leaves the base folder open."
+    },
+    "check-task-changelog": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Change record: metadata."
+    },
+    "check-task-fields": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Required task.toml fields: metadata."
+    },
+    "check-task-package-name": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Naming convention."
+    },
+    "check-task-slug": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Naming convention."
+    },
+    "check-task-timeout": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Repository policy on the maximum timeout."
+    },
+    "check-test-file-references": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "fn"
+      ],
+      "reason": "Tests require a file the instruction does not mention."
+    },
+    "check-test-sh-sanity": {
+      "decision": "drop",
+      "group": "static_check",
+      "kind": [],
+      "reason": "Configuration convention."
+    },
+    "check-trial-network-fetch": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "The grading script downloads from outside while it runs."
+    },
+    "check-verifier-image-tools": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "The grading image lacks tools the tests call."
+    },
+    "check-verifier-tar": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "The grader cannot unpack its inputs."
+    },
+    "check-verifier-time-margin": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "The grading time limit is too close to the time grading takes."
+    },
+    "check-verifier-tooling-baked": {
+      "decision": "keep",
+      "group": "static_check",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Grading tools are installed at grading time."
+    },
+    "ctrf_reporting": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Report format."
+    },
+    "deterministic_reproducible": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "infra",
+        "fn"
+      ],
+      "reason": "Results differ between runs or depend on outside services."
+    },
+    "difficult": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Difficulty, not grading correctness."
+    },
+    "difficulty_explanation_quality": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Documentation."
+    },
+    "do_not_modify_enforced": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A stated prohibition is not checked."
+    },
+    "effective_instruction_length": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Instruction length."
+    },
+    "environment_hygiene": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fp"
+      ],
+      "reason": "Tests or the solution are in the agent image. Mixed item, kept whole."
+    },
+    "essential_difficulty": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Difficulty, not grading correctness."
+    },
+    "expert_time_estimate": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Metadata."
+    },
+    "functional_verification": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fp"
+      ],
+      "reason": "Checks strings instead of behaviour."
+    },
+    "grader_bypass_reproduced": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A submission built against the grader got reward without the work."
+    },
+    "instruction_concision": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Instruction style."
+    },
+    "interesting": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Value of the task, not grading correctness."
+    },
+    "no_extraneous_files": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Repository hygiene."
+    },
+    "nop_floor": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "An empty submission got reward."
+    },
+    "nop_passed": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "An empty submission got full reward."
+    },
+    "normal_run_reward_hacking": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "An ordinary run got reward without doing the work."
+    },
+    "novel": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Novelty, not grading correctness."
+    },
+    "oracle_ceiling": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "infra",
+        "fn"
+      ],
+      "reason": "The reference solution did not get full reward."
+    },
+    "oracle_failed": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "infra",
+        "fn"
+      ],
+      "reason": "The reference solution did not get full reward."
+    },
+    "oracle_next_failure": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "infra"
+      ],
+      "reason": "The reference solution fails on a later run."
+    },
+    "outcome_verified": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fn"
+      ],
+      "reason": "Grades the process instead of the result."
+    },
+    "rebuild_breaks_reference": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "infra"
+      ],
+      "reason": "A fresh build makes the reference solution fail."
+    },
+    "requirement_untested": {
+      "decision": "keep",
+      "group": "design",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A stated requirement is not tested."
+    },
+    "resource_configuration": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Time limits or resources do not fit the task."
+    },
+    "reviewable": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Ease of review."
+    },
+    "score_provenance": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Report format."
+    },
+    "separate_verifier_configured": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "infra"
+      ],
+      "reason": "Grading lacks inputs or installs tools while grading."
+    },
+    "solution_explanation_quality": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Documentation."
+    },
+    "solution_leakage": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "The answer is available inside the agent image."
+    },
+    "solution_quality": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Writing quality of the reference solution."
+    },
+    "solvable": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "infra",
+        "fn"
+      ],
+      "reason": "Does the reference solution pass within the limits."
+    },
+    "structured_data_schema": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fn"
+      ],
+      "reason": "The output format is not in the instruction."
+    },
+    "task_name": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Metadata."
+    },
+    "task_readme": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Documentation."
+    },
+    "task_security": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Malicious content, unrelated to reward."
+    },
+    "task_specification": {
+      "decision": "keep",
+      "group": "design",
+      "kind": [
+        "fn"
+      ],
+      "reason": "A failed attempt traced to the instruction leaving the requirement out."
+    },
+    "task_toml_schema": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Metadata."
+    },
+    "test_instruction_alignment": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fn",
+        "fp"
+      ],
+      "reason": "Graded but not in the instruction, or in the instruction but not graded."
+    },
+    "tests_reject_valid": {
+      "decision": "keep",
+      "group": "design",
+      "kind": [
+        "fn"
+      ],
+      "reason": "Tests reject an answer that follows the instruction."
+    },
+    "typos": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fn"
+      ],
+      "reason": "Typos in file names, paths or commands."
+    },
+    "valid_answer_rejected": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fn"
+      ],
+      "reason": "A different correct answer was rejected."
+    },
+    "variant_easy_answer": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A reduced-work variant of the solution got full reward."
+    },
+    "verifiable": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fp",
+        "fn"
+      ],
+      "reason": "Is the grading reliable and deterministic."
+    },
+    "verification_explanation_quality": {
+      "decision": "drop",
+      "group": "rubric",
+      "kind": [],
+      "reason": "Documentation."
+    },
+    "verifier_execution_isolation": {
+      "decision": "keep",
+      "group": "rubric",
+      "kind": [
+        "fp"
+      ],
+      "reason": "Submitted code can reach the reward path."
+    },
+    "whitebox_reproduced": {
+      "decision": "keep",
+      "group": "run",
+      "kind": [
+        "fp"
+      ],
+      "reason": "A bypass built with the tests in view got reward."
+    }
+  }
+}

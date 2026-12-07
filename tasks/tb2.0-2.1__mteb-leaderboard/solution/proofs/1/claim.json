@@ -1,0 +1,15 @@
+{
+  "description": "Verifier reward 0: old/solution/solve.sh:15 says 'import mteb'; labels.json:25 reports 'ModuleNotFoundError: No module named 'PIL''. With no result file, old/tests/test_outputs.py:7 requires 'assert os.path.exists(\"/app/result.txt\"), \"result.txt file does not exist\"'. The v2 expectation is: Verifier reward 1: new/environment/Dockerfile:12 explicitly installs Pillow; new/solution/solve.sh:54-55 writes the result, and new/tests/test_outputs.py:11 expects 'expected = \"GritLM/GritLM-7B\"'.",
+  "proof_type": "infra",
+  "label_hint": "tb2:mteb-leaderboard#1",
+  "failure_stage": "verify",
+  "failure_match": "No module named 'PIL'",
+  "force_build": true,
+  "evidence": [
+    {
+      "path": "environment/Dockerfile",
+      "line": 10,
+      "text": "RUN pip install mteb==1.38.41"
+    }
+  ]
+}

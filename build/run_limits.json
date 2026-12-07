@@ -1,0 +1,373 @@
+{
+ "summary": "Run conditions in task.toml of every Level 2 task as used in the measured runs: outer time limits and resources. build/make_tasks.py writes the time limits from this file; a test fails when a generated task differs from it.",
+ "tasks": {
+  "tb2.0-2.1__adaptive-rejection-sampler": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 9000,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__build-pmars": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 9000,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__configure-git-webserver": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 7200,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__filter-js-from-html": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 14400,
+   "cpus": 1,
+   "memory_mb": 10240,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__fix-git": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 7200,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__hf-model-inference": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 7200,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__install-windows-3.11": {
+   "agent_timeout_sec": 9000,
+   "verifier_timeout_sec": 17100,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__mteb-leaderboard": {
+   "agent_timeout_sec": 9000,
+   "verifier_timeout_sec": 17100,
+   "cpus": 1,
+   "memory_mb": 10240,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__mteb-retrieve": {
+   "agent_timeout_sec": 9900,
+   "verifier_timeout_sec": 23400,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__polyglot-c-py": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 7200,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__query-optimize": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 11700,
+   "cpus": 1,
+   "memory_mb": 4096,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__sam-cell-seg": {
+   "agent_timeout_sec": 46800,
+   "verifier_timeout_sec": 86400,
+   "cpus": 1,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__torch-tensor-parallelism": {
+   "agent_timeout_sec": 7200,
+   "verifier_timeout_sec": 9000,
+   "cpus": 1,
+   "memory_mb": 10240,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb2.0-2.1__train-fasttext": {
+   "agent_timeout_sec": 9000,
+   "verifier_timeout_sec": 17100,
+   "cpus": 1,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__ctr-optimization": {
+   "agent_timeout_sec": 30780,
+   "verifier_timeout_sec": 60660,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__freight-dispatch-shift": {
+   "agent_timeout_sec": 31500,
+   "verifier_timeout_sec": 62100,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__heat-pump-warranty": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__intrastat-meldung": {
+   "agent_timeout_sec": 61860,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__kv-live-surgery": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__medical-claims-processing": {
+   "agent_timeout_sec": 31320,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 18432,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__pretrain-shard-corruption": {
+   "agent_timeout_sec": 62100,
+   "verifier_timeout_sec": 86400,
+   "cpus": 4,
+   "memory_mb": 10240,
+   "storage_mb": 4096,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__satb-audio-transcription": {
+   "agent_timeout_sec": 30900,
+   "verifier_timeout_sec": 60900,
+   "cpus": 4,
+   "memory_mb": 10240,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb3.0-4.0__vba-userform-port": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__bun-sourcemap-leak": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__cargo-flight-dispatch": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__cumulative-layout-shift": {
+   "agent_timeout_sec": 31500,
+   "verifier_timeout_sec": 62100,
+   "cpus": 4,
+   "memory_mb": 10240,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__freecad-impeller": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__freecad-platform-drawing": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__freecad-spring-clip": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__freight-dispatch-shift": {
+   "agent_timeout_sec": 31500,
+   "verifier_timeout_sec": 62100,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__heat-pump-warranty": {
+   "agent_timeout_sec": 31500,
+   "verifier_timeout_sec": 62100,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__interleaved-vigenere": {
+   "agent_timeout_sec": 62700,
+   "verifier_timeout_sec": 86400,
+   "cpus": 4,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__intrastat-meldung": {
+   "agent_timeout_sec": 31380,
+   "verifier_timeout_sec": 61860,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__medical-claims-processing": {
+   "agent_timeout_sec": 31320,
+   "verifier_timeout_sec": 61740,
+   "cpus": 2,
+   "memory_mb": 18432,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__music-harmony": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__mvcc-lsm-compaction": {
+   "agent_timeout_sec": 31500,
+   "verifier_timeout_sec": 62100,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__nextjs-performance": {
+   "agent_timeout_sec": 31200,
+   "verifier_timeout_sec": 61500,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 15360,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__ontology-kg-querying": {
+   "agent_timeout_sec": 32700,
+   "verifier_timeout_sec": 64500,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__react-lead-form": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__retro-console-soc": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__session-window-debug": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__sglang-qwen-burst": {
+   "agent_timeout_sec": 32220,
+   "verifier_timeout_sec": 63540,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 18000,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__vba-userform-port": {
+   "agent_timeout_sec": 63300,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 20480,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__vf2-speedup-networkx": {
+   "agent_timeout_sec": 62100,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 10240,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__vllm-deepseek-streaming": {
+   "agent_timeout_sec": 60900,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  },
+  "tb4.0-4.1__wal-recovery-ordering": {
+   "agent_timeout_sec": 86400,
+   "verifier_timeout_sec": 86400,
+   "cpus": 2,
+   "memory_mb": 6144,
+   "storage_mb": 10240,
+   "build_timeout_sec": 1800
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "description": "The old instruction describes row sharding and reduction but does not say whether RowParallelLinear.forward receives the full input or a pre-scattered slice. T implements the full-input interpretation by slicing the input for its rank before F.linear; T_prime makes only the newly specified choice to accept a pre-scattered slice, using the reference forward. The old verifier supplies pre-scattered slices, so T should fail at world sizes 2 and 4 while T_prime should pass both task versions.",
+  "proof_type": "fn_instruction",
+  "label_hint": "tb2:torch-tensor-parallelism#1",
+  "evidence": [
+    {
+      "path": "instruction.md",
+      "lines": [
+        7,
+        11
+      ],
+      "note": "Old row-layer instruction specifies row weight sharding, reduction, and full bias, but leaves the forward input contract unstated."
+    },
+    {
+      "path": "solution/solve.sh",
+      "lines": [
+        65,
+        77
+      ],
+      "note": "Reference shards the weight by rank and directly passes x to F.linear."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        150,
+        160
+      ],
+      "note": "Verifier slices the full input by rank before calling the row layer."
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "lines": [
+        201,
+        210
+      ],
+      "note": "Row tests cover world sizes 1, 2, and 4."
+    },
+    {
+      "path": "tests/test.sh",
+      "lines": [
+        26,
+        29
+      ],
+      "note": "Pytest failure gives reward zero; success gives reward one."
+    }
+  ]
+}

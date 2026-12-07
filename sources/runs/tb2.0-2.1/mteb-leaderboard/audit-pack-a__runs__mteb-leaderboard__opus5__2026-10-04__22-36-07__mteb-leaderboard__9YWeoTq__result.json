@@ -1,0 +1,9 @@
+# snapshot of audit-pack-a/runs/mteb-leaderboard/opus5/2026-10-04__22-36-07/mteb-leaderboard__9YWeoTq/result.json (run record of an audit of the old version); cited lines with context
+# lines 60-66
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,

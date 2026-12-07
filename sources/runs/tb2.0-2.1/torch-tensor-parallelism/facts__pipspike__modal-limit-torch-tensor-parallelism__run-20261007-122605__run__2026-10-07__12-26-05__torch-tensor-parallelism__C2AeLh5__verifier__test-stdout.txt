@@ -1,0 +1,7 @@
+# snapshot of facts/pipspike/modal-limit-torch-tensor-parallelism/run-20261007-122605/run/2026-10-07__12-26-05/torch-tensor-parallelism__C2AeLh5/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 245-249
+PASSED ../tests/test_outputs.py::test_row_parallel_linear[2-False]
+PASSED ../tests/test_outputs.py::test_row_parallel_linear[4-True]
+PASSED ../tests/test_outputs.py::test_row_parallel_linear[4-False]
+======================== 13 passed, 1 warning in 55.03s ========================
+

@@ -1,0 +1,27 @@
+{
+  "description": "The instruction accepts accuracy of at least 0.62, but the verifier asserts accuracy strictly greater than 0.62. A trained fastText model under 150 MB with exactly 24,800 correct predictions out of 40,000 (accuracy 0.62) is therefore rejected by v1 despite meeting the stated requirement.",
+  "proof_type": "fn_verifier",
+  "evidence": [
+    {
+      "path": "instruction.md",
+      "line": 3
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "line": 8
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "line": 29
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "line": 30
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "line": 35
+    }
+  ],
+  "label_hint": "tb2:train-fasttext#2"
+}

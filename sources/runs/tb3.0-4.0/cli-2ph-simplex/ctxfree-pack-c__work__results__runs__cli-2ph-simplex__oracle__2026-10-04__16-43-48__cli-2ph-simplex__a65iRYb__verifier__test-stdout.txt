@@ -1,0 +1,7 @@
+# snapshot of ctxfree-pack-c/work/results/runs/cli-2ph-simplex/oracle/2026-10-04__16-43-48/cli-2ph-simplex__a65iRYb/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 112-116
+PASSED tests/test_outputs.py::test_HC_fuzz_bounded_feasible_against_reference[bounded_fuzz_39]
+PASSED tests/test_outputs.py::test_EC_infeasible_best_effort
+PASSED tests/test_outputs.py::test_EC_infeasible_best_effort_after_negative_rhs_normalization
+============================= 103 passed in 14.63s =============================
+

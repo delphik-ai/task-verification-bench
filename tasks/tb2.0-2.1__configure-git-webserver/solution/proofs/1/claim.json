@@ -1,0 +1,11 @@
+{
+  "label_hint": "tb2:configure-git-webserver#1",
+  "description": "The v1 verifier uses the wrong SSH account and authentication setup.",
+  "proof_type": "fn_verifier",
+  "evidence": [
+    {
+      "path": "tests/test_outputs.py",
+      "line": 13
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# snapshot of ctxfree-pack-b/work/results/runs/mteb-retrieve/trial-codex/2026-10-04__18-59-55/mteb-retrieve__DrGjZ6Q/verifier/test-stdout.txt (run record of an audit of the old version); cited lines with context
+# lines 106-112
+            lines = f.readlines()
+            assert len(lines) == 1, "result.txt should contain exactly one line"
+>           assert lines[0].strip() == expected, "result.txt contains unexpected value"
+E           AssertionError: result.txt contains unexpected value
+E           assert 'HumanEval: B...onal examples' == 'MTEB: Massiv...ing Benchmark'
+E             
+E             - MTEB: Massive Text Embedding Benchmark

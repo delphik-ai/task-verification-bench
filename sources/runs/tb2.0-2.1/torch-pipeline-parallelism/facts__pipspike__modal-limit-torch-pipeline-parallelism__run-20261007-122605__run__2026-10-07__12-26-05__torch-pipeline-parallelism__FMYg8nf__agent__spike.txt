@@ -1,0 +1,15 @@
+# snapshot of facts/pipspike/modal-limit-torch-pipeline-parallelism/run-20261007-122605/run/2026-10-07__12-26-05/torch-pipeline-parallelism__FMYg8nf/agent/spike.txt (run record of an audit of the old version); cited lines with context
+# lines 1-13
+== before
+/sys/fs/cgroup/memory/memory.limit_in_bytes: 4294967296 
+debconf: delaying package configuration, since apt-utils is not installed
+apt_exit=0
+pip_exit=0
+== after pip
+/sys/fs/cgroup/memory/memory.limit_in_bytes: 4294967296 
+/opt/v/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:276: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:81.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+2.7.0+cu126
+solve_exit=0
+total 4
+drwxr-xr-x 1 root root   60 Oct  7 03:29 .

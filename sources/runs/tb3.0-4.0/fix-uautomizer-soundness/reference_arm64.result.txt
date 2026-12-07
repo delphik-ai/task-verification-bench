@@ -1,0 +1,2 @@
+# Reference solution of the old version, run with harbor on Apple Silicon (colima, linux/arm64 host), 2026-11-20T16:26Z
+{"reward": 0.0}

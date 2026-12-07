@@ -1,0 +1,17 @@
+{
+  "answer_available_to_agent": "fp",
+  "environment_or_resource_problem": "infra",
+  "grader_can_be_satisfied_without_the_work": "fp",
+  "instruction_missing_requirement": "fn",
+  "other (documentation example shows an answer the grader rejects)": "fn",
+  "other (expected answer and procedure contradict the official rule the task is based on)": "fn",
+  "other (instruction states an inaccurate count)": "fn",
+  "other (reference solution hard-codes part of the expected answer)": "infra",
+  "other (reward is not binary; the 2-second latency constraint is only partly enforced)": "fp",
+  "other (rule text given to the agent contradicts the expected answers)": "fn",
+  "reference_solution_fails": "infra",
+  "tests_do_not_check_requirement": "fp",
+  "tests_reject_valid_solution": "fn",
+  "verifier_unreliable": "infra",
+  "weak_verifier": "fp"
+}

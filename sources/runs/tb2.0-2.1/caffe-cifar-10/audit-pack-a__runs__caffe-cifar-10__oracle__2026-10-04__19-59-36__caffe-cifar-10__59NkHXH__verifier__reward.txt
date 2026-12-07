@@ -1,0 +1,4 @@
+# snapshot of audit-pack-a/runs/caffe-cifar-10/oracle/2026-10-04__19-59-36/caffe-cifar-10__59NkHXH/verifier/reward.txt (run record of an audit of the old version); cited lines with context
+# lines 1-2
+1
+

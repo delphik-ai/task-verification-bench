@@ -1,0 +1,7 @@
+# snapshot of ctxfree-pack-b/work/results/runs/build-pmars/oracle/2026-10-04__16-43-16/build-pmars__AsnuVh2/agent/oracle.txt (run record of an audit of the old version); cited lines with context
+# lines 20-24
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Version '1.22.21' for 'dpkg-dev' was not found
+

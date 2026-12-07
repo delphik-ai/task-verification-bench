@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use TVB, please cite it as below."
+title: "TVB: Task Verification Bench"
+abstract: "Ground-truth labels of real defects in the tasks of agentic benchmarks and RL environments, each backed by old-version evidence of a defect the maintainers later fixed. Two scored levels: finding the defects in writing, and proving them by execution on the old and the fixed release."
+type: dataset
+authors:
+  - name: "Delphik"
+    website: "https://posttrain.dev"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+version: "0.1.0-preview"
+date-released: "2026-12-08"
+keywords:
+  - benchmarks
+  - reinforcement learning
+  - reward hacking
+  - agentic evaluation
+  - data quality
