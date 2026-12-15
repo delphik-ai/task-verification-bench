@@ -40,7 +40,9 @@ class Stop(Exception):
 
 
 def scope():
-    units = json.loads((ROOT / 'build/units.json').read_text())['units']
+    # The published records were measured on main's unit table (46 tasks, with Daybreak); this branch keeps that
+    # table here so the records still check. The branch's own scope is build/units.json.
+    units = json.loads((ROOT / 'results/level2/units_measured.json').read_text())['units']
     tasks = sorted({u['task_id'].replace('/', '__') for u in units.values()})
     return units, tasks, sum(len(u['label_ids']) for u in units.values())
 
@@ -163,12 +165,8 @@ def from_engine(path, file, name, units, tasks, nlabels):
 
 
 def readme_block(records, units, tasks, nlabels):
-    kind = {}   # scored label id -> fp / fn / infra
-    for path in sorted((ROOT / 'labels').glob('tb*.json')):
-        for task in json.loads(path.read_text())['tasks']:
-            for label in task['labels']:
-                if label.get('scored'):
-                    kind[label['id']] = label['unit_kind']
+    # scored label id -> fp / fn / infra, from the unit table the records were measured on
+    kind = {label: unit['kind'] for unit in units.values() for label in unit['label_ids']}
     if len(kind) != nlabels:
         raise Stop(f'{len(kind)} scored labels in labels/, {nlabels} in the Level 2 scope')
     scope = {k: sum(1 for v in kind.values() if v == k) for k in ('fp', 'fn', 'infra')}

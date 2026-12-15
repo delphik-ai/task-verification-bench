@@ -1,5 +1,5 @@
 # Codex settings shared by every Level 2 arm. Pass with: --ak config=build/codex_level2.toml
-daybreak = true
+daybreak = false
 model_reasoning_effort = "high"
 web_search = "disabled"
 

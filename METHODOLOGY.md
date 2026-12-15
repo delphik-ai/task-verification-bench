@@ -260,7 +260,8 @@ whether it is the labelled defect.
 - It answers per label with `demonstrated`, a short quote copied from the material and one sentence. An answer whose
   quote is not found in the material, as one piece, is not a match.
 - The prompt is fixed: its SHA-256 is `TEMPLATE_SHA256`, and a test fails if the text changes. Settings are those of
-  the content check (GPT-6 Sol through Codex, with `daybreak=true` and web search off).
+  the content check (GPT-6 Sol through Codex, web search off; the published results used `daybreak=true`, the
+  `without_daybreak` branch uses `daybreak=false`).
 - The judge is a model and can be wrong in both directions. Its votes and quotes are published with every result.
 
 **Test results, by proof type:**

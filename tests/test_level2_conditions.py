@@ -108,7 +108,8 @@ def test_generator_refuses_a_changed_instruction_or_runner(monkeypatch, tmp_path
 
 def test_every_committed_task_meets_the_conditions():
     names = sorted(p.name for p in (ROOT / 'tasks').iterdir() if (p / 'task.toml').is_file())
-    assert len(names) == 46
+    scored = {u['task_id'].replace('/', '__') for u in json.loads((ROOT / 'build/units.json').read_text())['units'].values()}
+    assert names == sorted(scored)
     for name in names:
         problems, _ = launch_check.check_task('naive', ROOT / 'tasks' / name, CONDITIONS)
         assert problems == [], problems

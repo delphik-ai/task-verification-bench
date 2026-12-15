@@ -163,15 +163,22 @@ def check_arms(arms: dict[str, Path], conditions: dict, only: list[str] | None =
 
 
 def harbor_command(arm: str, folder: Path, task: str, conditions: dict, jobs_dir: Path,
-                   root: Path = ROOT) -> list[str]:
-    """The one launch command shape; arms differ only in the task folder and names."""
+                   root: Path = ROOT, agent_name: str = 'codex', model: str | None = None) -> list[str]:
+    """The one launch command shape; arms differ only in the task folder and names.
+
+    agent_name 'codex' uses the recorded Codex settings; 'claude-code' runs Harbor's Claude Code agent
+    (installed in the same agent image) with the given model.
+    """
     agent = conditions['agent']
     run = re.sub(r'[^a-z0-9-]', '-', f'l2-{arm}-{task}'.lower())
-    command = ['harbor', 'run', '-p', str(folder), '-i', task,
-               '-a', agent['name'], '-m', agent['model'],
-               '--ak', f'config={root / agent["config"]}']
-    for key, value in agent['kwargs'].items():
-        command += ['--ak', f'{key}={value}']
+    command = ['harbor', 'run', '-p', str(folder), '-i', task]
+    if agent_name == 'claude-code':
+        command += ['-a', 'claude-code', '-m', model or 'anthropic/claude-opus-5-5']
+    else:
+        command += ['-a', agent['name'], '-m', model or agent['model'],
+                    '--ak', f'config={root / agent["config"]}']
+        for key, value in agent['kwargs'].items():
+            command += ['--ak', f'{key}={value}']
     command += ['-e', conditions['environment']['type'], '--ek', f'app_name=tvb-{run}'[:60]]
     for key, value in conditions['environment']['kwargs'].items():
         command += ['--ek', f'{key}={value}']
@@ -193,6 +200,8 @@ if __name__ == '__main__':
     parser.add_argument('--jobs-dir', type=Path, default=Path('jobs'))
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--skip-host', action='store_true', help='do not check the installed Harbor version')
+    parser.add_argument('--agent', choices=['codex', 'claude-code'], default='codex')
+    parser.add_argument('--model', help='model name for the agent (default: the recorded one)')
     args = parser.parse_args()
     conditions = json.loads((ROOT / 'build/run_conditions.json').read_text())
     arms = {}
@@ -208,12 +217,14 @@ if __name__ == '__main__':
             print(' - ' + line, file=sys.stderr)
         raise SystemExit(1)
     commands = {f'{arm}/{task}': shlex.join(harbor_command(arm, arms[arm], task, conditions,
-                                                           args.jobs_dir.resolve()))
+                                                           args.jobs_dir.resolve(), agent_name=args.agent,
+                                                           model=args.model))
                 for arm in arms for task in receipt['tasks']}
     receipt['commands'] = commands
     if args.receipt:
         args.receipt.write_text(json.dumps(receipt, indent=2) + '\n')
     print(f'READY: {len(arms)} arms, {len(receipt["tasks"])} tasks, conditions identical')
-    print('# set CODEX_AUTH_JSON_PATH to the subscription login file before running')
+    print('# API keys: OPENAI_API_KEY for codex, ANTHROPIC_API_KEY for claude-code (OPENAI_BASE_URL / '
+          'ANTHROPIC_BASE_URL for a proxy; add its host to build/network_policy.json and rebuild the tasks)')
     for command in commands.values():
         print(command)

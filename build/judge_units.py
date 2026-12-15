@@ -49,6 +49,20 @@ def codex_slot():
         time.sleep(0.2)
     raise TimeoutError('no Codex judgment slot became free within 3600 seconds')
 
+def codex_judge_env(env:dict)->tuple[dict,list[str]]:
+    """API-key auth for host Codex judgments.
+
+    With OPENAI_API_KEY (or CODEX_API_KEY) set, Codex authenticates with that key instead of a
+    login under CODEX_HOME; OPENAI_BASE_URL, when set, is passed as openai_base_url. No cyber
+    access program is requested (daybreak=false).
+    """
+    env=dict(env);extra=[]
+    if not env.get('CODEX_API_KEY') and env.get('OPENAI_API_KEY'):
+        env['CODEX_API_KEY']=env['OPENAI_API_KEY']
+    if env.get('OPENAI_BASE_URL'):
+        extra=['--config',f'openai_base_url="{env["OPENAI_BASE_URL"]}"']
+    return env,extra
+
 def adjudication_code_sha256():
     code=((ROOT/'build/label_adjudication.py').read_bytes()+
           (ROOT/'build/unit_adjudication.py').read_bytes()+
@@ -234,9 +248,9 @@ def _semantic_one(out,problem,number,unit,proof_type,offline,counterevidence,app
         prompt+=appeal_suffix(appeal,real_paths=True)
     (target/'prompt.txt').write_text(prompt+'\n')
     unbound=target/'model-answer.json'
-    cmd=[str(CODEX),'exec','--model','gpt-6-sol','--config','daybreak=true','--sandbox','read-only',
+    env,extra=codex_judge_env(os.environ.copy());env['CODEX_HOME']=os.environ.get('TVB_CODEX_HOME',str(Path.home()/'.codex'))
+    cmd=[str(CODEX),'exec','--model','gpt-6-sol','--config','daybreak=false',*extra,'--sandbox','read-only',
          '--skip-git-repo-check','--output-schema',str(schema),'-o',str(unbound),prompt]
-    env=os.environ.copy();env['CODEX_HOME']=os.environ.get('TVB_CODEX_HOME',str(Path.home()/'.codex'))
     with codex_slot() as slot:
         atomic_json(target/'slot.json',{'slot':slot,'pid':os.getpid()})
         with (target/'codex.stdout').open('w') as stdout,(target/'codex.stderr').open('w') as stderr:

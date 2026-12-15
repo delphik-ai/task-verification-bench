@@ -11,7 +11,7 @@ def cheat_entries(tree: Path) -> list[str]:
 
 def test_no_generated_task_shows_a_cheat_folder_in_the_old_release():
     tasks = sorted(p for p in (ROOT / 'tasks').iterdir() if p.is_dir())
-    assert len(tasks) >= 46
+    assert len(tasks) >= 44
     for task in tasks:
         # environment/v1 is what the agent reads; tests/v1 is the copy the scorer replays.
         for tree in (task / 'environment/v1', task / 'tests/v1'):

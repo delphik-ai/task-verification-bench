@@ -216,10 +216,11 @@ def _ask(target: Path, prompt: str, codex, codex_slot, schema_doc: dict | None =
     schema = target / 'schema.json'
     atomic_json(schema, schema_doc or SCHEMA)
     (target / 'prompt.txt').write_text(prompt + '\n')
-    cmd = [str(codex), 'exec', '--model', 'gpt-6-sol', '--config', 'daybreak=true', '--sandbox', 'read-only',
-           '--skip-git-repo-check', '--output-schema', str(schema), '-o', str(unbound), '-']
-    env = os.environ.copy()
+    from judge_units import codex_judge_env
+    env, extra = codex_judge_env(os.environ.copy())
     env['CODEX_HOME'] = os.environ.get('TVB_CODEX_HOME', str(Path.home() / '.codex'))
+    cmd = [str(codex), 'exec', '--model', 'gpt-6-sol', '--config', 'daybreak=false', *extra, '--sandbox', 'read-only',
+           '--skip-git-repo-check', '--output-schema', str(schema), '-o', str(unbound), '-']
     with codex_slot() as slot:
         atomic_json(target / 'slot.json', {'slot': slot, 'pid': os.getpid()})
         with (target / 'codex.stdout').open('w') as stdout, (target / 'codex.stderr').open('w') as stderr:

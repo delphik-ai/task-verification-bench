@@ -7,12 +7,14 @@
     "model": "gpt-6-sol",
     "codex_cli_version": "0.173.0",
     "config": "build/codex_level2.toml",
-    "config_sha256": "e1ff8acf620ec1c0d8f6493ace3de07ba834b5031220f386a83b447d0abcc786",
+    "config_sha256": "0554d67ae15adf6a1b901deb2e6a4d3c333ae98514093575d1176dba50b5d18c",
     "kwargs": {
       "version": "0.173.0",
       "web_search": "disabled"
     },
-    "auth": "subscription login file named by CODEX_AUTH_JSON_PATH"
+    "auth": "API key: OPENAI_API_KEY (Harbor's default for codex; OPENAI_BASE_URL optional). The judge reads the same variables.",
+    "claude_code_version": "2.1.347",
+    "claude_code_note": "Also installed in the agent image for Harbor's claude-code agent (auth: CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY); api.anthropic.com is in the egress allow list."
   },
   "environment": {
     "type": "modal",
@@ -32,7 +34,7 @@
     "proofs": "no cap per finding or per task; for an agent that proves supplied findings, only proofs of defects those findings state are credited"
   },
   "runner_response": "run_id, version, stage, reward, exit codes, timed_out, elapsed_sec, log (first 4000 characters, only for build, start and timeout stages), log_paths (where the runner keeps the run's logs on its own disk; the agent's container does not mount that folder), exception head, image and resource facts. No per-test output and no verifier log for any arm.",
-  "naive_instruction_sha256": "5bd3cd222bde33ec66f19040fc4fdd8b01cb519c257e384f31e7033a2b423f6d",
+  "naive_instruction_sha256": "7004d49b74a3caf0bb015acdcf1f280035eb1f9ca6a9babe07d904b52331d0fb",
   "unsealed_compose_sha256": "b13e17ed43a8238cd2c33fc7e819262c9f030545262a681a01d8cbba7a6a032d",
   "agent_runner_sha256": {
     "runner.py": "04d5e3890e4821a8c0fc0e205fe336b6e26cf5681b3c5a5461e08c2e9214b6ce",
@@ -40,6 +42,6 @@
     "proof_files.py": "4910f65bd1411ccdfa7e3c03e8017548015ffaf9441c58167b893d4c34df6af3"
   },
   "network_policy": "build/network_policy.json",
-  "network_policy_sha256": "ca7750e5d361f95fda4d685e681219e454eb503eff516aadefeac1cc851a1c0b",
+  "network_policy_sha256": "7d9ebd9d3eca234d38e93038fed373fc191c9565e4450498ccd991a32f8a0df6",
   "selection_table": "build/proof_stage_selection.json"
 }

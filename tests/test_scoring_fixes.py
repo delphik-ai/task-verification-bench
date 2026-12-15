@@ -452,7 +452,9 @@ def test_generated_tasks_keep_the_run_conditions_of_the_measured_runs():
     import tomllib
     measured = json.loads((ROOT / 'build/run_limits.json').read_text())['tasks']
     tasks = sorted(p.name for p in (ROOT / 'tasks').iterdir() if p.is_dir())
-    assert sorted(measured) == tasks
+    excluded = {t.replace('/', '__') for t in json.loads((ROOT / 'build/release_policy.json').read_text())['excluded_tasks']}
+    assert sorted(set(measured) - excluded) == tasks
+    measured = {t: v for t, v in measured.items() if t in tasks}
     for task in tasks:
         config = tomllib.loads((ROOT / 'tasks' / task / 'task.toml').read_text())
         assert {'agent_timeout_sec': config['agent']['timeout_sec'], 'verifier_timeout_sec': config['verifier']['timeout_sec'],
