@@ -18,6 +18,9 @@ import json
 import os
 import re
 import subprocess
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from label_adjudication import run_outcomes
@@ -205,6 +208,26 @@ def _saved(folder: Path) -> bool:
         return False
 
 
+def ask_api(prompt: str, schema_doc: dict) -> dict:
+    """The same question to the same model over the OpenAI API, for a machine without the Codex CLI."""
+    body = {'model': 'gpt-6-sol', 'input': prompt, 'store': False, 'reasoning': {'effort': 'medium'},
+            'text': {'format': {'type': 'json_schema', 'name': 'labels', 'strict': True, 'schema': schema_doc}}}
+    request = urllib.request.Request('https://api.openai.com/v1/responses', data=json.dumps(body).encode(), headers={
+        'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY']})
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(request, timeout=900) as response:
+                output = json.load(response)['output']
+            return json.loads(''.join(p.get('text', '') for o in output if o['type'] == 'message' for p in o['content']))
+        except urllib.error.HTTPError as error:
+            if error.code in (400, 401, 403, 404):
+                raise RuntimeError(f'label judge failed: {error.code}') from error
+        except (OSError, ValueError):
+            pass
+        time.sleep(min(60, 4 * 2 ** attempt))
+    raise RuntimeError('label judge gave no answer')
+
+
 def _ask(target: Path, prompt: str, codex, codex_slot, schema_doc: dict | None = None) -> dict:
     """One judge call saved under target; an answer already saved there is reused."""
     unbound = target / 'model-answer.json'
@@ -216,6 +239,9 @@ def _ask(target: Path, prompt: str, codex, codex_slot, schema_doc: dict | None =
     schema = target / 'schema.json'
     atomic_json(schema, schema_doc or SCHEMA)
     (target / 'prompt.txt').write_text(prompt + '\n')
+    if codex == 'api':
+        atomic_json(unbound, ask_api(prompt, schema_doc or SCHEMA))
+        return json.loads(unbound.read_text())
     cmd = [str(codex), 'exec', '--model', 'gpt-6-sol', '--config', 'daybreak=true', '--sandbox', 'read-only',
            '--skip-git-repo-check', '--output-schema', str(schema), '-o', str(unbound), '-']
     env = os.environ.copy()

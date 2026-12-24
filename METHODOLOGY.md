@@ -323,7 +323,8 @@ results.
 Counted on the 138 labels that Level 1 scores, on 57 tasks: the median and range over 3 runs (5 runs for
 the engine).
 
-- Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task.
+- Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task. The prompt is
+  [`build/plain_review/level1_prompt.md`](build/plain_review/level1_prompt.md).
 - Harbor task checks: 3 runs. They share the static checks and the reference and empty-submission runs; the rubric
   review is separate in each run. Its cost counts model tokens only.
 - Delphik engine: 5 runs. Steps that run the task are done once and shared; steps that read the task
@@ -503,7 +504,7 @@ same verdict to every claim gets at most 50%. `balanced_accuracy_verdict_only` i
 
 **Measured runs.** One run per claim. *Plain model review* reads the task, the claim and the discussion, and has a shell for
 calculations and can look at pictures. In two tasks (`spatial-cell-annotation`, `ont-tn-qc`) the data lie only in the built
-environment, so that it judges without them. Every model gets the same words and the same two tools. Claude Opus 5.6 and GPT-6.2 Sol ran at medium
+environment, so that it judges without them. Every model gets the same words and the same two tools ([`build/plain_review/`](build/plain_review/)). Claude Opus 5.6 and GPT-6.2 Sol ran at medium
 reasoning effort; GPT-6.2 Sol used a median of 222 reasoning tokens per claim. For Claude Opus 5.6, 27 answers were given under the narrower definition: each says `defect`,
 which the wider one gives no reason to withdraw. Every claim it had called `not_defect` was asked again. A session counts for a model only when that model wrote every message of it. A
 provider safeguard hands the six claims on `betalactam-multimodal-transfer` to another model than Claude Opus 5.6, so its score is

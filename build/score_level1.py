@@ -11,7 +11,7 @@ Trace page instead (one file per task, every run inside) and scores each run.
 
 For one run and one task, the label judge reads all findings of the task against
 all Level 1 labels of the task, once. The prompt is the `TEMPLATE` of
-build/finding_source.py and the judge is called the way the Level 2 label judge
+build/finding_source.py and the judge is called the way the Level 3 label judge
 is (build/label_match.py). A label counts when the judge says a finding reports
 it and the sentence it quotes occurs in the findings. A task with no findings
 needs no judge call and counts as nothing found.
@@ -24,6 +24,7 @@ no findings for count as not found.
 --out stays pending and the run is reported as incomplete.
 """
 import argparse
+import contextlib
 import hashlib
 import json
 import statistics
@@ -151,6 +152,7 @@ if __name__ == '__main__':
     parser.add_argument('--out', required=True, type=Path, help='Where the judge answers and the scores are written')
     parser.add_argument('--offline', action='store_true', help='Never call the model; use only saved answers')
     parser.add_argument('--jobs', type=int, default=4, help='Tasks judged at the same time')
+    parser.add_argument('--api', action='store_true', help='Ask the label judge over the OpenAI API (OPENAI_API_KEY) instead of the Codex CLI')
     args = parser.parse_args()
     if bool(args.findings) == bool(args.records):
         parser.error('give either --findings (one or more) or --records')
@@ -159,7 +161,7 @@ if __name__ == '__main__':
     else:
         all_runs = {f'run-{n}': load_findings_file(path) for n, path in enumerate(args.findings, 1)}
     from judge_units import CODEX, codex_slot
-    result = score(all_runs, args.out, CODEX, codex_slot, offline=args.offline, jobs=args.jobs)
+    result = score(all_runs, args.out, 'api' if args.api else CODEX, contextlib.nullcontext if args.api else codex_slot, offline=args.offline, jobs=args.jobs)
     print(json.dumps({k: v for k, v in result.items() if k != 'runs'}
                      | {'runs': {name: {k: v for k, v in run.items() if k != 'found_labels'}
                                  for name, run in result['runs'].items()}}, indent=2))

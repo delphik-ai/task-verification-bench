@@ -77,8 +77,18 @@ On Modal, use `-e modal`.
 
 Running on Modal, all tasks, authentication and leaderboard submission: [Quick start page](https://posttrain.dev/tvb/quick-start).
 
-Level 1 is scored from a findings file: `python3 build/score_level1.py --findings <findings.json> --out scores/`
-([METHODOLOGY.md](METHODOLOGY.md), section 9).
+Level 1 is scored from a findings file. The plain model review of a `gpt-`, `claude-` or `gemini-` model:
+
+```sh
+export OPENAI_API_KEY=...
+python3 build/make_level1.py --cache .cache/tvb --out .cache/level1
+PYTHONPATH=build/plain_review harbor run -p .cache/level1 --agent agent:Find -m gpt-6.2-sol \
+  -e docker --job-name level1 --jobs-dir jobs --yes
+python3 build/make_level1.py --job jobs/level1 --findings run1.json
+python3 build/score_level1.py --findings run1.json --out scores/ --api
+```
+
+`--agent agent:Judge -p tasks-level2` runs the same reviewer on Level 2 ([METHODOLOGY.md](METHODOLOGY.md), sections 9 and 10).
 
 ## Dataset of Levels 1 and 3
 
