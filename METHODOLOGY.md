@@ -508,7 +508,7 @@ environment, so that it judges without them. Every model gets the same words and
 reasoning effort; GPT-6.2 Sol used a median of 222 reasoning tokens per claim. For Claude Opus 5.6, 27 answers were given under the narrower definition: each says `defect`,
 which the wider one gives no reason to withdraw. Every claim it had called `not_defect` was asked again. A session counts for a model only when that model wrote every message of it. A
 provider safeguard hands the six claims on `betalactam-multimodal-transfer` to another model than Claude Opus 5.6, so its score is
-over the other 60 claims.
+over the other 60 claims. On the same 60 claims GPT-6.2 Sol scores 44.7%.
 
 **Limits.** When a claim says that a convention is missing, the label is the author's judgment of what a competent person in the
 field knows, and authors differ in how strict they are. Some authors repaired a point without saying that a grade had come out wrong.
