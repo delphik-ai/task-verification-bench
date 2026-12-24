@@ -111,7 +111,7 @@
     "exclude": [
       "cheat"
     ],
-    "note": "cheat/ (maintainers' reward-hacking examples in 11 tasks, 8 of them in Level 2) is dropped after export; the hashes are of the task without it. Nothing in the tasks' environment/ or tests/ refers to that folder, so the old task builds and grades the same without it.",
+    "note": "cheat/ (maintainers' reward-hacking examples in 11 tasks, 8 of them in Level 3) is dropped after export; the hashes are of the task without it. Nothing in the tasks' environment/ or tests/ refers to that folder, so the old task builds and grades the same without it.",
     "sha256": {
       "bun-sourcemap-leak": "935f19b56f390ebd06c5daafc987685fe72fe758baefdefb6236f56dc5201aa9",
       "cargo-flight-dispatch": "f268c1ee05ed59595db6a2742882b33e5258b34692046b846ae40257f39a3d65",

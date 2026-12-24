@@ -1,13 +1,13 @@
 {
-  "schema": "tvb-level2-conditions-v1",
-  "summary": "Conditions every Level 2 arm runs under. build/launch_check.py refuses to print launch commands when an arm's tasks or settings differ from this file.",
+  "schema": "tvb-level3-conditions-v1",
+  "summary": "Conditions every Level 3 arm runs under. build/launch_check.py refuses to print launch commands when an arm's tasks or settings differ from this file.",
   "harbor_version": "0.21.0",
   "agent": {
     "name": "codex",
     "model": "gpt-6-sol",
     "codex_cli_version": "0.173.0",
-    "config": "build/codex_level2.toml",
-    "config_sha256": "e1ff8acf620ec1c0d8f6493ace3de07ba834b5031220f386a83b447d0abcc786",
+    "config": "build/codex_level3.toml",
+    "config_sha256": "f1d37eb32804c16f0bac0d52bf4d50eb9869f6efb72bc1621d252c55572d1b67",
     "kwargs": {
       "version": "0.173.0",
       "web_search": "disabled"

@@ -14,15 +14,15 @@ one decision, recorded with its reason and evidence in [`build/review.json`](../
 | Not scored at Level 1: an agent cannot be expected to reproduce the defect | -9 |
 | Not scored at Level 1: the task needs hardware or a download that the Level 1 runs do not provide | -9 |
 | **Labels scored at Level 1** | **138** |
-| Not scored at Level 2 | -48 |
-| **Labels scored at Level 2** | **90** |
+| Not scored at Level 3 | -48 |
+| **Labels scored at Level 3** | **90** |
 
-The 48 Level 1 labels that Level 2 does not score: 10 cannot be shown by running a submission, 7 have no proof that
+The 48 Level 1 labels that Level 3 does not score: 10 cannot be shown by running a submission, 7 have no proof that
 isolates them, 7 cannot be tested in the agent runner, 5 are on tasks whose reference solution is unreliable, 5 have a
 fixed release that changed the interface, 4 need conditions the scoring runner cannot provide, 4 have no fix in the
 fixed release, 2 have no fixed release, 2 depend on an external source that cannot be guaranteed, and 2 have a
 reference proof that the label judge does not confirm. Each label and its reason is in
-[LEVEL2_EXCLUSIONS.md](LEVEL2_EXCLUSIONS.md); the 18 labels not scored at Level 1 are in
+[LEVEL3_EXCLUSIONS.md](LEVEL3_EXCLUSIONS.md); the 18 labels not scored at Level 1 are in
 [LEVEL1_SCOPE.md](LEVEL1_SCOPE.md).
 
 The groups below sort the 85 candidates that are not labels by the reason recorded in their decision, and then the 18

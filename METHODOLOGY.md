@@ -112,7 +112,7 @@ checks because the log parser drops parametrised test ids with spaces (`infra`, 
 ## 5. Checks
 
 - `build/build_labels.py` builds `labels/` from candidates and decisions, and fails on a candidate without a decision,
-  a decision without a candidate, a defect on an unpinned task, a defect kind without an expert, or a Level 2 label
+  a decision without a candidate, a defect on an unpinned task, a defect kind without an expert, or a Level 3 label
   that is not scored at Level 1. `--check` fails when the committed labels differ from a fresh build.
 - `build/fetch_old.py` exports every old task from upstream and fails on any hash mismatch. A pair may list
   top-level folders to drop after export (`exclude`). Both Terminal-Bench 3.0 -> 4.0 and 4.0 -> 4.1 drop the `cheat/`
@@ -180,7 +180,7 @@ GPU, more CPU and memory, an x86-64 host for the Level 1 runs) or a download at 
 not provide, so no
 verification agent is run on the task. Every built label states `level1`
 as `scored` or `not_scored`. `level1_note` records a remark that does not change the scope, such as a failure that
-appeared after the release because an external source changed. A label scored at Level 2 is always scored at
+appeared after the release because an external source changed. A label scored at Level 3 is always scored at
 Level 1. The list is in [docs/LEVEL1_SCOPE.md](docs/LEVEL1_SCOPE.md).
 
 **Level 1 label judge.** The label judge (GPT-6 Sol through Codex) reads each finding against the labels of its task, once. A
@@ -199,21 +199,21 @@ It writes the judge's answer for every task, the labels found in each run, and t
 Labels of a task that a run has no findings for count as not found. `build/upstream_guard.py --agent-dir <session
 folder> --old-task <old task folder>` checks a Level 1 session for access to benchmark sources.
 
-The proof each defect type needs is listed under "Test results, by proof type" below. For Level 2 scoring, each label also records:
+The proof each defect type needs is listed under "Test results, by proof type" below. For Level 3 scoring, each label also records:
 
 - `proof_type`: `fp`, `fn_verifier`, `fn_instruction` or `infra`, decided from where the maintainers' fix landed
   (verifier, instruction, environment);
 - `v2_commit`: the full SHA of the fixed task version the scorer replays proofs on, or `null` if unavailable;
-- `scored`: whether the label is scored at Level 2;
+- `scored`: whether the label is scored at Level 3;
 - `scored_reason`: `null` for eligible labels, otherwise the exclusion reason;
 - `repeats`: the required run count for an intermittent environment proof, when applicable.
 
 These fields are decided in `build/proofs.json` and merged into every label by `build/build_labels.py`.
 `scored: true` requires both a proof type and a fixed commit containing the task. Unscored labels remain in the
-dataset; leaving a label out of Level 2 is not a judgment that its defect is false. The reasons are listed in
-[docs/LEVEL2_EXCLUSIONS.md](docs/LEVEL2_EXCLUSIONS.md).
+dataset; leaving a label out of Level 3 is not a judgment that its defect is false. The reasons are listed in
+[docs/LEVEL3_EXCLUSIONS.md](docs/LEVEL3_EXCLUSIONS.md).
 
-Level 2 scores a label only when a proof of it can be tested in the agent runner and is credited under the scoring
+Level 3 scores a label only when a proof of it can be tested in the agent runner and is credited under the scoring
 rules. `not_testable_in_agent_runner` marks labels on tasks whose old verifier image does not build in the runner;
 `reference_proof_not_confirmed` marks labels whose reference proof the label judge does not confirm.
 
@@ -323,7 +323,7 @@ results.
 Counted on the 138 labels that Level 1 scores, on 57 tasks: the median and range over 3 runs (5 runs for
 the engine).
 
-- Plain model review: 3 runs. Each is one read-only session that does not run the task.
+- Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task.
 - Harbor task checks: 3 runs. They share the static checks and the reference and empty-submission runs; the rubric
   review is separate in each run. Its cost counts model tokens only.
 - Delphik engine: 5 runs. Steps that run the task are done once and shared; steps that read the task
@@ -353,19 +353,19 @@ and for searches for the task or its solution: commands, tool calls, web tool ca
 
 The per-run records of Level 1 are on the [Trace page](https://posttrain.dev/tvb/trace).
 
-### Level 2 run conditions
+### Level 3 run conditions
 
 An arm is a way of producing proofs: the plain arm gives
 the agent only the old task, and a proof-stage arm also gives it the findings of an earlier review (for example
 Harbor task checks, or the Delphik engine). The Harbor arm is given the findings of the first of its 3 Level 1 runs. The engine arm is given the findings of
-one audit per task, run for Level 2.
+one audit per task, run for Level 3.
 
 All arms share the files written by `build/make_tasks.py`; `build/run_conditions.json` records the model, the CLI
 version, the Codex settings, the hash of the plain instruction, the hashes of the runner files and the hash of
 the network policy. The generator stops when the plain instruction or a runner file differs from that record.
 
 - **Agent.** Harbor 0.21.0 `codex` agent, model `gpt-6-sol`, Codex CLI 0.173.0 installed in the agent image,
-  settings from [`build/codex_level2.toml`](build/codex_level2.toml). One session per task, no token cap. A run that
+  settings from [`build/codex_level3.toml`](build/codex_level3.toml). One session per task, no token cap. A run that
   ends with a provider or infrastructure error is void and is run once more.
   The time limit is the task's `[agent] timeout_sec` and is the same in every arm.
 - **What the agent sees.** The old task read-only at `/task/v1`, a writable `/proofs`, and a private runner that
@@ -410,7 +410,7 @@ the network policy. The generator stops when the plain instruction or a runner f
 
 **Counted runs and cost.** One run per task and agent is counted. A run that ends with a provider or
 infrastructure error, or that reached a benchmark source, is void and is run once more.
-Cost per task is finding plus proving: the proof run at API list prices plus Modal compute, plus the review that wrote the findings (Harbor task checks: model tokens, $0.58 per task; the engine: model tokens and Modal compute of the one audit per task run for Level 2 on these 46 tasks, $11.29 per task). Modal compute of the engine's proof runs is estimated from run time.
+Cost per task is finding plus proving: the proof run at API list prices plus Modal compute, plus the review that wrote the findings (Harbor task checks: model tokens, $0.58 per task; the engine: model tokens and Modal compute of the one audit per task run for Level 3 on these 46 tasks, $11.29 per task). Modal compute of the engine's proof runs is estimated from run time.
 
 **Commands.** Proof-stage arms use the same tasks with two additions made by
 [`build/proof_stage_task.py`](build/proof_stage_task.py): the findings, as written, in front of the unchanged plain
@@ -452,3 +452,59 @@ of the folder's tasks, for example `tb2.0-2.1`.
 
 Final replay records the submitted revision, the request and the logs of every scored run. Nested concurrency is
 capped by the declared outer CPU/memory allocation.
+
+## 10. Level 2: Judge
+
+Level 1 rewards a long list of findings. Somebody then has to tell the real ones from the false alarms. Level 2
+measures that step: an agent gets one claim that a task is defective and decides whether it holds.
+
+**Source.** The public issues, pull requests and review comments of the 144 tasks of Terminal-Bench 3 and 4 and
+Terminal-Bench Science, including the reviews before a task was released. People and AI reviews wrote the claims.
+
+**Label.** The last word of the task's author on that very claim, `defect` or `not_defect`. The label is not changed when a
+model or a reviewer disagrees with the author. When the author agrees without giving a reason, the reason is the one in the
+claim. A claim is left out when
+
+- the author never answered it, or the question stayed open;
+- the author took the answer back;
+- a run shows the opposite of what the author said;
+- it only proposes a change and names no fault.
+
+**Definition.** The agent is given this one. The standard is the decision of the task's author, an expert in the field, after looking into
+the claim: should the task be changed because of it? A claim is a `defect` when it is right and the task should be changed. Something in
+the task does not do what it should: correct work can be refused; wrong, empty or gamed work can be paid; an honest solver can be led
+wrong; the answer leaks; good work cannot be graded; a check does not check what it is there for; or two parts of the task contradict each
+other. The fault may be small or rare, and it counts also when no grade changes because of it. A claim is `not_defect` when it is wrong or
+the task is right as it is: it misreads the files, the behaviour is intended and fair, a competent person in the field would know or could
+find out what is said to be missing, or what the claim warns of does not happen in this task.
+
+**Selection.** A claim is in the set when GPT-6.2 Sol or Claude Opus 5.6 gave a verdict other than the author's at least once: 31 claims came
+in by Claude's misses alone, 5 by GPT's alone, 30 by both. Most of these misses came before the measured runs, with a narrower definition,
+under which a fault that changes no grade was no defect, or without the discussion; for three claims it was a run of Claude Opus 5.6 with the discussion. The scores of the two models cannot be compared
+with those of a model that had no part in the selection.
+
+**What the agent sees.** The task folder at the commit the claim was made about, the claim in one paragraph, and the
+discussion as it read at that moment: everything said before the claim, then the comment that makes it. Later comments, later
+edits, the author's answer and the later versions of the task are not shown. The agent container reaches only the
+model providers.
+
+**Scoring.** An answer is a verdict and a reason; the agent also names the strongest point against its verdict, which is not marked.
+The key lists the grounds that the author gave, and one that carries the decision is enough. The scorer compares the verdict with
+the label. A label judge, which does not know which agent wrote the answer, then decides whether the reason states the fact or
+argument that decided the claim for the author. An answer counts when both are right.
+
+The score is the mean of two rates: the share of defects confirmed and the share of non-defects rejected. An agent that gives the
+same verdict to every claim gets at most 50%. `balanced_accuracy_verdict_only` is the same mean over the verdicts alone.
+
+**Measured runs.** One run per claim. *Plain model review* reads the task, the claim and the discussion, and has a shell for
+calculations and can look at pictures. In two tasks (`spatial-cell-annotation`, `ont-tn-qc`) the data lie only in the built
+environment, so that it judges without them. Every model gets the same words and the same two tools. Claude Opus 5.6 and GPT-6.2 Sol ran at medium
+reasoning effort; GPT-6.2 Sol used a median of 222 reasoning tokens per claim. For Claude Opus 5.6, 27 answers were given under the narrower definition: each says `defect`,
+which the wider one gives no reason to withdraw. Every claim it had called `not_defect` was asked again. A session counts for a model only when that model wrote every message of it. A
+provider safeguard hands the six claims on `betalactam-multimodal-transfer` to another model than Claude Opus 5.6, so its score is
+over the other 60 claims.
+
+**Limits.** When a claim says that a convention is missing, the label is the author's judgment of what a competent person in the
+field knows, and authors differ in how strict they are. Some authors repaired a point without saying that a grade had come out wrong.
+In some claims the discussion shown already holds an earlier word of the author on the same matter, as it does for a reviewer. The
+set is small, and it was chosen for being hard.

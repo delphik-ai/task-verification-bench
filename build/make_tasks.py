@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the scored Harbor proof tasks from pinned old and fixed exports.
 
-Every task this file writes is the plain ("naive") Level 2 task. The proof-stage
+Every task this file writes is the plain ("naive") Level 3 task. The proof-stage
 tasks for arms that start from earlier findings are derived from these by
 build/proof_stage_task.py, so all arms share the files written here.
 """
@@ -226,7 +226,7 @@ def make(cache:Path,out:Path,require_baselines:bool=False,only_task:str|None=Non
     selection_path=ROOT/'build/baseline_selection.json'
     selected_sources=json.loads(selection_path.read_text()) if selection_path.is_file() else {}
     labels={}
-    for path in (ROOT/'labels').glob('*.json'):
+    for path in (ROOT/'labels').glob('tb*.json'):
         doc=json.loads(path.read_text())
         for task in doc['tasks']:
             scored=[l for l in task['labels'] if l['scored']]

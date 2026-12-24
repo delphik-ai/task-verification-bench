@@ -24,7 +24,7 @@ Outputs
 - labels/excluded/<split>.json: every other candidate with its verdict and reason.
 A candidate without a decision, a decision without a candidate, a defect on a task whose old version is not pinned,
 a defect kind without an expert, a decision naming an unknown expert or no expert_reason, a level1 field on a
-candidate that is not a label, a label not scored at Level 1 without a known level1_reason_kind, or a Level 2 label
+candidate that is not a label, a label not scored at Level 1 without a known level1_reason_kind, or a Level 3 label
 that is not scored at Level 1 makes the script fail,
 so the label set is never built from a partial or inconsistent review. The rule behind the verdicts is
 METHODOLOGY.md; build/validate.py checks the evidence against the old versions.
@@ -128,7 +128,7 @@ def build(root: Path = ROOT):
                         problems.append(f"{c['key']}: repeats requires infra and an integer >= 2")
                     lab.update(proof)
                     if proof.get('scored') and level1 != "scored":
-                        problems.append(f"{c['key']}: a label scored at Level 2 must be scored at Level 1")
+                        problems.append(f"{c['key']}: a label scored at Level 3 must be scored at Level 1")
                     if proof.get('scored'):
                         unit_id = unit_for.get(c['key'])
                         if unit_id is None:
@@ -181,7 +181,7 @@ def main() -> int:
     if a.check:
         stale = [p for p, d in docs.items() if not (ROOT / p).exists() or (ROOT / p).read_text() != dump(d)]
         extra = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "labels").rglob("*.json")
-                       if str(p.relative_to(ROOT)) not in docs)
+                       if str(p.relative_to(ROOT)) not in docs and p.name != "level2.json")  # level2.json: build/levels.py
         for p in stale:
             print(f"STALE {p}")
         for p in extra:

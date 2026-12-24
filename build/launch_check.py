@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse to launch Level 2 arms whose conditions differ.
+"""Refuse to launch Level 3 arms whose conditions differ.
 
     python build/launch_check.py --arm naive=tasks --arm harbor=<dir> --arm engine=<dir> \\
         --jobs-dir <dir> [--task NAME ...] [--receipt check.json]

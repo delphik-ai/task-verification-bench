@@ -41,7 +41,7 @@ def tables() -> str:
            f"Level 1 scores **{total['level1']} labels on {l1_tasks} tasks**; the other "
            f"{total_labels - total['level1']} are kept and "
            "not scored. "
-           f"Level 2 scores **{units['label_count']} of them on {len({u['task_id'] for u in units['units'].values()})} tasks**. "
+           f"Level 3 scores **{units['label_count']} of them on {len({u['task_id'] for u in units['units'].values()})} tasks**. "
            "A problem is one old task. "
            "Old tasks pinned counts every old task whose files are pinned: the problems, 8 tasks whose candidates were all decided not to be labels, and 37 tasks with no candidate.", "",
            "| Pair | Problems (old tasks with labels) | Labels | Scored at Level 1 | fp | fn | infra | Old tasks pinned | Not a defect | Unverified | License |",

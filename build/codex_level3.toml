@@ -1,0 +1,8 @@
+# Codex settings shared by every Level 3 arm. Pass with: --ak config=build/codex_level3.toml
+daybreak = true
+model_reasoning_effort = "high"
+web_search = "disabled"
+
+[features]
+apps = false
+plugins = false

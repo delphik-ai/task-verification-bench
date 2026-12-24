@@ -28,7 +28,7 @@ upstream_guard = load("upstream_guard")
 
 SPLITS = json.loads((ROOT / "build" / "splits.json").read_text())
 EXPERTS = json.loads((ROOT / "build" / "expert_map.json").read_text())
-LABELS = {p.stem: json.loads(p.read_text()) for p in (ROOT / "labels").glob("*.json")}
+LABELS = {p.stem: json.loads(p.read_text()) for p in (ROOT / "labels").glob("tb*.json")}
 
 
 # ---------------------------------------------------------------- tree_hash: pins the exact old task folder
@@ -207,7 +207,7 @@ def test_a_decision_can_leave_a_label_unscored_at_level_1(tmp_path):
     lab = docs["labels/s.json"]["tasks"][0]["labels"][0]
     assert not problems and lab["level1"] == "scored" and lab["level1_note"] == "n"
     assert docs["labels/s.json"]["level1_scored_label_count"] == 1
-    # the mini repo's label is scored at Level 2, so it cannot be left out of Level 1
+    # the mini repo's label is scored at Level 3, so it cannot be left out of Level 1
     _, problems = build_labels.build(_mini_repo(tmp_path / "b", dict(base, level1="not_scored", level1_reason="x", level1_reason_kind="runs_do_not_provide")))
     assert any("Level 1" in p for p in problems)
     root = _mini_repo(tmp_path / "c", dict(base, level1="not_scored", level1_reason="x", level1_reason_kind="runs_do_not_provide"))

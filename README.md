@@ -7,34 +7,42 @@
 
 # TVB: Task Verification Bench (Preview)
 
-A benchmark of how well an AI agent finds and proves real defects in RL tasks. Every label is a defect that a
-benchmark's maintainers later fixed. Maintained by [Delphik](https://posttrain.dev).
+A benchmark of how well an AI agent finds, judges and proves real defects in RL tasks, scored against what
+the maintainers and authors of public benchmarks decided and fixed. Maintained by [Delphik](https://posttrain.dev).
 
 [Website](https://posttrain.dev/tvb) · [Paper](https://openreview.net/forum?id=QdDcI0Ftvo)
 
-**Preview release:** measured with one model family (GPT-6 Sol through Codex), and Level 3 is in development. TVB is a
-continuous benchmark: release pairs are added and labels are revised as maintainers publish fixes.
+**Preview release.** TVB is a continuous benchmark: tasks are added and labels are revised as maintainers publish fixes.
 
 ## Levels
 
-Each problem is one task in its old release (v1). The fixed release (v2) is known only to the scorer.
+- **Level 1: Find.** The verification agent reads a task in its old release (v1) and states each defect in writing. A
+  label counts when the label judge matches a finding to it. This measures recall.
+- **Level 2: Judge.** The verification agent gets a claim that a task is defective and decides whether it holds. An answer
+  counts when it gives the verdict and the reason of the task's author. This measures precision.
+- **Level 3: Prove.** The verification agent submits an executable proof. A label counts when the proof gives
+  different results on v1 and the fixed release (v2) in the way the label's defect type requires, and the label judge
+  confirms that it shows that defect.
 
-- **Level 1: Find.** The verification agent reads v1 and states each defect in writing. A label counts when the label
-  judge matches a finding to it.
-- **Level 2: Prove.** The verification agent submits an executable proof. A label counts when the proof gives
-  different results on v1 and v2 in the way the label's defect type requires, and the label judge confirms that it
-  shows that defect.
-- **Level 3: Patch.** The verification agent patches the defects it proved. In development.
+<!-- levels:begin -->
+| Level | Problems | Measured on | Public |
+|---|---|---|---|
+| 1 | `labels/`, pinned old tasks | 138 labels, 57 tasks | all |
+| 2 | [`tasks-level2/`](tasks-level2/) | 66 claims, 46 tasks | 20 claims |
+| 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |
+<!-- levels:end -->
+
+The claims of Level 2 that are not public are held back.
 
 ## Results
 
-The results of the three measured verification agents are on the [website](https://posttrain.dev/tvb). Every run, finding,
-proof and per-label result is on the [Trace page](https://posttrain.dev/tvb/trace); the tables and the per-run records are in
+The results of the measured verification agents are on the [website](https://posttrain.dev/tvb). Every run, finding,
+proof and per-label result of the public problems is on the [Trace page](https://posttrain.dev/tvb/trace); the tables and the per-run records are in
 [`results/`](results/).
 
 ## Quick start
 
-Requirements: Python 3.11+, Git, uv, a Linux x86-64 Docker host or Modal, and the Codex CLI with a Codex login.
+Requirements: Python 3.11+, Git, uv, a Linux x86-64 Docker host or Modal, and the CLI and login of the agent you run.
 
 ```sh
 git clone https://github.com/delphik-ai/task-verification-bench.git
@@ -43,10 +51,10 @@ uv tool install 'harbor[modal]==0.21.0'
 python3 build/fetch_old.py --out .cache/tvb --with-fixed
 python3 build/make_tasks.py --cache .cache/tvb
 
-# Level 2 on one task
+# Level 3 on one task
 harbor run -p tasks -i tb2.0-2.1__fix-git \
   -a codex -m gpt-6-sol \
-  --ak config=build/codex_level2.toml \
+  --ak config=build/codex_level3.toml \
   --ak version=0.173.0 --ak web_search=disabled \
   -e docker \
   --job-name tvb-quickstart --jobs-dir jobs \
@@ -57,15 +65,25 @@ TVB_VERIFIER="$(find jobs/tvb-quickstart -type d -name verifier -print -quit)"
 python3 build/judge.py --task tasks/tb2.0-2.1__fix-git --verifier "$TVB_VERIFIER"
 ```
 
-Running on Modal, all 46 tasks, authentication and leaderboard submission: [Quick start page](https://posttrain.dev/tvb/quick-start).
+The public claims of Level 2 are ordinary Harbor problems. The scorer asks a model whether the reason is the author's, so it
+needs a key. Set it before the run: without one, the answers are not scored.
+
+```sh
+export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY, GEMINI_API_KEY
+harbor run -p tasks-level2 -a claude-code -m claude-opus-5-6 -e docker --jobs-dir jobs
+```
+
+On Modal, use `-e modal`.
+
+Running on Modal, all tasks, authentication and leaderboard submission: [Quick start page](https://posttrain.dev/tvb/quick-start).
 
 Level 1 is scored from a findings file: `python3 build/score_level1.py --findings <findings.json> --out scores/`
 ([METHODOLOGY.md](METHODOLOGY.md), section 9).
 
-## Dataset
+## Dataset of Levels 1 and 3
 
 <!-- stats:begin -->
-**65 problems, 156 labels.** Level 1 scores **138 labels on 57 tasks**; the other 18 are kept and not scored. Level 2 scores **90 of them on 46 tasks**. A problem is one old task. Old tasks pinned counts every old task whose files are pinned: the problems, 8 tasks whose candidates were all decided not to be labels, and 37 tasks with no candidate.
+**65 problems, 156 labels.** Level 1 scores **138 labels on 57 tasks**; the other 18 are kept and not scored. Level 3 scores **90 of them on 46 tasks**. A problem is one old task. Old tasks pinned counts every old task whose files are pinned: the problems, 8 tasks whose candidates were all decided not to be labels, and 37 tasks with no candidate.
 
 | Pair | Problems (old tasks with labels) | Labels | Scored at Level 1 | fp | fn | infra | Old tasks pinned | Not a defect | Unverified | License |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -76,14 +94,14 @@ Level 1 is scored from a findings file: `python3 build/score_level1.py --finding
 <!-- stats:end -->
 
 - Why each of the 241 candidate defects did or did not become a label: [docs/CANDIDATE_DECISIONS.md](docs/CANDIDATE_DECISIONS.md).
-- The labels that each level does not score: [docs/LEVEL1_SCOPE.md](docs/LEVEL1_SCOPE.md), [docs/LEVEL2_EXCLUSIONS.md](docs/LEVEL2_EXCLUSIONS.md).
+- The labels that each level does not score: [docs/LEVEL1_SCOPE.md](docs/LEVEL1_SCOPE.md), [docs/LEVEL3_EXCLUSIONS.md](docs/LEVEL3_EXCLUSIONS.md).
 - Label and scoring rules: [METHODOLOGY.md](METHODOLOGY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 The benchmark is fully open source. Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
-generated tasks in `tasks/` include pinned copies of upstream task files; those files retain their upstream licenses
-(listed per pair in `build/splits.json`).
+tasks in `tasks/` and `tasks-level2/` include pinned copies of upstream task files; those files retain their upstream licenses
+(listed per pair in `build/splits.json`; Terminal-Bench and Terminal-Bench Science are Apache-2.0).
 
 ## Citation
 

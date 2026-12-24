@@ -188,8 +188,8 @@ def scan_run(agent_dir: Path, *, task_tree: Path | None = None,
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Check one finished run for access to benchmark sources.")
-    parser.add_argument("--trial", type=Path, help="Level 2: Harbor trial directory")
-    parser.add_argument("--task", type=Path, help="Level 2: generated task directory")
+    parser.add_argument("--trial", type=Path, help="Level 3: Harbor trial directory")
+    parser.add_argument("--task", type=Path, help="Level 3: generated task directory")
     parser.add_argument("--agent-dir", type=Path,
                         help="Level 1: a session folder that holds trajectory.json or sessions/**/*.jsonl")
     parser.add_argument("--old-task", type=Path,
@@ -202,6 +202,6 @@ if __name__ == "__main__":
                           proofs_dir=args.trial / "artifacts/proofs",
                           egress_log=args.trial / "artifacts/tvb-egress/access.jsonl")
     else:
-        parser.error("give --trial and --task (Level 2), or --agent-dir (Level 1)")
+        parser.error("give --trial and --task (Level 3), or --agent-dir (Level 1)")
     print(json.dumps(report, indent=2))
     raise SystemExit(1 if report["hits"] else 0)

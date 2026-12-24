@@ -1,5 +1,5 @@
 {
- "summary": "Run conditions in task.toml of every Level 2 task as used in the measured runs: outer time limits and resources. build/make_tasks.py writes the time limits from this file; a test fails when a generated task differs from it.",
+ "summary": "Run conditions in task.toml of every Level 3 task as used in the measured runs: outer time limits and resources. build/make_tasks.py writes the time limits from this file; a test fails when a generated task differs from it.",
  "tasks": {
   "tb2.0-2.1__adaptive-rejection-sampler": {
    "agent_timeout_sec": 7200,

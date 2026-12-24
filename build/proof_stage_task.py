@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make proof-stage tasks: a plain Level 2 task plus the findings of an earlier review.
+"""Make proof-stage tasks: a plain Level 3 task plus the findings of an earlier review.
 
     python build/proof_stage_task.py --tasks tasks --findings selected.json \\
         --out <new tasks dir> --receipts <receipts dir> [--drafts <drafts dir>] [--only-task NAME]

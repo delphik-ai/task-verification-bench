@@ -1,0 +1,163 @@
+{
+ "schema": "tvb-level2-agent-results-v1",
+ "agent": "Plain model review",
+ "file": "opus-read",
+ "model": "claude-opus-5-6",
+ "runs": [
+  {
+   "run": 1,
+   "answered": 60,
+   "balanced_accuracy": 54.8,
+   "balanced_accuracy_verdict_only": 56.0,
+   "defects_answered": 41,
+   "non_defects_answered": 19,
+   "correct": 38,
+   "verdict_only": 39,
+   "defects_confirmed": 32,
+   "non_defects_rejected": 6,
+   "cost_per_task_usd": 0.5225
+  }
+ ],
+ "public_claims": {
+  "tb:cumulative-layout-shift#28": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:cumulative-layout-shift#27": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:lake-temp-glm#7": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:telecom-entity-resolution#3": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:wal-recovery-ordering#1": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:diag-chipseq#6": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:diag-chipseq#7": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:duan-thesis#1": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:duan-thesis#20": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:finite-free-stam#3": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:leaky-bloch-meep#18": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:longitudinal-clinical-agent#14": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:mri-harmonization#7": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:ont-tn-qc#12": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:ont-tn-qc#13": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:rdkit-ic-constraints#13": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:rdkit-ic-constraints#12": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:spatial-cell-annotation#33": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:tess-transit-vetting#2": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:xrd-multiphase-qpa#0": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ]
+ }
+}

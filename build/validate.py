@@ -8,7 +8,7 @@ For each label in labels/<split>.json:
 - it names an expert (fp, fn or infra) and has at least one evidence entry;
 - it states its Level 1 scope (level1: scored | not_scored), with a level1_reason and a level1_reason_kind when not
   scored, and a label
-  scored at Level 2 is scored at Level 1;
+  scored at Level 3 is scored at Level 1;
 - a file entry {"path": "<path in the task folder>", "line": N | "a-b" | null, "text": "..."} names a file of the old
   task folder (DIR/<split>/<task>/<path>) whose given lines contain the text (runs of whitespace collapsed);
 - a run entry {"run": "<path under sources/runs/>", "text": "..."} names a run-record snapshot that contains the text.
@@ -95,6 +95,8 @@ def validate(old: Path, only=None, root: Path = ROOT, runs: Path = RUNS):
     """-> (errors, number of labels, number of excluded entries)."""
     errors, n_labels, n_excluded = [], 0, 0
     for f in sorted((root / "labels").glob("*.json")):
+        if f.name == "level2.json":  # claims, checked by build/levels.py
+            continue
         doc = json.loads(f.read_text())
         split = doc["split"]
         if only and split not in only:
@@ -112,7 +114,7 @@ def validate(old: Path, only=None, root: Path = ROOT, runs: Path = RUNS):
                     errors.append(f"{lab['id']}: level1 must be scored or not_scored, with a level1_reason only "
                                   "when not_scored")
                 elif lab.get("scored") is True and lab["level1"] != "scored":
-                    errors.append(f"{lab['id']}: a label scored at Level 2 must be scored at Level 1")
+                    errors.append(f"{lab['id']}: a label scored at Level 3 must be scored at Level 1")
                 if lab.get("level1_reason_kind") not in (LEVEL1_REASON_KINDS if lab.get("level1") == "not_scored"
                                                          else (None,)):
                     errors.append(f"{lab['id']}: level1_reason_kind must be one of {sorted(LEVEL1_REASON_KINDS)} "

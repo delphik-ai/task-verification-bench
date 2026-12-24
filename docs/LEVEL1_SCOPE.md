@@ -4,7 +4,7 @@ The dataset has 156 labels. Level 1 scores 138 of them, on 57 tasks. The other 1
 scored: 9 that an agent cannot be expected to reproduce, and 9 on tasks that need hardware or a download at run time
 that the benchmark's runs do not provide.
 
-A label that Level 2 can prove by execution is always scored at Level 1: none of the 90 Level 2 labels is on this
+A label that Level 3 can prove by execution is always scored at Level 1: none of the 90 Level 3 labels is on this
 page. `build/build_labels.py` fails if one ever is.
 
 The source of each entry is its decision in [`build/review.json`](../build/review.json). The built files carry the
