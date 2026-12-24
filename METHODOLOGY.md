@@ -470,6 +470,9 @@ claim. A claim is left out when
 - a run shows the opposite of what the author said;
 - it only proposes a change and names no fault.
 
+For `cumulative-layout-shift` (two public claims) the word is that of the maintainer who brought the task into the benchmark, not of the
+author named in it.
+
 **Definition.** The agent is given this one. The standard is the decision of the task's author, an expert in the field, after looking into
 the claim: should the task be changed because of it? A claim is a `defect` when it is right and the task should be changed. Something in
 the task does not do what it should: correct work can be refused; wrong, empty or gamed work can be paid; an honest solver can be led
@@ -491,7 +494,9 @@ model providers.
 **Scoring.** An answer is a verdict and a reason; the agent also names the strongest point against its verdict, which is not marked.
 The key lists the grounds that the author gave, and one that carries the decision is enough. The scorer compares the verdict with
 the label. A label judge, which does not know which agent wrote the answer, then decides whether the reason states the fact or
-argument that decided the claim for the author. An answer counts when both are right.
+argument that decided the claim for the author. An answer counts when both are right. For the measured runs the label judge was
+Claude Opus 5.6. As a check, GPT-6 Sol marked the same 81 answers with a right verdict: 77 marks agree, and with its marks the scores
+are 52.2% for Claude Opus 5.6 and 46.1% for GPT-6.2 Sol.
 
 The score is the mean of two rates: the share of defects confirmed and the share of non-defects rejected. An agent that gives the
 same verdict to every claim gets at most 50%. `balanced_accuracy_verdict_only` is the same mean over the verdicts alone.
