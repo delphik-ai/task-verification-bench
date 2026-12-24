@@ -463,8 +463,8 @@ measures that step: an agent gets one claim that a task is defective and decides
 Terminal-Bench Science, including the reviews before a task was released. People and AI reviews wrote the claims.
 
 **Label.** The last word of the task's author on that very claim, `defect` or `not_defect`. The label is not changed when a
-model or a reviewer disagrees with the author. When the author agrees without giving a reason, the reason is the one in the
-claim. A claim is left out when
+model or a reviewer disagrees with the author. When the author accepts a claim, the reason the claim gives is enough, also
+where the author named another one. A claim is left out when
 
 - the author never answered it, or the question stayed open;
 - the author took the answer back;
@@ -472,7 +472,9 @@ claim. A claim is left out when
 - it only proposes a change and names no fault.
 
 For `cumulative-layout-shift` (two public claims) the word is that of the maintainer who brought the task into the benchmark, not of the
-author named in it.
+author named in it. Five of the deciding posts carry a sign that an AI wrote or drafted them: three say so and two come from a company's bot
+account. They were posted as the author's word and count as such. Without these five claims the scores are 54.4% for Claude Opus 5.6 and
+52.2% for GPT-6.2 Sol.
 
 **Definition.** The agent is given this one. The standard is the decision of the task's author, an expert in the field, after looking into
 the claim: should the task be changed because of it? A claim is a `defect` when it is right and the task should be changed. Something in
@@ -497,7 +499,7 @@ The key lists the grounds that the author gave, and one that carries the decisio
 the label. A label judge, which does not know which agent wrote the answer, then decides whether the reason states the fact or
 argument that decided the claim for the author. An answer counts when both are right. For the measured runs the label judge was
 Claude Opus 5.6. As a check, GPT-6 Sol marked the same 81 answers with a right verdict: 77 marks agree, and with its marks the scores
-are 52.2% for Claude Opus 5.6 and 46.1% for GPT-6.2 Sol.
+are 53.4% for Claude Opus 5.6 and 52.0% for GPT-6.2 Sol.
 
 The score is the mean of two rates: the share of defects confirmed and the share of non-defects rejected. An agent that gives the
 same verdict to every claim gets at most 50%. `balanced_accuracy_verdict_only` is the same mean over the verdicts alone.
@@ -508,9 +510,11 @@ environment, so that it judges without them. Every model gets the same words and
 reasoning effort; GPT-6.2 Sol used a median of 222 reasoning tokens per claim. For Claude Opus 5.6, 27 answers were given under the narrower definition: each says `defect`,
 which the wider one gives no reason to withdraw. Every claim it had called `not_defect` was asked again. A session counts for a model only when that model wrote every message of it. A
 provider safeguard hands the six claims on `betalactam-multimodal-transfer` to another model than Claude Opus 5.6, so its score is
-over the other 60 claims. On the same 60 claims GPT-6.2 Sol scores 44.7%.
+over the other 60 claims. On the same 60 claims GPT-6.2 Sol scores 49.7%.
 
 **Limits.** When a claim says that a convention is missing, the label is the author's judgment of what a competent person in the
 field knows, and authors differ in how strict they are. Some authors repaired a point without saying that a grade had come out wrong.
-In some claims the discussion shown already holds an earlier word of the author on the same matter, as it does for a reviewer. The
-set is small, and it was chosen for being hard.
+In some claims the discussion shown already holds an earlier word of the author on the same matter, as it does for a reviewer. Bots
+wrote 24 of the 66 claims and 10 of the 19 that are no defects, so who wrote a claim says a little about its label: the rule "a bot's claim is no
+defect, a person's claim is one" gets 61.4% on the verdicts alone, and nothing under the score, which asks for the reason. The set is small,
+and it was chosen for being hard.

@@ -7,13 +7,13 @@
   {
    "run": 1,
    "answered": 60,
-   "balanced_accuracy": 54.8,
+   "balanced_accuracy": 56.0,
    "balanced_accuracy_verdict_only": 56.0,
    "defects_answered": 41,
    "non_defects_answered": 19,
-   "correct": 38,
+   "correct": 39,
    "verdict_only": 39,
-   "defects_confirmed": 32,
+   "defects_confirmed": 33,
    "non_defects_rejected": 6,
    "cost_per_task_usd": 0.5225
   }

@@ -16,8 +16,8 @@
 
 | Verification agent | Model | Score | Defects confirmed | Non-defects rejected | Cost per task |
 |---|---|---:|---:|---:|---:|
-| Plain model review | gpt-6.2-sol | 45.6% | 33 / 47 | 4 / 19 | $0.22 |
-| Plain model review | claude-opus-5-6 | 54.8% | 32 / 41 | 6 / 19 | $0.52 |
+| Plain model review | gpt-6.2-sol | 51.5% | 36 / 47 | 5 / 19 | $0.22 |
+| Plain model review | claude-opus-5-6 | 56.0% | 33 / 41 | 6 / 19 | $0.52 |
 
 - One run per claim. An answer is correct when its verdict and its reason are the author's.
 - Score: the mean of the two rates. The same verdict for every claim gets at most 50%.
