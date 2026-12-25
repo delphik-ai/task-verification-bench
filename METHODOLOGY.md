@@ -320,21 +320,24 @@ results.
 
 ### Level 1 runs
 
-Counted on the 138 labels that Level 1 scores, on 57 tasks: the median and range over 3 runs (5 runs for
-the engine).
+Counted on the 138 labels that Level 1 scores, on 57 tasks. With GPT-6 Sol: the median and range over 3 runs (5 runs for the engine).
 
-- Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task. The prompt is
-  [`build/plain_review/level1_prompt.md`](build/plain_review/level1_prompt.md).
+- Plain model review: one read-only session per task that does not run the task, at medium effort. The prompt is
+  [`build/plain_review/level1_prompt.md`](build/plain_review/level1_prompt.md). 3 runs with GPT-6 Sol through Codex (2 December 2026)
+  and 1 run each with GPT-6.2 Sol and Claude Opus 5.6 through [`build/plain_review/`](build/plain_review/) (24 December 2026). A session
+  that the model's provider ends is asked once more. 7 tasks stayed closed to Claude Opus 5.6 and are left out of its score.
 - Harbor task checks: 3 runs. How they were run, command by command: [`docs/HARBOR_CHECKS.md`](docs/HARBOR_CHECKS.md). They share the static checks and the reference and empty-submission runs; the rubric
   review is separate in each run. Its cost counts model tokens only.
 - Delphik engine: 5 runs. Steps that run the task are done once and shared; steps that read the task
   are done 5 times, and each run uses 3 of the 5 design judgments. The range therefore understates the variation
-  between full audits. Its cost counts model tokens and Modal compute. The engine is not public.
+  between full audits. Its cost counts model tokens and Modal compute. The engine is our own
+  product and not public.
 
 Findings per task is from the median run on the same 57 tasks; for the engine it counts the findings of
 all 3 design judgments in that run. Real defects is an estimate: a model reviewer read about 50 findings from one
-run of each agent that matched no label and judged how many describe a real defect. Delphik Task Owners are
-verifying these judgments.
+run of each agent that matched no label and judged how many describe a real defect. The reviewer is GPT-6 Sol with one
+prompt; for the two newer models it was asked over the API, where it gave the same verdict on the 7 earlier findings it was asked
+about again. No expert has confirmed these judgments yet.
 
 **Network.** Level 1 runs did not block the internet. Terminal-Bench tasks allow it by default, and old tasks download
 packages, models and data while they run. For 10 tasks the engine ran under an allow list: package indexes and the hosts the task

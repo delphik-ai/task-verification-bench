@@ -19,7 +19,7 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 - **Level 1: Find.** The verification agent reads a task in its old release (v1) and states each defect in writing. A
   label counts when the label judge matches a finding to it. This measures recall.
 - **Level 2: Judge.** The verification agent gets a claim that a task is defective and decides whether it holds. An answer
-  counts when it gives the verdict and the reason of the task's author. This measures precision.
+  counts when it gives the verdict and the reason of the task's author. The score is the mean of the rates on defects and on non-defects.
 - **Level 3: Prove.** The verification agent submits an executable proof. A label counts when the proof gives
   different results on v1 and the fixed release (v2) in the way the label's defect type requires, and the label judge
   confirms that it shows that defect.
@@ -32,7 +32,7 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 | 1 | `labels/`, pinned old tasks | 138 labels, 57 tasks | all |
 | 2 | [`tasks-level2/`](tasks-level2/) | 66 claims, 46 tasks | 20 claims |
 | 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |
-| 4 | [`tasks-level4/`](tasks-level4/) | 56 defects, 33 tasks | 16 defects, 6 problems |
+| 4 | [`tasks-level4/`](tasks-level4/) | 56 defects, 36 problems | 16 defects, 6 problems |
 <!-- levels:end -->
 
 The claims of Level 2 and the problems of Level 4 that are not public are held back.
@@ -119,8 +119,8 @@ python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 
 ## License
 
-The benchmark is fully open source. Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
-tasks in `tasks/` and `tasks-level2/` include pinned copies of upstream task files; those files retain their upstream licenses
+Part of Levels 2 and 4 is held back. Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
+tasks in `tasks/`, `tasks-level2/` and `tasks-level4/` include pinned copies of upstream task files; those files retain their upstream licenses
 (listed per pair in `build/splits.json`; Terminal-Bench and Terminal-Bench Science are Apache-2.0).
 
 ## Citation

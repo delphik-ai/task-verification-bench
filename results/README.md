@@ -2,13 +2,17 @@
 
 **Level 1: Find**
 
-| Verification agent | Labels found | Findings per task | Real defects (estimate) | Cost per task |
-|---|---:|---:|---:|---:|
-| Delphik engine | 96 / 138 (93 to 98) | 27.7 | 78% (39 / 50) | $13.73 |
-| Harbor task checks | 54 / 138 (51 to 57) | 18.9 | 73% (37 / 51) | $0.58 |
-| Plain model review | 49 / 138 (46 to 51) | 4.8 | 90% (45 / 50) | $0.13 |
+| Verification agent | Model | Labels found | Findings per task | Real defects (estimate) | Cost per task |
+|---|---|---:|---:|---:|---:|
+| Plain model review | gpt-6.2-sol | 74.6% (103 / 138) | 16.4 | 76% (38 / 50) | $0.18 |
+| Delphik engine | gpt-6-sol | 69.6% (96 / 138, 93 to 98) | 27.7 | 78% (39 / 50) | $13.73 |
+| Plain model review | claude-opus-5-6 | 46.2% (55 / 119) | 4.6 | 84% (42 / 50) | $0.54 |
+| Harbor task checks | gpt-6-sol | 39.1% (54 / 138, 51 to 57) | 18.9 | 73% (37 / 51) | $0.58 |
+| Plain model review | gpt-6-sol | 35.5% (49 / 138, 46 to 51) | 4.8 | 90% (45 / 50) | $0.13 |
 
-- Median and range over 3 runs (5 runs for the engine). The engine is not public.
+- With gpt-6-sol: median and range over 3 runs, 5 for the engine. With the other models: 1 run.
+- The Delphik engine is our own product and not public. It and the Harbor task checks have not been measured with the newer models.
+- A safeguard of its provider closed 7 of the 57 tasks to claude-opus-5-6. Its score is over the labels of the others.
 - Real defects is an estimate: a model reviewer judged about 50 findings from one run of each agent that matched no label.
 
 <!-- level2:begin -->
@@ -22,7 +26,7 @@
 - One run per claim. An answer is correct when its verdict and its reason are the author's.
 - Score: the mean of the two rates. The same verdict for every claim gets at most 50%.
 - Plain model review (claude-opus-5-6) was not measured on 6 claims, which a provider safeguard closes to that model.
-- The claims were chosen because GPT-6.2 Sol or Claude Opus 5.6 got them wrong. The per-run records are in [`level2/`](level2/).
+- A claim is in the set when GPT-6.2 Sol or Claude Opus 5.6 disagreed with the author at least once. The per-run records are in [`level2/`](level2/).
 <!-- level2:end -->
 
 <!-- level4:begin -->
@@ -52,5 +56,5 @@
 - Cost per task is finding plus proving. The run conditions and the cost are in [METHODOLOGY.md](../METHODOLOGY.md#level-3-run-conditions); the per-run records are in [`level3/`](level3/).
 <!-- level3:end -->
 
-The verification agents of Levels 1 and 3 run GPT-6 Sol through Codex. Every run, finding, proof and per-label result of the
+The records of the two newer runs of Level 1 are in [`level1/`](level1/). Every run, finding, proof and per-label result of the
 public problems is on the [Trace page](https://posttrain.dev/tvb/trace).

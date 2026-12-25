@@ -37,7 +37,7 @@ def levels_table(root):
         '| 1 | `labels/`, pinned old tasks | 138 labels, 57 tasks | all |',
         f"| 2 | [`tasks-level2/`](tasks-level2/) | {two['items']} claims, {two['tasks']} tasks | {two['public']} claims |",
         '| 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |',
-        f"| 4 | [`tasks-level4/`](tasks-level4/) | {four['items']} defects, {four['tasks']} tasks | {four['public']} defects, {four['public_problems']} problems |"])
+        f"| 4 | [`tasks-level4/`](tasks-level4/) | {four['items']} defects, {four['problems']} problems | {four['public']} defects, {four['public_problems']} problems |"])
 
 
 def results2(root):
@@ -50,7 +50,7 @@ def results2(root):
     closed = [f"- {r['agent']} ({r['model']}) was not measured on {scope['items'] - r['runs'][0]['answered']} claims, which a provider safeguard closes to that model." for r in records if r['runs'][0]['answered'] < scope['items']]
     return '\n'.join(rows + ['', "- One run per claim. An answer is correct when its verdict and its reason are the author's.",
                               '- Score: the mean of the two rates. The same verdict for every claim gets at most 50%.', *closed,
-                              '- The claims were chosen because GPT-6.2 Sol or Claude Opus 5.6 got them wrong. The per-run records are in [`level2/`](level2/).'])
+                              '- A claim is in the set when GPT-6.2 Sol or Claude Opus 5.6 disagreed with the author at least once. The per-run records are in [`level2/`](level2/).'])
 
 
 def results4(root):

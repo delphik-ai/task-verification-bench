@@ -6,7 +6,7 @@ The checks are Terminal-Bench's own. Nothing in them was written for TVB.
 |---|---|
 | Checks and rubric | `harbor-framework/terminal-bench` at `36eecd12f4b4bcd314f2a64ecc3efec466a059ab` |
 | Harbor | `0.23.1.dev202609170426`, the version that repository pins |
-| Agent and model | Codex CLI 0.166.0, `gpt-6-sol`, default reasoning effort, no web search |
+| Agent and model | Codex CLI 0.166.0, `gpt-6-sol`, default (medium) reasoning effort, no web search |
 | Runs | 2026-11-21 and 2026-11-30: rubric review 3 times, cheat trial twice, the other stages once |
 
 The measured runs signed in with a ChatGPT login of OpenAI's Daybreak program (`daybreak=true`). Without it the provider may end some
