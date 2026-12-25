@@ -53,7 +53,8 @@ def findings_file(tmp_path, tasks):
 
 def test_plain_instruction_and_unsealed_compose_match_the_recorded_hashes():
     assert hashlib.sha256(make_tasks.INSTRUCTION.encode()).hexdigest() == CONDITIONS['naive_instruction_sha256']
-    assert hashlib.sha256(make_tasks.agent_compose(sealed=False).encode()).hexdigest() == \
+    compose = make_tasks.measured_compose(make_tasks.agent_compose(sealed=False))
+    assert hashlib.sha256(compose.encode()).hexdigest() == \
         CONDITIONS['unsealed_compose_sha256']
     make_tasks.check_conditions()
 
@@ -77,7 +78,7 @@ def test_sealing_changes_only_network_settings():
     assert '  sealed:\n    internal: true' in document
     main = document.split('  runner:')[0]
     assert '      - sealed' in main and '- default' not in main
-    assert './proofs:/proofs:ro' in document.split('  runner:')[1]
+    assert 'proofs:/proofs:ro' in document.split('  runner:')[1]
     assert 'private' not in document
 
 
@@ -410,7 +411,7 @@ def mutate(arms, arm, relative, change):
     ('engine', 'environment/Dockerfile', lambda s: s.replace('0.173.0', '0.174.0'), 'agent image'),
     ('harbor', 'environment/egress/policy.json', lambda s: s.replace('"pypi.org"', '"github.com"'), 'network policy'),
     ('engine', 'environment/docker-compose.yaml', lambda s: s.replace('    internal: true\n', ''), 'compose'),
-    ('engine', 'environment/docker-compose.yaml', lambda s: s.replace('./proofs:/proofs:ro', './proofs:/proofs:rw'),
+    ('engine', 'environment/docker-compose.yaml', lambda s: s.replace('proofs:/proofs:ro', 'proofs:/proofs:rw'),
      'compose'),
     ('harbor', 'environment/runner/runner.py', lambda s: s + '\n# x\n', 'runner file'),
     ('engine', 'environment/egress/proxy.py', lambda s: s.replace('not_listed', 'x'), 'egress sidecar'),

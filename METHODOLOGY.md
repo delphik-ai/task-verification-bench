@@ -383,7 +383,8 @@ the network policy. The generator stops when the plain instruction or a runner f
   run's result: stage, reward, exit codes, `timed_out`, elapsed time, the first 4,000 characters of the log for
   build, start and timeout stages, the head of the exception text, and image and resource facts. It mounts `/proofs` read-only and writes nothing
   the agent can read. It does not apply a claim's `force_build`; the scorer does. Its work folder is collected as
-  a sidecar artifact (`tvb-private-runs`) after the agent has finished.
+  a sidecar artifact (`tvb-private-runs`) after the agent has finished. On a local Docker host the replays of
+  earlier runs stay in `/harbor/environment/work` and are copied into this artifact too; the score does not read them.
 - **Network.** The agent container joins only an internal Docker network. Proxy variables point every client in
   it at the `egress` sidecar, which tunnels a request when the host is in the policy's allow list, is in no deny
   list, uses port 80 or 443 and resolves to a public address, and otherwise answers 403. Each decision is logged

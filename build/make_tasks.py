@@ -78,6 +78,17 @@ CMD ["sleep", "infinity"]
 '''
 
 
+def measured_compose(text):
+    """The same file with the folders where they lay in the measured runs.
+
+    On Modal ./work is /harbor/environment/work, and every run has a fresh ./proofs.
+    On a local Docker host neither holds, so the generated file names both places.
+    """
+    return (text.replace('- proofs:/proofs:','- ./proofs:/proofs:')
+            .replace('- /harbor/environment/work:','- ./work:')
+            .replace('volumes:\n  proofs:\n',''))
+
+
 def agent_compose(sealed:bool=True,drafts:bool=False)->str:
     """Compose file of the agent environment.
 
@@ -95,7 +106,7 @@ def agent_compose(sealed:bool=True,drafts:bool=False)->str:
             ('HTTP_PROXY',proxy),('HTTPS_PROXY',proxy),('http_proxy',proxy),('https_proxy',proxy),
             ('NO_PROXY',direct),('no_proxy',direct))]
         lines+=['    networks:','      - sealed']
-    lines+=['    volumes:','      - ./v1:/task/v1:ro','      - ./proofs:/proofs:rw',
+    lines+=['    volumes:','      - ./v1:/task/v1:ro','      - proofs:/proofs:rw',
             '      - ./empty_artifacts:/logs/artifacts:ro']
     if drafts:lines+=['      - ./drafts:/drafts:ro']
     lines+=['    depends_on:','      - runner']
@@ -104,12 +115,14 @@ def agent_compose(sealed:bool=True,drafts:bool=False)->str:
             '    command: ["python", "/app/runner.py"]']
     if sealed:lines+=['    networks:','      - sealed','      - default']
     lines+=['    volumes:','      - /var/run/docker.sock:/var/run/docker.sock',
-            '      - ./v1:/task/v1:ro','      - ./proofs:/proofs:ro',
-            '      - ./work:/harbor/environment/work:rw','    expose:','      - "8000"']
+            '      - ./v1:/task/v1:ro','      - proofs:/proofs:ro',
+            '      - /harbor/environment/work:/harbor/environment/work:rw','    expose:','      - "8000"']
     if sealed:
         lines+=['  egress:','    build:','      context: ./egress',
                 '    networks:','      - sealed','      - default',
                 'networks:','  sealed:','    internal: true']
+    # A named volume starts empty in every run and is removed with it. A folder of the task would keep the proofs of the last run on a local Docker host.
+    lines+=['volumes:','  proofs:']
     return '\n'.join(lines)+'\n'
 
 
@@ -117,7 +130,7 @@ def check_conditions():
     """Refuse to generate tasks that differ from the recorded common conditions."""
     if sha256_text(INSTRUCTION)!=CONDITIONS['naive_instruction_sha256']:
         raise SystemExit('instruction differs from the recorded plain instruction')
-    if sha256_text(agent_compose(sealed=False))!=CONDITIONS['unsealed_compose_sha256']:
+    if sha256_text(measured_compose(agent_compose(sealed=False)))!=CONDITIONS['unsealed_compose_sha256']:
         raise SystemExit('agent compose file differs from the recorded one apart from network settings')
     for name,expected in CONDITIONS['agent_runner_sha256'].items():
         if hashlib.sha256((AGENT_RUNNER/name).read_bytes()).hexdigest()!=expected:
@@ -305,7 +318,7 @@ def make(cache:Path,out:Path,require_baselines:bool=False,only_task:str|None=Non
   main:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./work:/harbor/environment/work:rw
+      - /harbor/environment/work:/harbor/environment/work:rw
 ''')
         for name in ('nested.py','score.py','proof_files.py'):
             shutil.copy2(RUNTIME/name,tests/name)
