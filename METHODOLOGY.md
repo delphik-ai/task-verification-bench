@@ -320,24 +320,25 @@ results.
 
 ### Level 1 runs
 
-Counted on the 138 labels that Level 1 scores, on 57 tasks. With GPT-6 Sol: the median and range over 3 runs (5 runs for the engine).
+Counted on the 138 labels that Level 1 scores, on 57 tasks: the median and range over 3 runs (5 runs for
+the engine).
 
-- Plain model review: one read-only session per task that does not run the task, at medium effort. The prompt is
-  [`build/plain_review/level1_prompt.md`](build/plain_review/level1_prompt.md). 3 runs with GPT-6 Sol through Codex (2 December 2026)
-  and 1 run each with GPT-6.2 Sol and Claude Opus 5.6 through [`build/plain_review/`](build/plain_review/) (24 December 2026). A session
-  that the model's provider ends is asked once more. 7 tasks stayed closed to Claude Opus 5.6 and are left out of its score.
+- Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task. The prompt is
+  [`build/plain_review/level1_prompt.md`](build/plain_review/level1_prompt.md).
+- Plain model review with GPT-6.2 Sol and with Claude Opus 5.6: 1 run each at medium effort, with the same prompt, through
+  [`build/plain_review/`](build/plain_review/) (24 December 2026). A session that the model's provider ends is asked once more. 7 tasks
+  stayed closed to Claude Opus 5.6 and are left out of its score.
 - Harbor task checks: 3 runs. How they were run, command by command: [`docs/HARBOR_CHECKS.md`](docs/HARBOR_CHECKS.md). They share the static checks and the reference and empty-submission runs; the rubric
   review is separate in each run. Its cost counts model tokens only.
 - Delphik engine: 5 runs. Steps that run the task are done once and shared; steps that read the task
   are done 5 times, and each run uses 3 of the 5 design judgments. The range therefore understates the variation
-  between full audits. Its cost counts model tokens and Modal compute. The engine is our own
-  product and not public.
+  between full audits. Its cost counts model tokens and Modal compute. The engine is not public.
 
 Findings per task is from the median run on the same 57 tasks; for the engine it counts the findings of
 all 3 design judgments in that run. Real defects is an estimate: a model reviewer read about 50 findings from one
-run of each agent that matched no label and judged how many describe a real defect. The reviewer is GPT-6 Sol with one
-prompt; for the two newer models it was asked over the API, where it gave the same verdict on the 7 earlier findings it was asked
-about again. No expert has confirmed these judgments yet.
+run of each agent that matched no label and judged how many describe a real defect. Delphik Task Owners are
+verifying these judgments. For the two newer models the same reviewer, GPT-6 Sol with the same prompt, was asked over the API. It gave the
+same verdict on the 7 earlier findings that it was asked about again.
 
 **Network.** Level 1 runs did not block the internet. Terminal-Bench tasks allow it by default, and old tasks download
 packages, models and data while they run. For 10 tasks the engine ran under an allow list: package indexes and the hosts the task
@@ -465,6 +466,10 @@ measures that step: an agent gets one claim that a task is defective and decides
 **Source.** The public issues, pull requests and review comments of the 144 tasks of Terminal-Bench 3 and 4 and
 Terminal-Bench Science, including the reviews before a task was released. People and AI reviews wrote the claims.
 
+3,163 claims were collected. The last word of the task's author is `defect` on 1,560 of them and `not_defect` on 377; it leaves 37 open,
+and on 1,189 the author has not said whether the claim holds. A model read the discussions for these counts. Level 2 scores 66 claims.
+On the rest of the answered claims the models agreed with the author, the claim was not put to them, or it failed a check below.
+
 **Label.** The last word of the task's author on that very claim, `defect` or `not_defect`. The label is not changed when a
 model or a reviewer disagrees with the author. When the author accepts a claim, the reason the claim gives is enough, also
 where the author named another one. A claim is left out when
@@ -524,11 +529,17 @@ and it was chosen for being hard.
 
 ## 11. Level 4: Patch
 
-Levels 1 and 3 give an agent a task and ask what is wrong with it. Level 4 gives it the same and asks for the repair.
+Levels 1 and 3 give an agent a task and ask what is wrong with it. Level 4 gives it the same and asks for the repair: to find the
+defects and patch them while keeping the task author's intent. The intent is checked as far as the reference solution, an empty submission
+and the prepared submissions show it.
 
 **Source.** The labels of Level 3 that change a grade, on tasks of Terminal-Bench 3 and 4, and defects of the same kind from the
 public histories of Terminal-Bench and Terminal-Bench Science. People fixed or acknowledged every one of them. Labels about the
 wording of an instruction or about the machine are left out.
+
+63 defects were collected in 42 problems. Level 4 scores 56 in 36. The other 7 are left out: for 3 a sound patch would have been graded as
+wrong; for 3 a submission turned out to have a fault of its own, and no fair one was left that shows the defect; for 1 a replay of the task
+takes hours.
 
 **What makes a problem.** One version of a task with its known defects. For each defect there are submissions that show it, and
 runs show that

@@ -43,7 +43,7 @@ def levels_table(root):
 def results2(root):
     scope = load(root / 'labels/level2.json')['scope']
     records = [load(root / f'results/level2/{name}.json') for name in ORDER2 if (root / f'results/level2/{name}.json').exists()]
-    rows = ['**Level 2: Judge**', '', '| Verification agent | Model | Score | Defects confirmed | Non-defects rejected | Cost per task |', '|---|---|---:|---:|---:|---:|']
+    rows = ['**Level 2: Judge**', '', '| Verification agent | Model | Score | Defects confirmed | Non-defects rejected | Cost per claim |', '|---|---|---:|---:|---:|---:|']
     for r in records:
         get = lambda key: [x[key] for x in r['runs']]
         rows.append(f"| {r['agent']} | {r['model']} | {sum(get('balanced_accuracy')) / len(r['runs']):.1f}% | {median(get('defects_confirmed'))} / {r['runs'][0]['defects_answered']} | {median(get('non_defects_rejected'))} / {r['runs'][0]['non_defects_answered']} | {cost(r)} |")
@@ -56,7 +56,7 @@ def results2(root):
 def results4(root):
     scope = load(root / 'labels/level4.json')['scope']
     records = [load(root / f'results/level4/{name}.json') for name in ORDER4 if (root / f'results/level4/{name}.json').exists()]
-    rows = ['**Level 4: Patch**', '', '| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per task | Cost per task |', '|---|---|---:|---:|---:|---:|---:|']
+    rows = ['**Level 4: Patch**', '', '| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per problem | Cost per problem |', '|---|---|---:|---:|---:|---:|---:|']
     for record in records:
         x = record['runs'][0]
         n = x['defects_answered']

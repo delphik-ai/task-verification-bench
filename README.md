@@ -23,8 +23,8 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 - **Level 3: Prove.** The verification agent submits an executable proof. A label counts when the proof gives
   different results on v1 and the fixed release (v2) in the way the label's defect type requires, and the label judge
   confirms that it shows that defect.
-- **Level 4: Patch.** The verification agent gets a task and no report, patches it in place and lists what it repaired. A
-  known defect counts when the list states it and the patched task is free of it.
+- **Level 4: Patch.** The verification agent finds the defects in a task and patches them while keeping the task author's
+  intent. It gets no report. A known defect counts when the agent's list states it and the patched task is free of it.
 
 <!-- levels:begin -->
 | Level | Problems | Measured on | Public |
@@ -119,7 +119,7 @@ python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 
 ## License
 
-Part of Levels 2 and 4 is held back. Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
+Levels 1 and 3 are fully open source; part of Levels 2 and 4 is held back. Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
 tasks in `tasks/`, `tasks-level2/` and `tasks-level4/` include pinned copies of upstream task files; those files retain their upstream licenses
 (listed per pair in `build/splits.json`; Terminal-Bench and Terminal-Bench Science are Apache-2.0).
 

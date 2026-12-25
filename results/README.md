@@ -10,15 +10,14 @@
 | Harbor task checks | gpt-6-sol | 39.1% (54 / 138, 51 to 57) | 18.9 | 73% (37 / 51) | $0.58 |
 | Plain model review | gpt-6-sol | 35.5% (49 / 138, 46 to 51) | 4.8 | 90% (45 / 50) | $0.13 |
 
-- With gpt-6-sol: median and range over 3 runs, 5 for the engine. With the other models: 1 run.
-- The Delphik engine is our own product and not public. It and the Harbor task checks have not been measured with the newer models.
-- A safeguard of its provider closed 7 of the 57 tasks to claude-opus-5-6. Its score is over the labels of the others.
+- Median and range over 3 runs (5 runs for the engine). The engine is not public.
+- gpt-6.2-sol and claude-opus-5-6: 1 run each. A safeguard of its provider closed 7 of the 57 tasks to claude-opus-5-6, and its score is over the labels of the others.
 - Real defects is an estimate: a model reviewer judged about 50 findings from one run of each agent that matched no label.
 
 <!-- level2:begin -->
 **Level 2: Judge**
 
-| Verification agent | Model | Score | Defects confirmed | Non-defects rejected | Cost per task |
+| Verification agent | Model | Score | Defects confirmed | Non-defects rejected | Cost per claim |
 |---|---|---:|---:|---:|---:|
 | Plain model review | gpt-6.2-sol | 51.5% | 36 / 47 | 5 / 19 | $0.22 |
 | Plain model review | claude-opus-5-6 | 56.0% | 33 / 41 | 6 / 19 | $0.52 |
@@ -32,7 +31,7 @@
 <!-- level4:begin -->
 **Level 4: Patch**
 
-| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per task | Cost per task |
+| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per problem | Cost per problem |
 |---|---|---:|---:|---:|---:|---:|
 | Plain model review | gpt-6.2-sol | 53.6% (30 / 56) | 48 / 56 | 32 / 56 | 13.5 | $1.03 |
 | Plain model review | claude-opus-5-6 | 68.2% (30 / 44) | 34 / 44 | 33 / 44 | 12 | $1.78 |
@@ -56,5 +55,5 @@
 - Cost per task is finding plus proving. The run conditions and the cost are in [METHODOLOGY.md](../METHODOLOGY.md#level-3-run-conditions); the per-run records are in [`level3/`](level3/).
 <!-- level3:end -->
 
-The records of the two newer runs of Level 1 are in [`level1/`](level1/). Every run, finding, proof and per-label result of the
+The verification agents of Levels 1 and 3 run GPT-6 Sol through Codex, except in the two newer runs of Level 1, whose records are in [`level1/`](level1/). Every run, finding, proof and per-label result of the
 public problems is on the [Trace page](https://posttrain.dev/tvb/trace).
