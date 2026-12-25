@@ -7,7 +7,7 @@
 
 # TVB: Task Verification Bench (Preview)
 
-A benchmark of how well an AI agent finds, judges and proves real defects in RL tasks, scored against what
+A benchmark of how well an AI agent finds, judges, proves and patches real defects in RL tasks, scored against what
 the maintainers and authors of public benchmarks decided and fixed. Maintained by [Delphik](https://posttrain.dev).
 
 [Website](https://posttrain.dev/tvb) · [Paper](https://openreview.net/forum?id=QdDcI0Ftvo)
@@ -23,6 +23,8 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 - **Level 3: Prove.** The verification agent submits an executable proof. A label counts when the proof gives
   different results on v1 and the fixed release (v2) in the way the label's defect type requires, and the label judge
   confirms that it shows that defect.
+- **Level 4: Patch.** The verification agent gets a task and no report, patches it in place and lists what it repaired. A
+  known defect counts when the list states it and the patched task is free of it.
 
 <!-- levels:begin -->
 | Level | Problems | Measured on | Public |
@@ -30,9 +32,10 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 | 1 | `labels/`, pinned old tasks | 138 labels, 57 tasks | all |
 | 2 | [`tasks-level2/`](tasks-level2/) | 66 claims, 46 tasks | 20 claims |
 | 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |
+| 4 | [`tasks-level4/`](tasks-level4/) | 56 defects, 33 tasks | 16 defects, 6 problems |
 <!-- levels:end -->
 
-The claims of Level 2 that are not public are held back.
+The claims of Level 2 and the problems of Level 4 that are not public are held back.
 
 ## Results
 
@@ -88,7 +91,14 @@ python3 build/make_level1.py --job jobs/level1 --findings run1.json
 python3 build/score_level1.py --findings run1.json --out scores/ --api
 ```
 
-`--agent agent:Judge -p tasks-level2` runs the same reviewer on Level 2 ([METHODOLOGY.md](METHODOLOGY.md), sections 9 and 10).
+How the Harbor task checks were run: [docs/HARBOR_CHECKS.md](docs/HARBOR_CHECKS.md).
+
+`--agent agent:Judge -p tasks-level2` runs the same reviewer on Level 2 and `--agent agent:Patch -p tasks-level4` on Level 4
+([METHODOLOGY.md](METHODOLOGY.md), sections 9 to 11). Level 4 is scored from the job of the run:
+
+```sh
+python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
+```
 
 ## Dataset of Levels 1 and 3
 

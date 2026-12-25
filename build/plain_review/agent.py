@@ -1,7 +1,8 @@
-"""The plain model review of Levels 1 and 2 as Harbor agents: one session, one prompt, a shell in the container that holds the files, nothing of the task is run.
+"""The plain model review of Levels 1, 2 and 4 as Harbor agents: one session, one prompt, a shell in the container that holds the files, nothing of the task is run.
 
     PYTHONPATH=build/plain_review harbor run -p .cache/level1 --agent agent:Find  -m gpt-6.2-sol     -e docker --jobs-dir jobs
     PYTHONPATH=build/plain_review harbor run -p tasks-level2  --agent agent:Judge -m claude-opus-5-6 -e docker --jobs-dir jobs
+    PYTHONPATH=build/plain_review harbor run -p tasks-level4  --agent agent:Patch -m claude-opus-5-6 -e docker --jobs-dir jobs
 
 The model runs on this computer and only its commands go to the container. A `claude-` model is asked through the Claude Code CLI and its login,
 a `gpt-` model over the OpenAI API (OPENAI_API_KEY), a `gemini-` model over the Gemini API (GEMINI_API_KEY). All get the same words and the same two tools (tools.py).
@@ -18,10 +19,12 @@ from pathlib import Path
 from harbor.agents.base import BaseAgent
 
 HERE = Path(__file__).resolve().parent
-LIMIT = {1: 45 * 60, 2: 45 * 60, 3: 3 * 3600}
+LIMIT = {1: 45 * 60, 2: 45 * 60, 3: 3 * 3600, 4: 45 * 60}
 EFFORT = os.environ.get('TVB_EFFORT', 'medium')
 JUDGE_SUFFIX = ('\n\nYou work through tools. `shell` runs commands in the container that holds the files. Where a number, a formula, a regular expression '
                 'or a piece of the grader decides a claim, work it out instead of estimating it. You have 40 minutes.')
+PATCH_SUFFIX = ('\n\nYou work through a tool: `shell` runs commands in the container that holds the files. The task cannot be run there; follow the code by hand '
+                'and try single functions where that helps. You have 40 minutes. End with a few sentences on what you changed and why.')
 
 
 def findings(text):
@@ -136,3 +139,15 @@ class Find(PlainReview):
     async def keep(self, environment, last):
         value = findings(str(last.get('result') or ''))
         (self.logs_dir / 'findings.json').write_text(json.dumps(value or {'failed': True, 'stopped_by_provider': bool(last.get('safety_stops'))}, ensure_ascii=False, indent=1))
+
+
+class Patch(PlainReview):
+    """Level 4. The model edits /work/task and lists what it repaired in /work/defects.json. note.json says when the provider ended the session."""
+    LEVEL = 4
+
+    def prompt(self, instruction):
+        return instruction + PATCH_SUFFIX
+
+    async def keep(self, environment, last):
+        stopped = bool(last.get('safety_stops')) or last.get('stop_reason') == 'refusal' or 'safeguards flagged' in str(last.get('result'))
+        (self.logs_dir / 'note.json').write_text(json.dumps({'closed_by_provider': stopped, 'finished': bool(last), 'turns': last.get('num_turns')}, indent=1))

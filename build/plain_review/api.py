@@ -14,7 +14,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 WORK, MODEL, EFFORT = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-TURNS, LIMIT = {'1': 60, '2': 60, '3': 250}, {'1': 43 * 60, '2': 43 * 60, '3': 175 * 60}
+TURNS, LIMIT = {'1': 60, '2': 60, '3': 250, '4': 120}, {'1': 43 * 60, '2': 43 * 60, '3': 175 * 60, '4': 43 * 60}
 CHECK = 'python3 -c "import json;print(sorted(json.load(open(\'/work/answers.json\'))))"'
 AGAIN = '/work/answers.json is not there yet or cannot be read. Write it now.'
 

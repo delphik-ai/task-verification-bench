@@ -25,6 +25,19 @@
 - The claims were chosen because GPT-6.2 Sol or Claude Opus 5.6 got them wrong. The per-run records are in [`level2/`](level2/).
 <!-- level2:end -->
 
+<!-- level4:begin -->
+**Level 4: Patch**
+
+| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per task | Cost per task |
+|---|---|---:|---:|---:|---:|---:|
+| Plain model review | gpt-6.2-sol | 53.6% (30 / 56) | 48 / 56 | 32 / 56 | 13.5 | $1.03 |
+| Plain model review | claude-opus-5-6 | 68.2% (30 / 44) | 34 / 44 | 33 / 44 | 12 | $1.78 |
+
+- One run per problem. A defect counts when the agent's own list states it and the patched task is free of it. What else is on the list is not judged.
+- Plain model review (claude-opus-5-6) was stopped by a provider safeguard on 7 of the 36 problems. Its numbers are over the others.
+- The records on the public problems are in [`level4/`](level4/).
+<!-- level4:end -->
+
 <!-- level3:begin -->
 **Level 3: Prove**
 

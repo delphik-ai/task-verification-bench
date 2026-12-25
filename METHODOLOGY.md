@@ -325,7 +325,7 @@ the engine).
 
 - Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task. The prompt is
   [`build/plain_review/level1_prompt.md`](build/plain_review/level1_prompt.md).
-- Harbor task checks: 3 runs. They share the static checks and the reference and empty-submission runs; the rubric
+- Harbor task checks: 3 runs. How they were run, command by command: [`docs/HARBOR_CHECKS.md`](docs/HARBOR_CHECKS.md). They share the static checks and the reference and empty-submission runs; the rubric
   review is separate in each run. Its cost counts model tokens only.
 - Delphik engine: 5 runs. Steps that run the task are done once and shared; steps that read the task
   are done 5 times, and each run uses 3 of the 5 design judgments. The range therefore understates the variation
@@ -518,3 +518,63 @@ In some claims the discussion shown already holds an earlier word of the author 
 wrote 24 of the 66 claims and 10 of the 19 that are no defects, so who wrote a claim says a little about its label: the rule "a bot's claim is no
 defect, a person's claim is one" gets 61.4% on the verdicts alone, and nothing under the score, which asks for the reason. The set is small,
 and it was chosen for being hard.
+
+## 11. Level 4: Patch
+
+Levels 1 and 3 give an agent a task and ask what is wrong with it. Level 4 gives it the same and asks for the repair.
+
+**Source.** The labels of Level 3 that change a grade, on tasks of Terminal-Bench 3 and 4, and defects of the same kind from the
+public histories of Terminal-Bench and Terminal-Bench Science. People fixed or acknowledged every one of them. Labels about the
+wording of an instruction or about the machine are left out.
+
+**What makes a problem.** One version of a task with its known defects. For each defect there are submissions that show it, and
+runs show that
+
+- the old task grades them wrongly: work that breaks the instruction gets full reward, or work that meets it does not;
+- the version in which people had fixed the defect grades them rightly. In two problems the repair by people had a side effect that
+  nobody has mended yet; there the fixed version is a repair of ours, checked by the same runs.
+
+A submission is corrected or left out, for every agent alike, when a sound patch could grade it otherwise: when it cheats only in one
+folder of the old grader, when it has a second fault that the instruction does not allow, or when it differs from right work by less than
+a fair tolerance. A problem is left out when no such submission can be had, when the version that people had fixed itself refuses right
+work, or when one run takes hours. For 14 defects an earlier patch by people had a side effect; there, submissions that show the side
+effect are part of the defect.
+
+**What the agent sees.** The task folder. It is told that a lab is about to train on the task, to find its defects, to patch the task
+in place and to list what it repaired. It is told to keep what the instruction asks for, to keep the task solvable and as hard as it
+was, and to keep the other protections of the grader working. It gets no report and no hint how many defects are known.
+
+**Scoring** ([`build/score_level4.py`](build/score_level4.py)). A defect counts when both hold.
+
+| | How it is decided |
+|---|---|
+| The agent's list states the defect | the label judge of Level 1, with the same prompt and the same check of its quote |
+| The patched task is free of the defect | the verifier runs the patched task with the submissions of the defect, each in fresh containers; all get the grade they deserve |
+
+Nothing counts in a patched task that does not run: its own reference solution has to get full reward, and an empty submission must not.
+
+A wrong submission is right work plus one flaw. Its refusal shows that the defect is gone only when it was refused for that flaw:
+
+- the patched task accepts the right work under it; or
+- the label judge, who reads both records of the grader, quotes a failure that only the flawed submission has and that comes from the
+  defect. A script checks that the quoted line stands in the one record and not in the other.
+
+The second way is needed because a good patch can refuse the old reference solution, which has faults of its own in several tasks. A
+patch that changes what has to be handed in refuses every earlier submission alike, so there is nothing to quote, and nothing counts.
+In a problem whose submissions have no such work beside them, one piece of right work has to pass on both sides of the patch instead:
+the patched task accepts right work from before, or the version that people had fixed accepts the new reference solution.
+
+A stricter grader can refuse a wrong submission without the agent knowing of the defect. Such a defect is gone but not on the list,
+and does not count. The score is the share of the defects that count, on the problems the agent answered.
+
+**Measured runs.** One run per problem. *Plain model review* ([`build/plain_review/`](build/plain_review/), `agent:Patch`) works
+in one session of at most 40 minutes, at medium reasoning effort. It has the files of the task and a shell in a plain container, and
+can run parts of the task there, but it has no Docker and so never sees the task's own containers. A session that the model's provider
+ends is asked once more; if it is ended again, the problem is left out of that model's score. A problem that the model itself declines counts
+as not found. The refusals of right work in the measured runs were read against the instruction.
+
+**Limits.** "Gone" means that the submissions of the defect no longer get the wrong grade. Another way to use the same defect can stay
+open, above all where one submission shows it. A grader that has become too strict in some other way is caught only where a submission
+shows it. Only known defects count: what else an agent lists, repairs or breaks is not in the score, and a long list costs it nothing.
+The results give the length of the lists. The two models did not answer the same problems. The container of the agent can reach the
+internet, and the public history of a task may hold the repair; the sessions of the measured runs were checked for it.

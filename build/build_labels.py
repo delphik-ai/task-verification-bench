@@ -181,7 +181,7 @@ def main() -> int:
     if a.check:
         stale = [p for p, d in docs.items() if not (ROOT / p).exists() or (ROOT / p).read_text() != dump(d)]
         extra = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "labels").rglob("*.json")
-                       if str(p.relative_to(ROOT)) not in docs and p.name != "level2.json")  # level2.json: build/levels.py
+                       if str(p.relative_to(ROOT)) not in docs and p.name not in ("level2.json", "level4.json"))  # these two: build/levels.py
         for p in stale:
             print(f"STALE {p}")
         for p in extra:

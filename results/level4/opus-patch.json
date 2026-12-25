@@ -1,0 +1,114 @@
+{
+ "schema": "tvb-level4-agent-results-v1",
+ "agent": "Plain model review",
+ "file": "opus-patch",
+ "model": "claude-opus-5-6",
+ "runs": [
+  {
+   "run": 1,
+   "problems_answered": 29,
+   "problems_closed_by_provider": 7,
+   "defects_answered": 44,
+   "found_and_patched": 30,
+   "named": 34,
+   "gone": 33,
+   "repairs_listed_per_task_median": 12,
+   "patched_tasks_that_run": 28,
+   "cost_per_task_usd": 1.7835
+  }
+ ],
+ "public_problems": {
+  "tb-bun-sourcemap-leak": {
+   "tb4:bun-sourcemap-leak#1": {
+    "named": false,
+    "gone": true,
+    "counted": false
+   },
+   "tb4:bun-sourcemap-leak#2": {
+    "named": false,
+    "gone": false,
+    "counted": false
+   },
+   "tb4:bun-sourcemap-leak#3": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:bun-sourcemap-leak#4": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:bun-sourcemap-leak#5": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:bun-sourcemap-leak#6": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   }
+  },
+  "tb-music-harmony": {
+   "tb4:music-harmony#3": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:music-harmony#4": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:music-harmony#6": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   }
+  },
+  "tb-react-lead-form": {
+   "tb4:react-lead-form#3": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:react-lead-form#4": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   },
+   "tb4:react-lead-form#5": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   }
+  },
+  "tb-wal-recovery-ordering": {
+   "tb4:wal-recovery-ordering#2": {
+    "named": false,
+    "gone": false,
+    "counted": false
+   },
+   "tb4:wal-recovery-ordering#3": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   }
+  },
+  "tb4-interleaved-vigenere": {
+   "tb4:interleaved-vigenere#1": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   }
+  },
+  "tb4-ontology-kg-querying": {
+   "tb4:ontology-kg-querying#2": {
+    "named": true,
+    "gone": true,
+    "counted": true
+   }
+  }
+ }
+}

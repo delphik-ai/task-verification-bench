@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Level 2: checks of the public claims, and the tables that are made from their records.
+"""Levels 2 and 4: checks of the public claims and problems, and the tables that are made from their records.
 
     python build/levels.py --write    fill the marked blocks of README.md and results/README.md
     python build/levels.py --check    check the problems, the labels and the blocks (used in CI)
@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER2 = ['gpt-read', 'opus-read', 'gemini-read']
+ORDER4 = ['gpt-patch', 'opus-patch', 'gemini-patch']
 
 
 def load(path):
@@ -30,11 +31,13 @@ def cost(record):
 
 def levels_table(root):
     two = load(root / 'labels/level2.json')['scope']
+    four = load(root / 'labels/level4.json')['scope']
     return '\n'.join([
         '| Level | Problems | Measured on | Public |', '|---|---|---|---|',
         '| 1 | `labels/`, pinned old tasks | 138 labels, 57 tasks | all |',
         f"| 2 | [`tasks-level2/`](tasks-level2/) | {two['items']} claims, {two['tasks']} tasks | {two['public']} claims |",
-        '| 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |'])
+        '| 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |',
+        f"| 4 | [`tasks-level4/`](tasks-level4/) | {four['items']} defects, {four['tasks']} tasks | {four['public']} defects, {four['public_problems']} problems |"])
 
 
 def results2(root):
@@ -50,7 +53,21 @@ def results2(root):
                               '- The claims were chosen because GPT-6.2 Sol or Claude Opus 5.6 got them wrong. The per-run records are in [`level2/`](level2/).'])
 
 
-BLOCKS = [('README.md', 'levels', levels_table), ('results/README.md', 'level2', results2)]
+def results4(root):
+    scope = load(root / 'labels/level4.json')['scope']
+    records = [load(root / f'results/level4/{name}.json') for name in ORDER4 if (root / f'results/level4/{name}.json').exists()]
+    rows = ['**Level 4: Patch**', '', '| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per task | Cost per task |', '|---|---|---:|---:|---:|---:|---:|']
+    for record in records:
+        x = record['runs'][0]
+        n = x['defects_answered']
+        rows.append(f"| {record['agent']} | {record['model']} | {100 * x['found_and_patched'] / n:.1f}% ({x['found_and_patched']} / {n}) | {x['named']} / {n} | {x['gone']} / {n} | {x['repairs_listed_per_task_median']:g} | {cost(record)} |")
+    closed = [f"- {r['agent']} ({r['model']}) was stopped by a provider safeguard on {r['runs'][0]['problems_closed_by_provider']} of the {scope['problems']} problems. Its numbers are over the others."
+              for r in records if r['runs'][0]['problems_closed_by_provider']]
+    return '\n'.join(rows + ['', "- One run per problem. A defect counts when the agent's own list states it and the patched task is free of it. What else is on the list is not judged.", *closed,
+                              '- The records on the public problems are in [`level4/`](level4/).'])
+
+
+BLOCKS = [('README.md', 'levels', levels_table), ('results/README.md', 'level2', results2), ('results/README.md', 'level4', results4)]
 
 
 def fill(text, name, block):
@@ -93,6 +110,33 @@ def problems_of_level2(root):
     return bad
 
 
+def problems_of_level4(root):
+    bad, data = [], load(root / 'labels/level4.json')
+    scope, public = data['scope'], data['public_defects']
+    folders = {p.name for p in (root / 'tasks-level4').iterdir() if p.is_dir()}
+    if scope['public'] != len(public) or sum(scope['types'].values()) != scope['items'] or sum(g['items'] for g in scope['groups']) != scope['items']:
+        bad.append('level 4: the counts of labels/level4.json do not add up')
+    if {d['problem'] for d in public} != {f'tasks-level4/{name}' for name in folders} or len(folders) != scope['public_problems']:
+        bad.append('level 4: labels/level4.json and tasks-level4/ do not name the same problems')
+    for name in sorted(folders & {d['problem'].split('/')[-1] for d in public}):
+        folder = root / 'tasks-level4' / name
+        meta = load(folder / 'tests/metadata.json')
+        used = [s for d in meta['defects'] for s in d['submissions']]
+        there = {p.name for p in (folder / 'tests/submissions').iterdir() if p.is_dir()} - {'original'}
+        if sorted(used) != sorted(set(used)) or set(used) != set(meta['submissions']) or set(used) != there:
+            bad.append(f'{name}: defects, metadata and submissions do not name the same submissions')
+        if {d['id'] for d in meta['defects']} != {d['id'] for d in public if d['problem'] == f'tasks-level4/{name}'}:
+            bad.append(f'{name}: the defects are not those of labels/level4.json')
+        shown = [folder / 'instruction.md', *(p for p in (folder / 'environment').iterdir() if p.is_file())]
+        if (folder / 'environment/report.md').exists() or any(plain(d['description'])[:80] in plain(p.read_text(errors='replace')) for d in meta['defects'] for p in shown):
+            bad.append(f'{name}: the agent can read a defect in the material')
+    for path in sorted((root / 'results/level4').glob('*.json')):
+        for run in load(path)['runs']:
+            if run['found_and_patched'] > min(run['named'], run['gone']) or max(run['named'], run['gone']) > run['defects_answered'] or run['problems_answered'] + run['problems_closed_by_provider'] != scope['problems']:
+                bad.append(f'{path.name}: the counts do not add up')
+    return bad
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     group = parser.add_mutually_exclusive_group(required=True)
@@ -100,7 +144,7 @@ def main(argv=None):
     group.add_argument('--check', action='store_true')
     parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args(argv)
-    bad = problems_of_level2(args.root)
+    bad = problems_of_level2(args.root) + problems_of_level4(args.root)
     for name in dict.fromkeys(b[0] for b in BLOCKS):
         path = args.root / name
         old = new = path.read_text()
@@ -110,7 +154,7 @@ def main(argv=None):
             path.write_text(new)
         elif new != old:
             bad.append(f'{name} is stale: run build/levels.py --write')
-    print('\n'.join(bad) or 'Level 2 is consistent')
+    print('\n'.join(bad) or 'Levels 2 and 4 are consistent')
     return 1 if bad else 0
 
 

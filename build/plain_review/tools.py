@@ -15,7 +15,10 @@ WHAT = {'1': 'Run a bash command in the container that holds the task folder (/w
              'One call shows at most 30000 characters of output, the beginning and the end; read longer text in pieces.',
         '2': 'Run a bash command in the container that holds the files (/work: task/, claims.json, where/). python3 with numpy, scipy, pandas, matplotlib, Pillow and tifffile, '
              'git and ripgrep are there; no internet. One call shows at most 30000 characters of output, the beginning and the end; read longer texts in parts of that size, '
-             'so that nothing is left out. Write /work/answers.json with it.'}[LEVEL]
+             'so that nothing is left out. Write /work/answers.json with it.',
+        '4': 'Run a bash command in the container that holds the task folder (/work/task). python3 (standard library), git and ripgrep are there; no Docker, '
+             'so the task itself cannot be run. One call shows at most 30000 characters of output, the beginning and the end; read longer texts in parts of that size, '
+             'so that nothing is left out. Edit the files with it.'}[LEVEL]
 
 
 def cut(text, n):
