@@ -95,7 +95,7 @@ def validate(old: Path, only=None, root: Path = ROOT, runs: Path = RUNS):
     """-> (errors, number of labels, number of excluded entries)."""
     errors, n_labels, n_excluded = [], 0, 0
     for f in sorted((root / "labels").glob("*.json")):
-        if f.name == "level2.json":  # claims, checked by build/levels.py
+        if f.name in ("level2.json", "level4.json"):  # checked by build/levels.py
             continue
         doc = json.loads(f.read_text())
         split = doc["split"]

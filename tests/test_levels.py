@@ -73,3 +73,10 @@ BROKEN = {
 def test_each_broken_set_is_refused(tree, name):
     BROKEN[name](tree)
     assert levels.main(['--check', '--root', str(tree)]) == 1
+
+
+def test_the_label_check_reads_only_label_files():
+    """The files of Levels 2 and 4 lie beside the labels and have another form."""
+    import validate
+    _, labels, _ = validate.validate(Path('/nowhere'), only={'no such pair'})
+    assert labels == 0
