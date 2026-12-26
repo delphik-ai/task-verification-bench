@@ -5,14 +5,14 @@
   </picture>
 </p>
 
-# TVB: Task Verification Bench (Preview)
+# TVB 1.0: Task Verification Bench
 
 A benchmark of how well an AI agent finds, judges, proves and patches real defects in RL tasks, scored against what
 the maintainers and authors of public benchmarks decided and fixed. Maintained by [Delphik](https://posttrain.dev).
 
 [Website](https://posttrain.dev/tvb) · [Paper](https://openreview.net/forum?id=QdDcI0Ftvo)
 
-**Preview release.** TVB is a continuous benchmark: tasks are added and labels are revised as maintainers publish fixes.
+**TVB 1.0.** TVB is a continuous benchmark: tasks are added and labels are revised as maintainers publish fixes.
 
 ## Levels
 
@@ -72,8 +72,8 @@ Running on Modal, all tasks, authentication and leaderboard submission: [Quick s
 
 ## Repeat the published runs
 
-The plain model review is one runner for all levels, [`build/plain_review/`](build/plain_review/): the same words, tools and time as in the published
-runs, at medium effort. A `claude-` model runs through Claude Code and its login, a `gpt-` model needs `OPENAI_API_KEY`, a `gemini-` model
+The plain model review of Levels 1, 2 and 4 is one runner, [`build/plain_review/`](build/plain_review/): the same words, tools and time as in the
+published runs, at medium effort. The exceptions are listed below. A `claude-` model runs through Claude Code and its login, a `gpt-` model needs `OPENAI_API_KEY`, a `gemini-` model
 `GEMINI_API_KEY`. Answers differ a little from run to run. On Modal, use `-e modal`.
 
 ```sh
