@@ -525,7 +525,9 @@ over the other 60 claims. On the same 60 claims GPT-6.2 Sol scores 49.7%.
 field knows, and authors differ in how strict they are. Some authors repaired a point without saying that a grade had come out wrong.
 In some claims the discussion shown already holds an earlier word of the author on the same matter, as it does for a reviewer. Bots
 wrote 24 of the 66 claims and 10 of the 19 that are no defects, so who wrote a claim says a little about its label: the rule "a bot's claim is no
-defect, a person's claim is one" gets 61.4% on the verdicts alone, and nothing under the score, which asks for the reason. The set is small,
+defect, a person's claim is one" gets 61.4% on the verdicts alone, and nothing under the score, which asks for the reason. Given only the claim and the discussion,
+without the task's files, Claude Opus 5.6 still scores 54.8% (32 of 41 defects confirmed, 6 of 19 non-defects rejected; one run, same words and same
+label judge), against 56.0% with the files. The set is small,
 and it was chosen for being hard.
 
 ## 11. Level 4: Patch
