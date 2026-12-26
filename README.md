@@ -30,17 +30,17 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 | Level | Problems | Measured on | Public |
 |---|---|---|---|
 | 1 | `labels/`, pinned old tasks | 138 labels, 57 tasks | all |
-| 2 | [`tasks-level2/`](tasks-level2/) | 66 claims, 46 tasks | 20 claims |
+| 2 | [`tasks-level2/`](tasks-level2/) | 66 claims, 46 tasks | all |
 | 3 | [`tasks/`](tasks/) | 90 labels, 46 tasks | all |
-| 4 | [`tasks-level4/`](tasks-level4/) | 56 defects, 36 problems | 16 defects, 6 problems |
+| 4 | [`tasks-level4/`](tasks-level4/) | 56 defects, 36 problems | all |
 <!-- levels:end -->
 
-The claims of Level 2 and the problems of Level 4 that are not public are held back.
+Every problem, label and measured run of the four levels is public. The Delphik engine is not.
 
 ## Results
 
 The results of the measured verification agents are on the [website](https://posttrain.dev/tvb). Every run, finding,
-proof and per-label result of the public problems is on the [Trace page](https://posttrain.dev/tvb/trace); the tables and the per-run records are in
+proof and per-label result is on the [Trace page](https://posttrain.dev/tvb/trace); the tables and the per-run records are in
 [`results/`](results/).
 
 ## Quick start
@@ -68,37 +68,38 @@ TVB_VERIFIER="$(find jobs/tvb-quickstart -type d -name verifier -print -quit)"
 python3 build/judge.py --task tasks/tb2.0-2.1__fix-git --verifier "$TVB_VERIFIER"
 ```
 
-The public claims of Level 2 are ordinary Harbor problems. The scorer asks a model whether the reason is the author's, so it
-needs a key. Set it before the run: without one, the answers are not scored.
-
-```sh
-export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY, GEMINI_API_KEY
-harbor run -p tasks-level2 -a claude-code -m claude-opus-5-6 -e docker --jobs-dir jobs
-```
-
-On Modal, use `-e modal`.
-
 Running on Modal, all tasks, authentication and leaderboard submission: [Quick start page](https://posttrain.dev/tvb/quick-start).
 
-Level 1 is scored from a findings file. The plain model review of a `gpt-`, `claude-` or `gemini-` model:
+## Repeat the published runs
+
+The plain model review is one runner for all levels, [`build/plain_review/`](build/plain_review/): the same words, tools and time as in the published
+runs, at medium effort. A `claude-` model runs through Claude Code and its login, a `gpt-` model needs `OPENAI_API_KEY`, a `gemini-` model
+`GEMINI_API_KEY`. Answers differ a little from run to run. On Modal, use `-e modal`.
 
 ```sh
+export PYTHONPATH=build/plain_review
+
+# Level 1. The label judge is GPT-6 Sol
 export OPENAI_API_KEY=...
 python3 build/make_level1.py --cache .cache/tvb --out .cache/level1
-PYTHONPATH=build/plain_review harbor run -p .cache/level1 --agent agent:Find -m gpt-6.2-sol \
-  -e docker --job-name level1 --jobs-dir jobs --yes
+harbor run -p .cache/level1 --agent agent:Find -m gpt-6.2-sol -e docker --job-name level1 --jobs-dir jobs --yes
 python3 build/make_level1.py --job jobs/level1 --findings run1.json
 python3 build/score_level1.py --findings run1.json --out scores/ --api
-```
 
-How the Harbor task checks were run: [docs/HARBOR_CHECKS.md](docs/HARBOR_CHECKS.md).
+# Level 2. The label judge is Claude Opus 5.6; with another provider's key another model judges. Without a key nothing is scored
+export ANTHROPIC_API_KEY=...
+harbor run -p tasks-level2 --agent agent:Judge -m claude-opus-5-6 -e docker --job-name level2 --jobs-dir jobs --yes
+python3 build/score_level2.py --job jobs/level2      # the score: the mean of the two rates. Harbor's mean reward is not
 
-`--agent agent:Judge -p tasks-level2` runs the same reviewer on Level 2 and `--agent agent:Patch -p tasks-level4` on Level 4
-([METHODOLOGY.md](METHODOLOGY.md), sections 9 to 11). Level 4 is scored from the job of the run:
-
-```sh
+# Level 4. The label judge is that of Level 1
+harbor run -p tasks-level4 --agent agent:Patch -m claude-opus-5-6 -e docker --job-name level4 --jobs-dir jobs --yes
 python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 ```
+
+- Level 1, GPT-6 Sol: three runs through the Codex CLI, [`build/plain_review/codex_level1.py`](build/plain_review/codex_level1.py).
+- Level 1, Harbor task checks: [docs/HARBOR_CHECKS.md](docs/HARBOR_CHECKS.md).
+- Level 3: the quick start above for the plain model review; the proof stage of the Harbor task checks is in [METHODOLOGY.md](METHODOLOGY.md), section 9.
+- The Delphik engine is not public, so its rows cannot be repeated.
 
 ## Dataset of Levels 1 and 3
 
@@ -119,7 +120,7 @@ python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 
 ## License
 
-Levels 1 and 3 are fully open source; part of Levels 2 and 4 is held back. Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
+Code: [Apache-2.0](LICENSE). Labels, decisions and documentation: [CC BY 4.0](LICENSE-DATA). The
 tasks in `tasks/`, `tasks-level2/` and `tasks-level4/` include pinned copies of upstream task files; those files retain their upstream licenses
 (listed per pair in `build/splits.json`; Terminal-Bench and Terminal-Bench Science are Apache-2.0).
 

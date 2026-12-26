@@ -7,18 +7,25 @@
   {
    "run": 1,
    "answered": 60,
-   "balanced_accuracy": 56.0,
-   "balanced_accuracy_verdict_only": 56.0,
+   "balanced_accuracy": 64.1,
+   "balanced_accuracy_verdict_only": 66.8,
    "defects_answered": 41,
    "non_defects_answered": 19,
-   "correct": 39,
-   "verdict_only": 39,
-   "defects_confirmed": 33,
-   "non_defects_rejected": 6,
-   "cost_per_task_usd": 0.5225
+   "correct": 41,
+   "verdict_only": 42,
+   "defects_confirmed": 31,
+   "non_defects_rejected": 10,
+   "cost_per_task_usd": 0.4786
   }
  ],
  "public_claims": {
+  "tb:biped-contact-dynamics#4": [
+   {
+    "verdict": "not_defect",
+    "reason_right": false,
+    "correct": false
+   }
+  ],
   "tb:cumulative-layout-shift#28": [
    {
     "verdict": "defect",
@@ -33,6 +40,34 @@
     "correct": true
    }
   ],
+  "tb:data-anonymization#6": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tb:foodstuff-beta-activity#6": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tb:freecad-impeller#10": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:ks-solver-cpp#11": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
   "tb:lake-temp-glm#7": [
    {
     "verdict": "defect",
@@ -40,7 +75,56 @@
     "correct": true
    }
   ],
+  "tb:legacy-utility-triage#23": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tb:live-database-cutover#19": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:mp-checkpoint-consolidation#20": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:payments-pipeline-fix#5": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:retro-console-soc#5": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:roy-polymorph-cn#3": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
   "tb:telecom-entity-resolution#3": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tb:vllm-deepseek-streaming#5": [
    {
     "verdict": "defect",
     "reason_right": true,
@@ -54,11 +138,99 @@
     "correct": false
    }
   ],
-  "tbs:diag-chipseq#6": [
+  "tbs:3x2pt-inference#51": [
    {
     "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:3x2pt-inference#41": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:3x2pt-inference#33": [
+   {
+    "verdict": "not_defect",
     "reason_right": null,
     "correct": false
+   }
+  ],
+  "tbs:3x2pt-inference#47": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:amr-poisson-optimize#24": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:amr-poisson-optimize#26": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:amr-poisson-optimize#12": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:betalactam-multimodal-transfer#42": [
+   null
+  ],
+  "tbs:betalactam-multimodal-transfer#43": [
+   null
+  ],
+  "tbs:betalactam-multimodal-transfer#40": [
+   null
+  ],
+  "tbs:betalactam-multimodal-transfer#38": [
+   null
+  ],
+  "tbs:betalactam-multimodal-transfer#52": [
+   null
+  ],
+  "tbs:betalactam-multimodal-transfer#48": [
+   null
+  ],
+  "tbs:cell-lineage-reconstruction#2": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:cilia-segmentation#15": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:cmb-cross-inference#11": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:diag-chipseq#6": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
    }
   ],
   "tbs:diag-chipseq#7": [
@@ -89,6 +261,34 @@
     "correct": true
    }
   ],
+  "tbs:hysteretic-aquifer-control#22": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:inelastic-constitutive-discovery#13": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:inverse-waveguide-shape#11": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:inverse-waveguide-shape#20": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
   "tbs:leaky-bloch-meep#18": [
    {
     "verdict": "defect",
@@ -103,11 +303,46 @@
     "correct": true
    }
   ],
+  "tbs:mendota-ice-phenology#15": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:microarch-modeling#10": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:microarch-modeling#5": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
   "tbs:mri-harmonization#7": [
+   {
+    "verdict": "not_defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:neo-orbit-determination#0": [
    {
     "verdict": "defect",
     "reason_right": null,
     "correct": false
+   }
+  ],
+  "tbs:neo-orbit-determination#2": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
    }
   ],
   "tbs:ont-tn-qc#12": [
@@ -138,6 +373,27 @@
     "correct": true
    }
   ],
+  "tbs:rv-astrometry-fitting#17": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:si-fracture-fbc#47": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:small-area-equivalence#39": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
   "tbs:spatial-cell-annotation#33": [
    {
     "verdict": "defect",
@@ -145,7 +401,49 @@
     "correct": false
    }
   ],
+  "tbs:stacking-disorder-diffraction#14": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
   "tbs:tess-transit-vetting#2": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:tumor-immune-interface#3": [
+   {
+    "verdict": "not_defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:tumor-immune-interface#15": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:variable-star-vetting#7": [
+   {
+    "verdict": "defect",
+    "reason_right": null,
+    "correct": false
+   }
+  ],
+  "tbs:virtual-baseline-localization#15": [
+   {
+    "verdict": "defect",
+    "reason_right": true,
+    "correct": true
+   }
+  ],
+  "tbs:virtual-baseline-localization#21": [
    {
     "verdict": "defect",
     "reason_right": true,
