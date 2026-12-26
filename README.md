@@ -37,6 +37,9 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 
 Every problem, label and measured run of the four levels is public. The Delphik engine is not.
 
+How the problems of each level were made, which models took part and which model judges:
+[Level 1](docs/LEVEL1.md) · [Level 2](docs/LEVEL2.md) · [Level 3](docs/LEVEL3.md) · [Level 4](docs/LEVEL4.md) · [overview](METHODOLOGY.md)
+
 ## Results
 
 The results of the measured verification agents are on the [website](https://posttrain.dev/tvb). Every run, finding,
@@ -98,7 +101,7 @@ python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 
 - Level 1, GPT-6 Sol: three runs through the Codex CLI, [`build/plain_review/codex_level1.py`](build/plain_review/codex_level1.py).
 - Level 1, Harbor task checks: [docs/HARBOR_CHECKS.md](docs/HARBOR_CHECKS.md).
-- Level 3: the quick start above for the plain model review; the proof stage of the Harbor task checks is in [METHODOLOGY.md](METHODOLOGY.md), section 9.
+- Level 3: the quick start above for the plain model review; the proof stage of the Harbor task checks is in [docs/LEVEL3.md](docs/LEVEL3.md#run-conditions).
 - The Delphik engine is not public, so its rows cannot be repeated.
 
 ## Dataset of Levels 1 and 3
@@ -116,7 +119,7 @@ python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 
 - Why each of the 241 candidate defects did or did not become a label: [docs/CANDIDATE_DECISIONS.md](docs/CANDIDATE_DECISIONS.md).
 - The labels that each level does not score: [docs/LEVEL1_SCOPE.md](docs/LEVEL1_SCOPE.md), [docs/LEVEL3_EXCLUSIONS.md](docs/LEVEL3_EXCLUSIONS.md).
-- Label and scoring rules: [METHODOLOGY.md](METHODOLOGY.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

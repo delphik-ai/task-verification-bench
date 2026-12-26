@@ -5,7 +5,7 @@
   "repo": "https://github.com/harbor-framework/terminal-bench.git",
   "commit": "452bf305c6daa62fc59061d22133a7cbc7c1572e"
  },
- "definition": "METHODOLOGY.md",
+ "definition": "docs/LEVEL1.md",
  "label_count": 84,
  "level1_scored_label_count": 71,
  "scored_label_count": 55,

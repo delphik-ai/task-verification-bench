@@ -52,7 +52,7 @@
 
 - Measured 6 to 7 Dec 2026 on 90 labels on 46 tasks. One counted run per task and agent.
 - Harbor task checks and the engine write findings, and a proof stage with the same model turns them into proofs. Only proofs of defects that those findings state are credited. Plain model review finds and proves in one session.
-- Cost per task is finding plus proving. The run conditions and the cost are in [METHODOLOGY.md](../METHODOLOGY.md#level-3-run-conditions); the per-run records are in [`level3/`](level3/).
+- Cost per task is finding plus proving. The run conditions and the cost are in [docs/LEVEL3.md](../docs/LEVEL3.md#run-conditions); the per-run records are in [`level3/`](level3/).
 <!-- level3:end -->
 
 The verification agents of Levels 1 and 3 run GPT-6 Sol through Codex, except in the two newer runs of Level 1, whose records are in [`level1/`](level1/). Every run, finding, proof and per-label result is on the [Trace page](https://posttrain.dev/tvb/trace).

@@ -11,4 +11,4 @@ on evidence.
 ## Proposing a release pair
 
 Open an issue that names the benchmark, the old release and the later release in which the maintainers fixed tasks.
-The label rules are in [METHODOLOGY.md](METHODOLOGY.md).
+The label rules are in [docs/LEVEL1.md](docs/LEVEL1.md).

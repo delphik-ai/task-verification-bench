@@ -192,7 +192,7 @@ def readme_block(records, units, tasks, nlabels):
               '- Harbor task checks and the engine write findings, and a proof stage with the same model turns them into proofs. Only proofs '
               'of defects that those findings state are credited. Plain model review finds and proves in one session.',
               '- Cost per task is finding plus proving. The run conditions and the cost are in '
-              '[METHODOLOGY.md](../METHODOLOGY.md#level-3-run-conditions); the per-run records are in [`level3/`](level3/).']
+              '[docs/LEVEL3.md](../docs/LEVEL3.md#run-conditions); the per-run records are in [`level3/`](level3/).']
     return '\n'.join(lines)
 
 

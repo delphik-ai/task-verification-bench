@@ -16,7 +16,7 @@ Inputs
   runs_do_not_provide (its task needs hardware or a download at run time that the benchmark's runs do not provide);
   level1_note records a remark that does not change the scope.
 - build/expert_map.json: defect kind -> default expert (fp, fn, infra), the three skills a task auditor is trained
-  on (METHODOLOGY.md section 4).
+  on (docs/LEVEL1.md, Experts).
 
 Outputs
 - labels/<split>.json: the candidates whose verdict is `defect`, grouped by task, each with its evidence, expert and
@@ -27,7 +27,7 @@ a defect kind without an expert, a decision naming an unknown expert or no exper
 candidate that is not a label, a label not scored at Level 1 without a known level1_reason_kind, or a Level 3 label
 that is not scored at Level 1 makes the script fail,
 so the label set is never built from a partial or inconsistent review. The rule behind the verdicts is
-METHODOLOGY.md; build/validate.py checks the evidence against the old versions.
+docs/LEVEL1.md; build/validate.py checks the evidence against the old versions.
 """
 import argparse
 import json
@@ -149,7 +149,7 @@ def build(root: Path = ROOT):
         scored_units = sorted({l['unit_id'] for ls in tasks.values() for l in ls
                                if l.get('scored') and l.get('unit_id')})
         docs[f"labels/{split}.json"] = {"split": split, "name": meta["name"], "old": old,
-                                        "definition": "METHODOLOGY.md",
+                                        "definition": "docs/LEVEL1.md",
                                         "label_count": sum(len(ls) for ls in tasks.values()),
                                         "level1_scored_label_count": sum(l["level1"] == "scored"
                                                                          for ls in tasks.values() for l in ls),

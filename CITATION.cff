@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use TVB, please cite it as below."
 title: "TVB: Task Verification Bench"
-abstract: "Ground-truth labels of real defects in the tasks of agentic benchmarks and RL environments, each backed by old-version evidence of a defect the maintainers later fixed. Two scored levels: finding the defects in writing, and proving them by execution on the old and the fixed release."
+abstract: "A benchmark of how well an AI agent finds, judges, proves and patches real defects in RL tasks, scored against what the maintainers and authors of public benchmarks decided and fixed. Four levels: finding defects in writing, judging claims, proving defects by execution on the old and the fixed release, and patching the task."
 type: dataset
 authors:
   - name: "Delphik"
@@ -9,8 +9,8 @@ authors:
 license:
   - Apache-2.0
   - CC-BY-4.0
-version: "0.1.0-preview"
-date-released: "2026-12-08"
+version: "1.0.0"
+date-released: "2026-12-26"
 keywords:
   - benchmarks
   - reinforcement learning
