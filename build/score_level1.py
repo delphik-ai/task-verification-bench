@@ -5,7 +5,7 @@
     python3 build/score_level1.py --records sessions/l1/<agent>/ --out scores/
 
 Each --findings file is one run in the findings format (schema `tvb-findings-v1`,
-see build/select_findings.py): for every task folder name (`<pair>__<task>`), the
+see docs/LEVEL1.md, Scoring): for every task folder name (`<pair>__<task>`), the
 findings the agent wrote. --records reads the per-task records published on the
 Trace page instead (one file per task, every run inside) and scores each run.
 
@@ -69,7 +69,7 @@ def load_records(folder: Path) -> dict:
         if 'runs' not in record:
             continue
         for run in record['runs']:
-            # A record keeps the engine's diagnosis of a failed reference run beside the finding; the judge reads both.
+            # A record may keep a diagnosis beside the finding; the judge reads both.
             runs.setdefault(f"run-{run['run']}", {})[path.stem] = [
                 {**f, 'text': f['text'] + ('\n' + f['diagnosis'] if f.get('diagnosis') else '')}
                 for f in run.get('findings') or []]

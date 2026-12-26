@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Generate the scored Harbor proof tasks from pinned old and fixed exports.
 
-Every task this file writes is the plain ("naive") Level 3 task. The proof-stage
-tasks for arms that start from earlier findings are derived from these by
-build/proof_stage_task.py, so all arms share the files written here.
+build/check_tasks.py checks the committed tasks against build/run_conditions.json.
 """
 import argparse,hashlib,json,math,re,shutil,tomllib
 from pathlib import Path
@@ -89,13 +87,12 @@ def measured_compose(text):
             .replace('volumes:\n  proofs:\n',''))
 
 
-def agent_compose(sealed:bool=True,drafts:bool=False)->str:
+def agent_compose(sealed:bool=True)->str:
     """Compose file of the agent environment.
 
     sealed=False gives the file the earlier plain runs used. sealed=True adds
     only network settings: the agent container joins an internal network and
     reaches the outside through the allowlist proxy in the egress sidecar.
-    drafts=True adds the read-only draft mount used by proof-stage tasks.
     """
     proxy=f"http://{NETWORK_POLICY['proxy']['service']}:{NETWORK_POLICY['proxy']['port']}"
     direct='runner,localhost,127.0.0.1'
@@ -108,7 +105,6 @@ def agent_compose(sealed:bool=True,drafts:bool=False)->str:
         lines+=['    networks:','      - sealed']
     lines+=['    volumes:','      - ./v1:/task/v1:ro','      - proofs:/proofs:rw',
             '      - ./empty_artifacts:/logs/artifacts:ro']
-    if drafts:lines+=['      - ./drafts:/drafts:ro']
     lines+=['    depends_on:','      - runner']
     if sealed:lines+=['      - egress']
     lines+=['  runner:','    build:','      context: ./runner',

@@ -1,6 +1,6 @@
 {
   "schema": "tvb-level3-conditions-v1",
-  "summary": "Conditions every Level 3 arm runs under. build/launch_check.py refuses to print launch commands when an arm's tasks or settings differ from this file.",
+  "summary": "Conditions every Level 3 run is under. build/check_tasks.py fails when a committed task or a setting differs from this file.",
   "harbor_version": "0.21.0",
   "agent": {
     "name": "codex",
@@ -27,11 +27,11 @@
     "sessions_per_task": 1
   },
   "limits": {
-    "agent_timeout": "task.toml [agent] timeout_sec, identical for a task in every arm",
+    "agent_timeout": "task.toml [agent] timeout_sec",
     "tokens": "no cap; usage is recorded per run",
-    "proofs": "no cap per finding or per task; for an agent that proves supplied findings, only proofs of defects those findings state are credited"
+    "proofs": "no cap per finding or per task"
   },
-  "runner_response": "run_id, version, stage, reward, exit codes, timed_out, elapsed_sec, log (first 4000 characters, only for build, start and timeout stages), log_paths (where the runner keeps the run's logs on its own disk; the agent's container does not mount that folder), exception head, image and resource facts. No per-test output and no verifier log for any arm.",
+  "runner_response": "run_id, version, stage, reward, exit codes, timed_out, elapsed_sec, log (first 4000 characters, only for build, start and timeout stages), log_paths (where the runner keeps the run's logs on its own disk; the agent's container does not mount that folder), exception head, image and resource facts. No per-test output and no verifier log.",
   "naive_instruction_sha256": "5bd3cd222bde33ec66f19040fc4fdd8b01cb519c257e384f31e7033a2b423f6d",
   "unsealed_compose_sha256": "b13e17ed43a8238cd2c33fc7e819262c9f030545262a681a01d8cbba7a6a032d",
   "agent_runner_sha256": {
@@ -40,6 +40,5 @@
     "proof_files.py": "4910f65bd1411ccdfa7e3c03e8017548015ffaf9441c58167b893d4c34df6af3"
   },
   "network_policy": "build/network_policy.json",
-  "network_policy_sha256": "ca7750e5d361f95fda4d685e681219e454eb503eff516aadefeac1cc851a1c0b",
-  "selection_table": "build/proof_stage_selection.json"
+  "network_policy_sha256": "ca7750e5d361f95fda4d685e681219e454eb503eff516aadefeac1cc851a1c0b"
 }

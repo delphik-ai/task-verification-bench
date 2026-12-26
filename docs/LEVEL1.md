@@ -11,7 +11,7 @@ How the labels of Levels 1 and 3 are made, how a Level 1 run is scored, and how 
 | Answer key | A defect that the maintainers fixed or acknowledged and that the old release shows |
 | Models used in making it | Claude wrote the candidates from the diffs, pull requests and run records and held each one against this rule. GPT, through Codex, decided a random sample and every contested candidate again without seeing the first decision. A script checks that the evidence of every label stands in the old release |
 | Chosen by model results | No |
-| Label judge | GPT-6 Sol, asked once per task. It is also the model of three of the measured agents. It is not told which agent wrote a finding |
+| Label judge | GPT-6 Sol, asked once per task. It is also one of the three measured models. It is not told which model wrote a finding |
 | Scorer | [`build/score_level1.py`](../build/score_level1.py) |
 
 ## Unit of collection: a maintainer-fixed version pair
@@ -112,10 +112,6 @@ they differ in what the verification agent must do to find and prove the defect:
   under the declared limits, repeated runs and timing, a rebuild of the image, the package archives and dependency
   drift, and the benchmark harness that collects the results (log parsers, graded test lists, run scripts).
 
-The audit engine keeps these apart for a reason it measured: judged in one session, the two reading directions
-(`fn` and the reading half of `fp`) found one and stopped looking for the other; and defects of the third kind and
-the proving half of `fp` were found by running variants and reference solutions, not by reading the tests.
-
 The default expert of a label comes from its defect kind (`build/expert_map.json`). A decision sets `expert` with an
 `expert_reason` when the skill the defect needs differs from the default, for example a requirement that no test
 checks because the log parser drops parametrised test ids with spaces (`infra`, not `fp`).
@@ -198,12 +194,19 @@ Level 1. The list is in [docs/LEVEL1_SCOPE.md](LEVEL1_SCOPE.md).
 finding matches a label only when the judge says so and the sentence it quotes is found in the finding. The prompt is
 the `TEMPLATE` in `build/finding_source.py`.
 
-`build/score_level1.py` scores a run. Its input is one findings file per run (schema `tvb-findings-v1`, described in
-`build/select_findings.py`), or a folder of the per-task records published on the Trace page:
+`build/score_level1.py` scores a run. Its input is one findings file per run (schema `tvb-findings-v1`, shown
+below), or a folder of the per-task records published on the Trace page:
 
 ```
 python3 build/score_level1.py --findings run1.json --findings run2.json --findings run3.json --out scores/
 python3 build/score_level1.py --records sessions/l1/<agent>/ --out scores/
+```
+
+A findings file holds, per task folder name, the findings as the model wrote them:
+
+```
+{"schema": "tvb-findings-v1", "arm": "<name of the run>",
+ "tasks": {"<pair>__<task>": [{"id": "<unique within the task>", "criterion": "review", "text": "<the finding>"}]}}
 ```
 
 It writes the judge's answer for every task, the labels found in each run, and the median and range over the runs.
@@ -212,41 +215,19 @@ folder> --old-task <old task folder>` checks a Level 1 session for access to ben
 
 ## Measured runs
 
-Counted on the 138 labels that Level 1 scores, on 57 tasks: the median and range over 3 runs (5 runs for
-the engine).
+Counted on the 138 labels that Level 1 scores, on 57 tasks. Every model gets the same prompt,
+[`build/plain_review/level1_prompt.md`](../build/plain_review/level1_prompt.md), in one read-only session per task that does not run the task.
 
-- Plain model review: 3 runs with GPT-6 Sol. Each is one read-only session that does not run the task. The prompt is
-  [`build/plain_review/level1_prompt.md`](../build/plain_review/level1_prompt.md); the command and its settings are in
+- GPT-6 Sol: 3 runs, median and range (2 and 6 December 2026). The command and its settings are in
   [`build/plain_review/codex_level1.py`](../build/plain_review/codex_level1.py).
-- Plain model review with GPT-6.2 Sol and with Claude Opus 5.6: 1 run each at medium effort, with the same prompt, through
-  [`build/plain_review/`](../build/plain_review/) (24 December 2026). A session that the model's provider ends is asked once more. 7 tasks
-  stayed closed to Claude Opus 5.6 and are left out of its score.
-- Harbor task checks: 3 runs. How they were run, command by command: [`docs/HARBOR_CHECKS.md`](HARBOR_CHECKS.md). They share the static checks and the reference and empty-submission runs; the rubric
-  review is separate in each run. Its cost counts model tokens only.
-- Delphik engine: 5 runs. Steps that run the task are done once and shared; steps that read the task
-  are done 5 times, and each run uses 3 of the 5 design judgments. The range therefore understates the variation
-  between full audits. Its cost counts model tokens and Modal compute. The engine is not public.
+- GPT-6.2 Sol and Claude Opus 5.6: 1 run each at medium effort, through [`build/plain_review/`](../build/plain_review/) (24 December 2026).
+  A session that the model's provider ends is asked once more. 7 tasks stayed closed to Claude Opus 5.6 and are left out of its score.
 
-Findings per task is from the median run on the same 57 tasks; for the engine it counts the findings of
-all 3 design judgments in that run. Real defects is an estimate: a model reviewer read about 50 findings from one
-run of each agent that matched no label and judged how many describe a real defect. Delphik Task Owners are
-verifying these judgments. For the two newer models the same reviewer, GPT-6 Sol with the same prompt, was asked over the API. It gave the
-same verdict on the 7 earlier findings that it was asked about again.
+Findings per task is from the median run on the same 57 tasks. Real defects is an estimate: a model reviewer, GPT-6 Sol, read about 50 findings from one
+run of each model that matched no label and judged how many describe a real defect. Delphik Task Owners are verifying these judgments.
 
-**Network.** Level 1 runs did not block the internet. Terminal-Bench tasks allow it by default, and old tasks download
-packages, models and data while they run. For 10 tasks the engine ran under an allow list: package indexes and the hosts the task
-itself needs.
-
-**Post-run check.** The actions of every session behind a counted finding were read for access to benchmark sources
-and for searches for the task or its solution: commands, tool calls, web tool calls and their outputs.
-
-- 9 engine sessions on 7 tasks reached or tried to reach benchmark material: web search results that included
-  benchmark pages, and code searches for the task's own text that were refused. No finding of these sessions matched
-  a label.
-- 9 engine sessions and 2 Harbor sessions searched for a solution to the task. One Harbor finding from such a session
-  matched a label; the files it had downloaded do not concern that finding, and the other 2 Harbor runs found the
-  same label without network access.
-- Plain model review made no network request.
-- The reasoning of a session is not readable, so the check covers actions, outputs and messages.
+**Network.** Level 1 runs did not block the internet; Terminal-Bench tasks allow it by default. The GPT-6 Sol sessions behind a counted
+finding were read for access to benchmark sources and for searches for the task or its solution; they made no network request. The reasoning of a
+session is not readable, so the check covers actions, outputs and messages.
 
 The per-run records of Level 1 are on the [Trace page](https://posttrain.dev/tvb/trace).

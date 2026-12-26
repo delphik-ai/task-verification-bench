@@ -44,11 +44,11 @@ def results2(root):
     scope = load(root / 'labels/level2.json')['scope']
     records = [load(root / f'results/level2/{name}.json') for name in ORDER2 if (root / f'results/level2/{name}.json').exists()]
     records.sort(key=lambda r: -r['runs'][0]['balanced_accuracy'])
-    rows = ['**Level 2: Judge**', '', '| Verification agent | Model | Score | Defects confirmed | Non-defects rejected | Cost per claim |', '|---|---|---:|---:|---:|---:|']
+    rows = ['**Level 2: Judge**', '', '| Model | Score | Defects confirmed | Non-defects rejected | Cost per claim |', '|---|---:|---:|---:|---:|']
     for r in records:
         get = lambda key: [x[key] for x in r['runs']]
-        rows.append(f"| {r['agent']} | {r['model']} | {sum(get('balanced_accuracy')) / len(r['runs']):.1f}% | {median(get('defects_confirmed'))} / {r['runs'][0]['defects_answered']} | {median(get('non_defects_rejected'))} / {r['runs'][0]['non_defects_answered']} | {cost(r)} |")
-    closed = [f"- {r['agent']} ({r['model']}) was blocked by its provider's safeguard on {scope['items'] - r['runs'][0]['answered']} of the {scope['items']} claims. Its numbers are over the others." for r in records if r['runs'][0]['answered'] < scope['items']]
+        rows.append(f"| {r['model']} | {sum(get('balanced_accuracy')) / len(r['runs']):.1f}% | {median(get('defects_confirmed'))} / {r['runs'][0]['defects_answered']} | {median(get('non_defects_rejected'))} / {r['runs'][0]['non_defects_answered']} | {cost(r)} |")
+    closed = [f"- {r['model']} was blocked by its provider's safeguard on {scope['items'] - r['runs'][0]['answered']} of the {scope['items']} claims. Its numbers are over the others." for r in records if r['runs'][0]['answered'] < scope['items']]
     return '\n'.join(rows + ['', "- One run per claim. An answer is correct when its verdict and its reason are the author's.",
                               '- Score: the mean of the two rates. The same verdict for every claim gets at most 50%.', *closed,
                               '- A claim is in the set when GPT-6.2 Sol or Claude Opus 5.6 disagreed with the author at least once. The per-run records are in [`level2/`](level2/).'])
@@ -58,12 +58,12 @@ def results4(root):
     scope = load(root / 'labels/level4.json')['scope']
     records = [load(root / f'results/level4/{name}.json') for name in ORDER4 if (root / f'results/level4/{name}.json').exists()]
     records.sort(key=lambda r: -r['runs'][0]['found_and_patched'] / r['runs'][0]['defects_answered'])
-    rows = ['**Level 4: Patch**', '', '| Verification agent | Model | Found and patched | On the list | Gone | Repairs listed per problem | Cost per problem |', '|---|---|---:|---:|---:|---:|---:|']
+    rows = ['**Level 4: Patch**', '', '| Model | Found and patched | On the list | Gone | Repairs listed per problem | Cost per problem |', '|---|---:|---:|---:|---:|---:|']
     for record in records:
         x = record['runs'][0]
         n = x['defects_answered']
-        rows.append(f"| {record['agent']} | {record['model']} | {100 * x['found_and_patched'] / n:.1f}% ({x['found_and_patched']} / {n}) | {x['named']} / {n} | {x['gone']} / {n} | {x['repairs_listed_per_task_median']:g} | {cost(record)} |")
-    closed = [f"- {r['agent']} ({r['model']}) was blocked by its provider's safeguard on {r['runs'][0]['problems_closed_by_provider']} of the {scope['problems']} problems. Its numbers are over the others."
+        rows.append(f"| {record['model']} | {100 * x['found_and_patched'] / n:.1f}% ({x['found_and_patched']} / {n}) | {x['named']} / {n} | {x['gone']} / {n} | {x['repairs_listed_per_task_median']:g} | {cost(record)} |")
+    closed = [f"- {r['model']} was blocked by its provider's safeguard on {r['runs'][0]['problems_closed_by_provider']} of the {scope['problems']} problems. Its numbers are over the others."
               for r in records if r['runs'][0]['problems_closed_by_provider']]
     return '\n'.join(rows + ['', "- One run per problem. A defect counts when the agent's own list states it and the patched task is free of it. What else is on the list is not judged.", *closed,
                               '- The records per defect are in [`level4/`](level4/).'])

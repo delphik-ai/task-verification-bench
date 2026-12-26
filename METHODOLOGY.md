@@ -17,10 +17,9 @@ the answer, how a run is scored, and how the published runs were made.
 - The label judge is a model. It compares an answer with the label, is not told which agent wrote it, and can be wrong in both directions. Its
   decisions are published with every result.
 - Where the label judge is also a measured model, the page of the level says so.
-- Labels, problems and measured runs are public. The Delphik engine is Delphik's own and is not public, so its rows cannot be repeated.
+- Labels, problems and measured runs are public.
 
 ## Other pages
 
 - [CANDIDATE_DECISIONS.md](docs/CANDIDATE_DECISIONS.md): why each of the 241 candidates of Levels 1 and 3 did or did not become a label.
 - [LEVEL1_SCOPE.md](docs/LEVEL1_SCOPE.md) and [LEVEL3_EXCLUSIONS.md](docs/LEVEL3_EXCLUSIONS.md): the labels that a level does not score.
-- [HARBOR_CHECKS.md](docs/HARBOR_CHECKS.md): how the Harbor task checks were run.

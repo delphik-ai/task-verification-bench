@@ -35,14 +35,14 @@ the maintainers and authors of public benchmarks decided and fixed. Maintained b
 | 4 | [`tasks-level4/`](tasks-level4/) | 56 defects, 36 problems | all |
 <!-- levels:end -->
 
-Every problem, label and measured run of the four levels is public. The Delphik engine is not.
+Every problem, label and measured run of the four levels is public.
 
 How the problems of each level were made, which models took part and which model judges:
 [Level 1](docs/LEVEL1.md) · [Level 2](docs/LEVEL2.md) · [Level 3](docs/LEVEL3.md) · [Level 4](docs/LEVEL4.md) · [overview](METHODOLOGY.md)
 
 ## Results
 
-The results of the measured verification agents are on the [website](https://posttrain.dev/tvb). Every run, finding,
+The results of the measured models are on the [website](https://posttrain.dev/tvb). Every run, finding,
 proof and per-label result is on the [Trace page](https://posttrain.dev/tvb/trace); the tables and the per-run records are in
 [`results/`](results/).
 
@@ -100,9 +100,7 @@ python3 build/score_level4.py --job jobs/level4 --out scores4/ --api
 ```
 
 - Level 1, GPT-6 Sol: three runs through the Codex CLI, [`build/plain_review/codex_level1.py`](build/plain_review/codex_level1.py).
-- Level 1, Harbor task checks: [docs/HARBOR_CHECKS.md](docs/HARBOR_CHECKS.md).
-- Level 3: the quick start above for the plain model review; the proof stage of the Harbor task checks is in [docs/LEVEL3.md](docs/LEVEL3.md#run-conditions).
-- The Delphik engine is not public, so its rows cannot be repeated.
+- Level 3, GPT-6 Sol: the quick start above, on all tasks. Its conditions: [docs/LEVEL3.md](docs/LEVEL3.md#run-conditions).
 
 ## Dataset of Levels 1 and 3
 

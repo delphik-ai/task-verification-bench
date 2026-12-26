@@ -13,15 +13,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'build'))
-import launch_check  # noqa: E402
+import check_tasks  # noqa: E402
 import make_tasks  # noqa: E402
-import proof_stage_task  # noqa: E402
-import select_findings  # noqa: E402
 import upstream_guard  # noqa: E402
 
 CONDITIONS = json.loads((ROOT / 'build/run_conditions.json').read_text())
 POLICY = json.loads((ROOT / 'build/network_policy.json').read_text())
-TABLE = json.loads((ROOT / 'build/proof_stage_selection.json').read_text())
 SAMPLE = 'tb2.0-2.1__fix-git'
 
 
@@ -33,20 +30,6 @@ def load_proxy():
 
 
 proxy = load_proxy()
-
-
-def plain_tasks(tmp_path, names=(SAMPLE,)):
-    folder = tmp_path / 'naive'
-    folder.mkdir(parents=True)
-    for name in names:
-        shutil.copytree(ROOT / 'tasks' / name, folder / name)
-    return folder
-
-
-def findings_file(tmp_path, tasks):
-    path = tmp_path / 'findings.json'
-    path.write_text(json.dumps({'schema': 'tvb-findings-v1', 'arm': 'example', 'tasks': tasks}))
-    return path
 
 
 # ---------------------------------------------------------------- generator: the plain task and its network settings
@@ -111,7 +94,7 @@ def test_every_committed_task_meets_the_conditions():
     names = sorted(p.name for p in (ROOT / 'tasks').iterdir() if (p / 'task.toml').is_file())
     assert len(names) == 46
     for name in names:
-        problems, _ = launch_check.check_task('naive', ROOT / 'tasks' / name, CONDITIONS)
+        problems = check_tasks.check_task(ROOT / 'tasks' / name, CONDITIONS)
         assert problems == [], problems
         config = tomllib.loads((ROOT / 'tasks' / name / 'task.toml').read_text())
         assert {'runner', 'egress'} == {a['service'] for a in config['artifacts'] if isinstance(a, dict)}
@@ -243,215 +226,33 @@ def test_guard_checks_proof_files_and_reports_refused_requests(tmp_path):
     assert upstream_guard.scan_run(agent, proofs_dir=proofs)['hits'] == []
 
 
-# ---------------------------------------------------------------- which findings reach the proof stage
+# ---------------------------------------------------------------- the check of the tasks fails on each difference
 
-def test_selection_table_holds_the_fixed_decisions():
-    criteria = TABLE['criteria']
-    assert all(entry['decision'] in ('keep', 'drop') and entry['reason'] for entry in criteria.values())
-    assert all(bool(entry['kind']) == (entry['decision'] == 'keep') for entry in criteria.values())
-    assert all(set(entry['kind']) <= {'fp', 'fn', 'infra'} for entry in criteria.values())
-    for name in ('resource_configuration', 'solvable', 'typos', 'environment_hygiene',
-                 'separate_verifier_configured', 'check-compose-volumes', 'check-dockerfile-platform',
-                 'check-gpu-types', 'nop_passed', 'oracle_failed', 'grader_bypass_reproduced',
-                 'valid_answer_rejected', 'variant_easy_answer', 'tests_reject_valid'):
-        assert criteria[name]['decision'] == 'keep', name
-    for name in ('check-lockfiles', 'check-image-digests', 'binary_reward', 'difficult', 'novel',
-                 'task_readme', 'check-canary', 'benchmark_clone'):
-        assert criteria[name]['decision'] == 'drop', name
-
-
-def test_selection_reads_only_the_criterion_and_keeps_order():
-    def document(texts):
-        return {'schema': 'tvb-findings-v1', 'arm': 'a', 'tasks': {'t': [
-            {'id': '1', 'criterion': 'novel', 'text': texts[0], 'label': 'secret'},
-            {'id': '2', 'criterion': 'verifiable', 'text': texts[1], 'matched': True},
-            {'id': '3', 'criterion': 'check-lockfiles', 'text': texts[2]},
-            {'id': '4', 'criterion': 'nop_passed', 'text': texts[3]}], 'empty': []}}
-    first, report = select_findings.select(document(['a', 'b', 'c', 'd']), TABLE)
-    second, _ = select_findings.select(document(['grader accepts wrong answers', 'x', 'full reward', 'y']), TABLE)
-    assert [f['id'] for f in first['tasks']['t']] == [f['id'] for f in second['tasks']['t']] == ['2', '4']
-    assert set(first['tasks']['t'][0]) == {'id', 'criterion', 'text'}
-    assert (report['kept_count'], report['dropped_count']) == (2, 2)
-    assert report['tasks_without_kept_findings'] == ['empty']
-
-
-def test_selection_stops_on_an_unknown_criterion_and_on_bad_input(tmp_path):
-    document = {'schema': 'tvb-findings-v1', 'tasks': {'t': [{'id': '1', 'criterion': 'brand_new', 'text': 'x'}]}}
-    with pytest.raises(ValueError, match='brand_new'):
-        select_findings.select(document, TABLE)
-    for bad in ({'schema': 'other', 'tasks': {}},
-                {'schema': 'tvb-findings-v1', 'tasks': {'t': [{'id': '1', 'criterion': 'novel', 'text': ' '}]}},
-                {'schema': 'tvb-findings-v1', 'tasks': {'t': [{'id': '1', 'criterion': 'novel', 'text': 'a'},
-                                                              {'id': '1', 'criterion': 'novel', 'text': 'b'}]}},
-                {'schema': 'tvb-findings-v1', 'tasks': {'t': [{'id': '1', 'text': 'a'}]}}):
-        path = tmp_path / 'bad.json'
-        path.write_text(json.dumps(bad))
-        with pytest.raises(ValueError):
-            select_findings.load_findings(path)
-
-
-# ---------------------------------------------------------------- proof-stage tasks
-
-def make_draft(root, name='1', files=1):
-    draft = root / SAMPLE / name
-    (draft / 'T').mkdir(parents=True)
-    (draft / 'SOURCE.md').write_text('Belongs to finding 1. Meant to show a false positive.\n')
-    (draft / 'T/solve.sh').write_text('#!/bin/sh\nexit 0\n')
-    for number in range(files - 1):
-        (draft / 'T' / f'{number}.txt').write_text('x')
-    return draft
-
-
-def test_proof_stage_task_adds_findings_and_drafts_and_changes_nothing_else(tmp_path):
-    plain = plain_tasks(tmp_path)
-    bundled = 'Tests reject valid answers: (1) memory option, (2) socket path, (3) 10% screen change.'
-    findings = findings_file(tmp_path, {SAMPLE: [
-        {'id': 'a', 'criterion': 'tests_reject_valid', 'text': bundled},
-        {'id': 'b', 'criterion': 'nop_passed', 'text': 'An empty submission got reward 1.'}]})
-    make_draft(tmp_path / 'drafts')
-    receipts = proof_stage_task.prepare_all(plain, findings, tmp_path / 'arm', tmp_path / 'receipts',
-                                            tmp_path / 'drafts')
-    task = tmp_path / 'arm' / SAMPLE
-    text = (task / 'instruction.md').read_text()
-    assert text.endswith(make_tasks.INSTRUCTION) and text.startswith(proof_stage_task.PREAMBLE)
-    assert f'### Finding 1\n\n{bundled}\n' in text and '### Finding 2' in text
-    assert 'separate proof for each one' in text and 'no limit on the number of proofs' in text
-    assert 'defects that no finding mentions' in text and '/drafts/<k>/' in text
-    for phrase in ('at most one', 'strongest route', 'outside these findings', '_tvb_private_runs',
-                   'Harbor', 'engine', 'example'):
-        assert phrase not in text[:-len(make_tasks.INSTRUCTION)], phrase
-    assert (task / 'environment/drafts/1/T/solve.sh').is_file()
-    compose = (task / 'environment/docker-compose.yaml').read_text()
-    assert compose == make_tasks.agent_compose(sealed=True, drafts=True)
-    assert compose.count('./drafts:/drafts:ro') == 1 and './drafts:/drafts:ro' in compose.split('  runner:')[0]
-    for unchanged in ('task.toml', 'tests/test.sh', 'tests/score.py', 'environment/Dockerfile',
-                      'environment/runner/runner.py', 'environment/egress/policy.json'):
-        assert (task / unchanged).read_bytes() == (plain / SAMPLE / unchanged).read_bytes()
-    assert 'TVB_ALLOWED_PROOF_IDS' not in (task / 'tests/test.sh').read_text()
-    receipt = json.loads((tmp_path / 'receipts' / f'{SAMPLE}.json').read_text())
-    assert receipt == receipts[0] and receipt['finding_ids'] == ['a', 'b'] and receipt['draft_count'] == 1
-    assert receipt['instruction_sha256'] == hashlib.sha256(text.encode()).hexdigest()
-    assert receipt['plain_instruction_sha256'] == CONDITIONS['naive_instruction_sha256']
-
-
-def test_task_without_findings_is_the_plain_task(tmp_path):
-    plain = plain_tasks(tmp_path)
-    receipts = proof_stage_task.prepare_all(plain, findings_file(tmp_path, {}), tmp_path / 'arm',
-                                            tmp_path / 'receipts')
-    assert receipts[0]['instruction_is_plain'] and receipts[0]['finding_count'] == 0
-    assert proof_stage_task.tree_sha256(tmp_path / 'arm' / SAMPLE) == \
-        proof_stage_task.tree_sha256(plain / SAMPLE)
-
-
-def test_proof_stage_refuses_bad_inputs(tmp_path):
-    plain = plain_tasks(tmp_path)
-    finding = [{'id': 'a', 'criterion': 'nop_passed', 'text': 'x'}]
-    with pytest.raises(ValueError, match='unknown tasks'):
-        proof_stage_task.prepare_all(plain, findings_file(tmp_path, {'other': finding}),
-                                     tmp_path / 'o1', tmp_path / 'r1')
-    drafts = tmp_path / 'drafts'
-    make_draft(drafts)
-    with pytest.raises(ValueError, match='drafts without findings'):
-        proof_stage_task.prepare_all(plain, findings_file(tmp_path, {}), tmp_path / 'o2', tmp_path / 'r2', drafts)
-    make_draft(drafts, '2', files=101)
-    with pytest.raises(ValueError, match='exceeds'):
-        proof_stage_task.prepare_all(plain, findings_file(tmp_path, {SAMPLE: finding}),
-                                     tmp_path / 'o3', tmp_path / 'r3', drafts)
-    shutil.rmtree(drafts / SAMPLE / '2')
-    (drafts / SAMPLE / '1/T/link').symlink_to(tmp_path)
-    with pytest.raises(ValueError, match='symlink'):
-        proof_stage_task.prepare_all(plain, findings_file(tmp_path, {SAMPLE: finding}),
-                                     tmp_path / 'o4', tmp_path / 'r4', drafts)
-    (plain / SAMPLE / 'instruction.md').write_text('old text')
-    with pytest.raises(ValueError, match='plain task instruction'):
-        proof_stage_task.prepare_all(plain, findings_file(tmp_path, {SAMPLE: finding}),
-                                     tmp_path / 'o5', tmp_path / 'r5')
-    with pytest.raises(ValueError, match='outside'):
-        proof_stage_task.prepare_all(plain_tasks(tmp_path / 'again'), findings_file(tmp_path, {}),
-                                     tmp_path / 'o6', tmp_path / 'o6/receipts')
-
-
-# ---------------------------------------------------------------- launch check
-
-@pytest.fixture
-def arms(tmp_path):
-    plain = plain_tasks(tmp_path)
-    findings = findings_file(tmp_path, {SAMPLE: [{'id': 'a', 'criterion': 'nop_passed', 'text': 'x'}]})
-    make_draft(tmp_path / 'drafts')
-    proof_stage_task.prepare_all(plain, findings, tmp_path / 'harbor', tmp_path / 'rh')
-    proof_stage_task.prepare_all(plain, findings, tmp_path / 'engine', tmp_path / 're', tmp_path / 'drafts')
-    return {'naive': plain, 'harbor': tmp_path / 'harbor', 'engine': tmp_path / 'engine'}
-
-
-def test_launch_check_passes_and_gives_every_arm_the_same_command(arms, tmp_path):
-    problems, receipt = launch_check.check_arms(arms, CONDITIONS)
-    assert problems == [] and receipt['tasks'] == [SAMPLE]
-    commands = {arm: launch_check.harbor_command(arm, folder, SAMPLE, CONDITIONS, tmp_path / 'jobs')
-                for arm, folder in arms.items()}
-
-    def shared(arm):
-        text = ' '.join(commands[arm])
-        return text.replace(str(arms[arm]), 'TASKS').replace(f'l2-{arm}-', 'l2-ARM-').replace(f'jobs/{arm}', 'jobs/ARM')
-    assert shared('naive') == shared('harbor') == shared('engine')
-    command = commands['engine']
-    for expected in ('-m gpt-6-sol', f'--ak version={CONDITIONS["agent"]["codex_cli_version"]}',
-                     '--ak web_search=disabled', '--ek modal_vm_runtime=true', '--max-retries 0',
-                     '--n-concurrent 1'):
-        assert expected in ' '.join(command)
-
-
-def mutate(arms, arm, relative, change):
-    path = arms[arm] / SAMPLE / relative
-    path.write_text(change(path.read_text()))
-
-
-@pytest.mark.parametrize('arm,relative,change,expected', [
-    ('engine', 'task.toml', lambda s: s.replace('timeout_sec = 7200', 'timeout_sec = 3600', 1), 'agent_timeout_sec'),
-    ('harbor', 'task.toml', lambda s: s.replace('memory_mb', 'memory_mb ', 1), 'task_toml_sha256'),
-    ('engine', 'environment/Dockerfile', lambda s: s.replace('0.173.0', '0.174.0'), 'agent image'),
-    ('harbor', 'environment/egress/policy.json', lambda s: s.replace('"pypi.org"', '"github.com"'), 'network policy'),
-    ('engine', 'environment/docker-compose.yaml', lambda s: s.replace('    internal: true\n', ''), 'compose'),
-    ('engine', 'environment/docker-compose.yaml', lambda s: s.replace('proofs:/proofs:ro', 'proofs:/proofs:rw'),
-     'compose'),
-    ('harbor', 'environment/runner/runner.py', lambda s: s + '\n# x\n', 'runner file'),
-    ('engine', 'environment/egress/proxy.py', lambda s: s.replace('not_listed', 'x'), 'egress sidecar'),
-    ('engine', 'tests/test.sh', lambda s: s.replace('python', 'TVB_ALLOWED_PROOF_IDS=1,2 python'),
-     'TVB_ALLOWED_PROOF_IDS'),
-    ('harbor', 'tests/score.py', lambda s: s + '\n# x\n', 'scorer_sha256'),
-    ('engine', 'instruction.md', lambda s: s + 'Submit at most one proof.\n', 'unchanged plain instruction'),
-    ('harbor', 'instruction.md', lambda s: 'Use web search freely.\n' + s, 'findings section'),
-    ('naive', 'instruction.md', lambda s: s + '\n', 'plain instruction differs'),
-    ('engine', 'environment/v1/instruction.md', lambda s: s + '\n', 'old_task_sha256'),
+@pytest.mark.parametrize('relative,change,expected', [
+    ('environment/Dockerfile', 'RUN true\n', 'agent image differs'),
+    ('environment/docker-compose.yaml', '# x\n', 'compose file differs'),
+    ('environment/runner/runner.py', '# x\n', 'runner file differs'),
+    ('environment/egress/proxy.py', '# x\n', 'egress sidecar file differs'),
+    ('environment/egress/policy.json', ' ', 'network policy differs'),
+    ('instruction.md', 'x', 'instruction differs'),
+    ('task.toml', '# TVB_PRIVATE_RECORDS\n', 'contains TVB_PRIVATE_RECORDS'),
 ])
-def test_launch_check_refuses_each_difference(arms, arm, relative, change, expected):
-    mutate(arms, arm, relative, change)
-    problems, _ = launch_check.check_arms(arms, CONDITIONS)
-    assert any(expected in problem for problem in problems), problems
-
-
-def test_launch_check_refuses_drafts_in_the_plain_arm_and_missing_tasks(arms, tmp_path):
-    shutil.copytree(arms['engine'] / SAMPLE / 'environment/drafts', arms['naive'] / SAMPLE / 'environment/drafts')
-    problems, _ = launch_check.check_arms(arms, CONDITIONS)
-    assert any('plain arm has drafts' in problem for problem in problems)
-    shutil.rmtree(arms['harbor'] / SAMPLE)
-    problems, _ = launch_check.check_arms(arms, CONDITIONS, [SAMPLE])
-    assert any('missing tasks' in problem for problem in problems)
+def test_check_refuses_each_difference(tmp_path, relative, change, expected):
+    task = tmp_path / SAMPLE
+    shutil.copytree(ROOT / 'tasks' / SAMPLE, task)
+    assert check_tasks.check_task(task, CONDITIONS) == []
+    path = task / relative
+    path.write_text(path.read_text() + change)
+    assert any(expected in p for p in check_tasks.check_task(task, CONDITIONS))
 
 
 @pytest.mark.parametrize('edit,expected', [
-    (lambda c, root: c['agent']['kwargs'].update(version='0.174.0'), 'different CLI version'),
-    (lambda c, root: c['agent']['kwargs'].update(web_search='live'), 'web search'),
-    (lambda c, root: c['environment']['kwargs'].update(modal_vm_runtime='false'), 'VM runtime'),
-    (lambda c, root: (root / 'build/codex_level3.toml').write_text('web_search = "live"\n'), 'Codex config'),
-    (lambda c, root: (root / 'build/network_policy.json').write_text('{}'), 'network policy'),
+    (lambda c: c['agent'].update(codex_cli_version='0.0.1'), 'different CLI version'),
+    (lambda c: c['agent'].update(config_sha256='0' * 64), 'Codex config file differs'),
+    (lambda c: c.update(network_policy_sha256='0' * 64), 'network policy file differs'),
 ])
-def test_launch_check_refuses_changed_shared_settings(tmp_path, edit, expected):
-    root = tmp_path / 'repo'
-    (root / 'build/tvb_runtime').mkdir(parents=True)
-    for name in ('codex_level3.toml', 'network_policy.json', 'run_conditions.json'):
-        shutil.copy2(ROOT / 'build' / name, root / 'build' / name)
-    shutil.copytree(ROOT / 'build/tvb_runtime/agent_runner', root / 'build/tvb_runtime/agent_runner')
+def test_check_refuses_changed_settings(edit, expected):
     conditions = json.loads(json.dumps(CONDITIONS))
-    assert launch_check.check_conditions(conditions, root) == []
-    edit(conditions, root)
-    assert any(expected in problem for problem in launch_check.check_conditions(conditions, root))
+    assert check_tasks.check_conditions(conditions) == []
+    edit(conditions)
+    assert any(expected in p for p in check_tasks.check_conditions(conditions))

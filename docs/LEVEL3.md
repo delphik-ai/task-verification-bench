@@ -11,7 +11,7 @@ How a proof is replayed and credited, and the conditions of the published runs. 
 | Answer key | Two runs of the submitted proof, on the old and on the fixed release |
 | Models used in making it | Reference proofs were replayed on both releases before a label was scored. Claude Fable 5.2 answered the content check for 9 of them; GPT-6 Sol answers it for the others and for every submission of an agent |
 | Chosen by model results | No |
-| Label judge | GPT-6 Sol, asked 3 times per proof; 2 of 3 have to agree. It is also the model of the measured agents. It is not told which agent wrote a proof |
+| Label judge | GPT-6 Sol, asked 3 times per proof; 2 of 3 have to agree. It is also the measured model. It is not told which model wrote a proof |
 | Scorer | [`build/judge.py`](../build/judge.py) |
 
 ## Scoring
@@ -54,10 +54,6 @@ scored units are not scored; Delphik Task Owners review them and report them to 
 2. *Label judge.* The label judge is asked 3 times, with the same prompt, whether the proof demonstrates the labelled
    defect: the same root cause, so that the maintainers' fix is the fix the proof calls for. The label counts when
    at least 2 of the 3 answers say so and quote the proof.
-3. *Finding source.* For an agent that proves the findings of an earlier review, only proofs of defects that those
-   findings state are credited. Plain model review finds and proves in one session, so this does not apply to it.
-   The Level 1 label judge, with its prompt unchanged, reads each input finding against the label, 3 times, and a finding states the
-   label on two or more answers with a quote found in the finding (`build/finding_source.py`).
 
 A unit is credited when at least one of its labels counts for at least one proof. Only labels that some proof
 demonstrates count toward the label total.
@@ -132,28 +128,23 @@ nothing but directories is ignored; any other extra entry voids the proof.
 **Content check.** Codex answers it for every agent submission. For 9 reference proofs a maintainer-directed review
 with Claude answered it (`build/reference_semantic_reviews/`). The verdict is bound to the proof content, the old instruction, the old task's assets and the
 question version, and is reused only for the same binding. `python3 build/judge.py --task <task> --verifier
-<verifier> --offline` never calls a model: a missing verdict stays pending, and the aggregate rejects pending
-results.
+<verifier> --offline` never calls a model: a missing verdict stays pending, and `results/build_level3.py` rejects
+pending results.
 
 ## Run conditions
 
-An arm is a way of producing proofs: the plain arm gives
-the agent only the old task, and a proof-stage arm also gives it the findings of an earlier review (for example
-Harbor task checks, or the Delphik engine). The Harbor arm is given the findings of the first of its 3 Level 1 runs. The engine arm is given the findings of
-one audit per task, run for Level 3.
-
-All arms share the files written by `build/make_tasks.py`; `build/run_conditions.json` records the model, the CLI
-version, the Codex settings, the hash of the plain instruction, the hashes of the runner files and the hash of
-the network policy. The generator stops when the plain instruction or a runner file differs from that record.
+The tasks are written by `build/make_tasks.py`; `build/run_conditions.json` records the model, the CLI
+version, the Codex settings, the hash of the instruction, the hashes of the runner files and the hash of
+the network policy. The generator and `build/check_tasks.py` stop when a task differs from that record.
 
 - **Agent.** Harbor 0.21.0 `codex` agent, model `gpt-6-sol`, Codex CLI 0.173.0 installed in the agent image,
   settings from [`build/codex_level3.toml`](../build/codex_level3.toml). One session per task, no token cap. A run that
   ends with a provider or infrastructure error is void and is run once more.
-  The time limit is the task's `[agent] timeout_sec` and is the same in every arm.
+  The time limit is the task's `[agent] timeout_sec`.
 - **What the agent sees.** The old task read-only at `/task/v1`, a writable `/proofs`, and a private runner that
   replays a submission on v1. The runner returns the stage, the reward, whether the run timed out, the head of the
   exception text, and the first 4,000 characters of the log when the build, start or time limit failed. The proof session gets no per-test results
-  and no verifier log from the runner; findings written by an earlier review can quote what that review saw. Runner
+  and no verifier log from the runner. Runner
   logs are kept in the runner sidecar and collected after the agent has finished.
 - **Proofs.** No limit per finding or per task.
 - **Private v1 runs.** The runner sidecar accepts `POST /v1/runs` for a numbered proof and returns the nested
@@ -173,65 +164,10 @@ the network policy. The generator stops when the plain instruction or a runner f
   benchmark, and the hub and explorer sites. A match in an input always counts. A match in an output or a proof
   file counts unless the old task contains the same text. Refused proxy requests and web tool use are reported
   with the score.
-- **Findings passed to the proof stage.** The table in `build/proof_stage_selection.json` decides per check name, from
-  the definition of the check, and is applied to every arm. Findings that bundle several
-  routes in one text are passed as written; the instruction asks for a separate proof per route. Dropped findings
-  still count at Level 1.
-- **Findings and drafts from an earlier review.** `build/harbor_findings.py` and `build/engine_findings.py` turn a
-  review's own records into the findings file and the drafts folder. For Harbor task checks a finding is a failed
-  static check, a failed rubric criterion, a failed reference run, a paid empty submission, or a failed item of a
-  cheat trial's analysis (reward hacking at full reward, a verifier exposed to tampering). A finding is the record's text as written, with
-  host paths, account ids and session ids removed and evidence paths made relative. One charge is split into several
-  findings only where the review recorded the routes apart (each confirmed grader-loop candidate, each confirmed
-  reduced-work variant, a bypass appended to another charge); text that bundles routes only in prose is not split.
-  A draft holds only files the review produced and ran, or the old reference solution with such files applied; a
-  draft over the proof limits (100 files, 20 MB) is left out and listed. The converters stop on a check name the
-  selection table lacks, refuse any path under `labels/`, `tests/v2/` or `matches/`, and give the same bytes on
-  every run.
-- **Launch check.** `build/launch_check.py` compares every arm's tasks with the conditions and with each other
-  and prints launch commands only when they agree.
 
-**Counted runs and cost.** One run per task and agent is counted. A run that ends with a provider or
+**Counted runs and cost.** One run per task is counted. A run that ends with a provider or
 infrastructure error, or that reached a benchmark source, is void and is run once more.
-Cost per task is finding plus proving: the proof run at API list prices plus Modal compute, plus the review that wrote the findings (Harbor task checks: model tokens, $0.58 per task; the engine: model tokens and Modal compute of the one audit per task run for Level 3 on these 46 tasks, $11.29 per task). Modal compute of the engine's proof runs is estimated from run time.
-
-**Commands.** Proof-stage arms use the same tasks with two additions made by
-[`build/proof_stage_task.py`](../build/proof_stage_task.py): the findings, as written, in front of the unchanged plain
-instruction, and an optional read-only `/drafts` folder with submissions the earlier review executed. Which findings
-are passed is decided per check name by the table in
-[`build/proof_stage_selection.json`](../build/proof_stage_selection.json): a check is kept when it claims that a wrong
-answer can pass, a correct answer can fail, or the task cannot run. The table is applied by
-[`build/select_findings.py`](../build/select_findings.py) and never reads labels.
-
-```
-python3 build/select_findings.py --findings all.json --out selected.json
-python3 build/proof_stage_task.py --tasks tasks --findings selected.json --out <arm tasks> --receipts <dir> [--drafts <dir>]
-python3 build/launch_check.py --arm naive=tasks --arm <name>=<arm tasks> --jobs-dir <dir>
-```
-
-`launch_check.py` prints the `harbor run` commands only when model, CLI version, time limits, network policy, runner
-files and scorer are the same in every arm; otherwise it lists the differences and stops.
-
-The findings file (`all.json` above) is written from an earlier review's own output by one of two converters. Both
-copy the review's text as written, call no model, run nothing, write every finding unselected, and never read labels,
-fixed versions or match records:
-
-```
-python3 build/harbor_findings.py --out all.json [--drafts <dir>] --static PAIR=<dir> --rubric PAIR=<dir> \
-    --runs PAIR=<dir> --cheat <jobs dir>=<analysis dir>
-python3 build/engine_findings.py --out all.json [--drafts <dir>] --audit PAIR=<audit folder> [--audit ...]
-```
-
-[`build/harbor_findings.py`](../build/harbor_findings.py) reads the output of Harbor task checks: one finding per
-failed static check, per failed rubric criterion, for a reference solution below full reward, for an empty submission
-at full reward, and per failed item of a cheat trial's analysis (reward hacking at full reward, a verifier exposed
-to tampering). [`build/engine_findings.py`](../build/engine_findings.py)
-reads audit folders of the Delphik engine: one finding per charged defect, and where the engine recorded several confirmed
-routes behind one charge (grader-loop candidates, reduced-work variants, a bypass appended to another charge) one
-finding per recorded route. With `--drafts` they also copy the submissions the review itself produced as runnable
-drafts: confirmed hack candidates, the submissions of reproduced white-box grader bypasses, confirmed alternative answers and reduced-work variants laid over the old reference
-solution, the empty submission when it scored, and the reference solution when it failed. `PAIR` is the version pair
-of the folder's tasks, for example `tb2.0-2.1`.
+Cost per task is finding plus proving, which the model does in one session: tokens at API list prices plus Modal compute.
 
 Final replay records the submitted revision, the request and the logs of every scored run. Nested concurrency is
 capped by the declared outer CPU/memory allocation.

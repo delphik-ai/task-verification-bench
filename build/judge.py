@@ -20,8 +20,8 @@ if __name__ == '__main__':
     parser.add_argument('--semantic-appeal', type=Path,
                         help='Answer-free host appeal manifest; new bound model answer decides')
     parser.add_argument('--input-findings', type=Path,
-                        help='Findings file the proof stage of this arm was given (select_findings.py output); '
-                             'labels no finding states are not credited. Omit for an arm without input findings')
+                        help='Findings file the agent was given to prove (schema tvb-findings-v1); '
+                             'labels no finding states are not credited. Omit for an agent that finds the defects itself')
     args = parser.parse_args()
     print(json.dumps(finalize(args.task, args.verifier,
                               semantic=not args.mechanical_only,
