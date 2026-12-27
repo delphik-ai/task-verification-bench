@@ -47,9 +47,9 @@ async def shell(command: str, timeout_sec: int = 300) -> dict:
 async def view_image(path: str):
     """Look at a picture (PNG or JPEG, up to 5 MB) in the container that holds the files. Data in another form: draw them into a PNG first."""
     p = shlex.quote(path)
-    out = await run(f'cd /work && [ $(stat -c %s {p}) -le 5000000 ] && base64 -w0 {p}', 60)
+    out = await run(f'[ -f {p} ] || {{ echo "no such file" >&2; exit 3; }}; [ $(stat -c %s {p}) -le 5000000 ] || {{ echo "larger than 5 MB" >&2; exit 4; }}; base64 -w0 {p}', 60)
     if out.get('exit_code') != 0 or not out.get('stdout'):
-        return {'error': 'no such picture, or it is larger than 5 MB', 'stderr': out.get('stderr', '')[-300:]}
+        return {'error': 'the picture could not be read', 'reason': (out.get('stderr') or out.get('error') or str(out))[-300:]}
     data = base64.b64decode(out['stdout'])
     return Image(data=data, format='jpeg' if data[:2] == b'\xff\xd8' else 'png')
 
